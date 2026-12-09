@@ -147,7 +147,7 @@
       <div class="wrap">
         <div class="split">
           <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Business problem</h2></div>
-          <div class="prose reveal"><p>Flik brings many partner merchants into one shopping app. For this to work, three things must be reliable for the shopper.</p><p>Vouchers must stay correct when a payment fails. Shipping prices and order status must come from the courier on time. Rewards and referrals must give shoppers a reason to come back.</p></div>
+          <div class="prose reveal"><p>The Flik Shopper App is a catalog app. Its goal is to give the merchants that work with Flik one more sales channel: Flik itself.</p><p>These merchants already had their own online stores on Shopify or WooCommerce, but payment and shipping in Indonesia were difficult for them. Flik made plugins for Shopify and WooCommerce, with a revenue share on each transaction.</p><p>Later, the Shopper App added extra shopping vouchers that shoppers can use only in the Shopper App.</p></div>
         </div>
       </div>
     </section>
@@ -161,7 +161,7 @@
         <div class="table-wrap reveal">
           <table class="role-table">
             <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
-            <tbody><tr><th scope="row">Owned</th><td>Direct JNE integration in Go: rates, cancellation, a status webhook, and status and area mapping. I also worked on order creation with the team.</td></tr><tr><th scope="row">Led</th><td>A new merchant financing service in 2026, spec first.</td></tr><tr><th scope="row">Built</th><td>Shopper App features: Home revamp, cart, pay now, orders and tracking, rewards, notifications, profile and the referral program. Voucher work on the backend and the first voucher pages in the app.</td></tr><tr><th scope="row">Contributed</th><td>Other courier integrations, Flutter, Xcode and Android SDK upgrades, feature flags, and a design system module that is not released yet.</td></tr></tbody>
+            <tbody><tr><th scope="row">Owned</th><td>Direct integration in Go with JNE, an Indonesian courier: rates, cancellation, a status webhook, and status and area mapping. I also worked on order creation with the team.</td></tr><tr><th scope="row">Led</th><td>A new merchant financing service in 2026, spec first.</td></tr><tr><th scope="row">Built</th><td>Shopper App features: Home revamp, cart, pay now, orders and tracking, rewards, notifications, profile and the referral program. Voucher work on the backend and the first voucher pages in the app.</td></tr><tr><th scope="row">Contributed</th><td>Other courier integrations, Flutter, Xcode and Android SDK upgrades, feature flags, and a design system module that is not released yet.</td></tr></tbody>
           </table>
         </div>
         <div class="tools reveal">
@@ -262,7 +262,6 @@
           <figcaption>General view of the release flow. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
         </figure>
         <ul class="quality"><li class="reveal"><strong>Production defects</strong><p>I handled production defects with structured logs, automated tests and monitoring.</p></li><li class="reveal"><strong>Race condition fix</strong><p>Two requests could run the same periodic billing step at the same time. A Redis distributed lock and an atomic conditional update in MongoDB stop this.</p></li><li class="reveal"><strong>Tests</strong><p>Unit tests for BLoCs, for example the cart BLoC. GitHub Actions runs lint and tests.</p></li></ul>
-        <p class="tools-note reveal">I cannot publish test counts or coverage numbers. The code belongs to my former employer.</p>
       </div>
     </section>
 
@@ -271,7 +270,7 @@
         <div class="results reveal">
           <p class="sec-num" aria-hidden="true">09</p>
           <h2 id="results-title">Impact and results</h2>
-          <p>The app is live in the App Store today. The features on this page are in production. I do not show internal numbers on this page.</p>
+          <p>The app is live in the App Store today. The features on this page are in production.</p>
           <p>Engineering results that I can describe: vouchers that a failed payment gives back, courier status and area mapping that I reused for other couriers, and a race condition that a lock and an atomic update removed.</p>
         </div>
       </div>
@@ -280,8 +279,7 @@
     <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
       <div class="wrap">
         <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Lessons learned</h2></div>
-        <ol class="lessons"><li class="reveal"><strong>Split BLoCs by section on busy pages.</strong><p>One BLoC for each Home section kept the busy Home page easy to change.</p></li><li class="reveal"><strong>Map partner data before you build on it.</strong><p>JNE event codes and area codes did not match Flik data. A mapping and a list of unmatched areas showed the gaps early.</p></li><li class="reveal"><strong>Make a rollback safe to run twice.</strong><p>A rollback can fail and run again. A compensating action that is idempotent, with a retry, keeps voucher data correct across services.</p></li><li class="reveal"><strong>Work across the stack.</strong><p>Referral and vouchers needed work in the app, the Go backend and the dashboards. I learned to design the screen and the API together.</p></li></ol>
-        <div class="next reveal"><h3>Next improvements</h3><ul><li>Finish and release the design system module.</li><li>Add widget tests and golden tests for the shared UI parts.</li><li>Add accessibility checks to the UI work.</li></ul></div>
+        <ol class="lessons"><li class="reveal"><strong>Split BLoCs by section on busy pages.</strong><p>One BLoC for each Home section kept the busy Home page easy to change.</p></li><li class="reveal"><strong>Map partner data before you build on it.</strong><p>JNE event codes and area codes did not match Flik data. A mapping and a list of unmatched areas showed the gaps early.</p></li><li class="reveal"><strong>Make a rollback safe to run twice.</strong><p>A rollback can fail and run again. A compensating action that is idempotent, with a retry, keeps voucher data correct across services.</p></li><li class="reveal"><strong>Work across the stack.</strong><p>I worked on the Flutter app, the Go backend (vouchers, referral rewards and the merchant financing service), the JNE integration, analytics events and the Nuxt dashboards. I learned to design the screen and the API together.</p></li></ol>
       </div>
     </section>
 

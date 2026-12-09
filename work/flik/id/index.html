@@ -147,7 +147,7 @@
       <div class="wrap">
         <div class="split">
           <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Masalah bisnis</h2></div>
-          <div class="prose reveal"><p>Flik menyatukan banyak merchant partner dalam satu aplikasi belanja. Agar ini berhasil, tiga hal harus bisa diandalkan oleh pembeli.</p><p>Voucher harus tetap benar saat pembayaran gagal. Ongkos kirim dan status pesanan harus datang dari kurir tepat waktu. Rewards dan referral harus memberi alasan bagi pembeli untuk kembali.</p></div>
+          <div class="prose reveal"><p>Flik Shopper App adalah aplikasi katalog. Tujuannya memberi merchant yang bekerja sama dengan Flik satu sales channel tambahan, yaitu Flik sendiri.</p><p>Merchant ini sudah punya toko online sendiri di Shopify atau WooCommerce, tetapi mereka terkendala pembayaran dan pengiriman di Indonesia. Karena itu Flik membuat plugin Shopify dan WooCommerce, dengan sistem bagi hasil per transaksi.</p><p>Setelah itu, Shopper App menambahkan voucher belanja tambahan yang hanya bisa dipakai melalui Shopper App.</p></div>
         </div>
       </div>
     </section>
@@ -161,7 +161,7 @@
         <div class="table-wrap reveal">
           <table class="role-table">
             <thead><tr><th scope="col">Level</th><th scope="col">Pekerjaan</th></tr></thead>
-            <tbody><tr><th scope="row">Owned</th><td>Integrasi langsung JNE dengan Go: rates, pembatalan, status webhook, serta mapping status dan area. Saya juga ikut mengerjakan order creation bersama tim.</td></tr><tr><th scope="row">Led</th><td>Service merchant financing baru pada 2026, dengan pendekatan spec first.</td></tr><tr><th scope="row">Built</th><td>Fitur Shopper App: revamp Home, cart, pay now, orders dan tracking, rewards, notifications, profile dan program referral. Pekerjaan voucher di backend dan halaman voucher pertama di aplikasi.</td></tr><tr><th scope="row">Contributed</th><td>Integrasi kurir lain, upgrade Flutter, Xcode dan Android SDK, feature flags, dan design system module yang belum dirilis.</td></tr></tbody>
+            <tbody><tr><th scope="row">Owned</th><td>Integrasi langsung dengan Go ke JNE, perusahaan kurir di Indonesia: rates, pembatalan, status webhook, serta mapping status dan area. Saya juga ikut mengerjakan order creation bersama tim.</td></tr><tr><th scope="row">Led</th><td>Service merchant financing baru pada 2026, dengan pendekatan spec first.</td></tr><tr><th scope="row">Built</th><td>Fitur Shopper App: revamp Home, cart, pay now, orders dan tracking, rewards, notifications, profile dan program referral. Pekerjaan voucher di backend dan halaman voucher pertama di aplikasi.</td></tr><tr><th scope="row">Contributed</th><td>Integrasi kurir lain, upgrade Flutter, Xcode dan Android SDK, feature flags, dan design system module yang belum dirilis.</td></tr></tbody>
           </table>
         </div>
         <div class="tools reveal">
@@ -262,7 +262,6 @@
           <figcaption>Gambaran umum flow release. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption>
         </figure>
         <ul class="quality"><li class="reveal"><strong>Defect di production</strong><p>Saya menangani defect di production dengan structured logs, automated tests dan monitoring.</p></li><li class="reveal"><strong>Perbaikan race condition</strong><p>Dua request bisa menjalankan langkah penagihan berkala yang sama pada waktu yang sama. Redis distributed lock dan atomic conditional update di MongoDB mencegah hal ini.</p></li><li class="reveal"><strong>Test</strong><p>Unit test untuk BLoC, misalnya cart BLoC. GitHub Actions menjalankan lint dan test.</p></li></ul>
-        <p class="tools-note reveal">Saya tidak bisa memublikasikan jumlah test atau angka coverage. Kodenya milik perusahaan tempat saya bekerja sebelumnya.</p>
       </div>
     </section>
 
@@ -271,7 +270,7 @@
         <div class="results reveal">
           <p class="sec-num" aria-hidden="true">09</p>
           <h2 id="results-title">Dampak dan hasil</h2>
-          <p>Aplikasi ini live di App Store sampai sekarang. Fitur di halaman ini berjalan di production. Saya tidak menampilkan angka internal di halaman ini.</p>
+          <p>Aplikasi ini live di App Store sampai sekarang. Fitur di halaman ini berjalan di production.</p>
           <p>Hasil engineering yang bisa saya jelaskan: voucher yang dikembalikan saat pembayaran gagal, mapping status dan area kurir yang saya pakai lagi untuk kurir lain, dan race condition yang hilang berkat lock dan atomic update.</p>
         </div>
       </div>
@@ -280,8 +279,7 @@
     <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
       <div class="wrap">
         <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Pelajaran</h2></div>
-        <ol class="lessons"><li class="reveal"><strong>Pisahkan BLoC per section di halaman yang ramai.</strong><p>Satu BLoC untuk setiap section Home membuat halaman Home yang ramai tetap mudah diubah.</p></li><li class="reveal"><strong>Petakan data partner sebelum membangun di atasnya.</strong><p>Kode event dan kode area JNE tidak cocok dengan data Flik. Mapping dan daftar area yang tidak cocok menunjukkan celahnya sejak awal.</p></li><li class="reveal"><strong>Buat rollback aman dijalankan dua kali.</strong><p>Rollback bisa gagal lalu berjalan lagi. Compensating action yang idempotent, dengan retry, menjaga data voucher tetap benar di antara service.</p></li><li class="reveal"><strong>Bekerja di seluruh stack.</strong><p>Referral dan voucher butuh pekerjaan di aplikasi, backend Go dan dashboard. Saya belajar merancang layar dan API bersama-sama.</p></li></ol>
-        <div class="next reveal"><h3>Perbaikan berikutnya</h3><ul><li>Menyelesaikan dan merilis design system module.</li><li>Menambah widget test dan golden test untuk bagian UI bersama.</li><li>Menambah pengecekan accessibility pada pekerjaan UI.</li></ul></div>
+        <ol class="lessons"><li class="reveal"><strong>Pisahkan BLoC per section di halaman yang ramai.</strong><p>Satu BLoC untuk setiap section Home membuat halaman Home yang ramai tetap mudah diubah.</p></li><li class="reveal"><strong>Petakan data partner sebelum membangun di atasnya.</strong><p>Kode event dan kode area JNE tidak cocok dengan data Flik. Mapping dan daftar area yang tidak cocok menunjukkan celahnya sejak awal.</p></li><li class="reveal"><strong>Buat rollback aman dijalankan dua kali.</strong><p>Rollback bisa gagal lalu berjalan lagi. Compensating action yang idempotent, dengan retry, menjaga data voucher tetap benar di antara service.</p></li><li class="reveal"><strong>Bekerja di seluruh stack.</strong><p>Saya mengerjakan aplikasi Flutter, backend Go (voucher, referral rewards dan service merchant financing), integrasi JNE, analytics events dan dashboard Nuxt. Saya belajar merancang layar dan API bersama-sama.</p></li></ol>
       </div>
     </section>
 
