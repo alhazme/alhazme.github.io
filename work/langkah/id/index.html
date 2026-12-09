@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Langkah: First Then, engineering case study (Bahasa Indonesia) | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Bagaimana Moch Fariz Al Hazmi merancang dan membangun Langkah, aplikasi rutinitas visual untuk anak, dengan Swift 6, SwiftUI, SwiftData, StoreKit 2 dan workflow AI agent yang spec-driven.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/langkah/id/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/langkah/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/langkah/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/langkah/">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/langkah/id/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Langkah: First Then, engineering case study">
+  <meta property="og:description" content="Aplikasi rutinitas visual untuk anak. Clean architecture di Swift, purchase yang fail-closed, Child Mode yang tetap jalan setelah force quit, dan workflow AI agent yang spec-driven.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/langkah/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Langkah: First Then. Kartu FIRST dan kartu THEN bersama buddy Dino dan Dina.">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Langkah: First Then, engineering case study">
+  <meta name="twitter:description" content="Bagaimana saya membangun aplikasi rutinitas visual untuk anak dengan Swift 6, SwiftUI, SwiftData dan StoreKit 2.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/langkah/og.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/langkah/id/#article",
+      "headline": "Langkah: First Then, engineering case study",
+      "description": "Bagaimana Moch Fariz Al Hazmi merancang dan membangun Langkah, aplikasi rutinitas visual untuk anak.",
+      "url": "https://alhaz.me/work/langkah/id/",
+      "inLanguage": "id",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "image": "https://alhaz.me/work/assets/img/langkah/og.png",
+      "author": { "@type": "Person", "@id": "https://alhaz.me/#person", "name": "Moch Fariz Al Hazmi", "url": "https://alhaz.me/" },
+      "isPartOf": { "@id": "https://alhaz.me/#website" },
+      "about": { "@id": "https://alhaz.me/work/langkah/#app" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://alhaz.me/work/langkah/#app",
+      "name": "Langkah: First Then",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "iOS 26, iPadOS 26",
+      "url": "https://alhaz.me/langkah/id/",
+      "creator": { "@id": "https://alhaz.me/#person" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://alhaz.me/" },
+        { "@type": "ListItem", "position": 2, "name": "Case study Langkah", "item": "https://alhaz.me/work/langkah/id/" }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" href="/work/assets/fonts/nunito-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/work/assets/img/langkah/board.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/work/assets/work.css">
+</head>
+<body>
+  <a class="skip" href="#main">Langsung ke isi</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi, kembali ke portfolio">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Bagian case study">
+        <a class="opt" href="#overview">Ringkasan</a>
+        <a class="opt" href="#architecture">Architecture</a>
+        <a class="opt" href="#engineering">Keputusan</a>
+        <a class="opt" href="#evidence">Testing</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">Semua karya</a>
+        <a class="lang-link" href="/work/langkah/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Case study</p>
+          <h1 id="hero-title">Langkah: First Then</h1>
+          <p class="lede">Aplikasi rutinitas visual untuk anak. Langkah menunjukkan apa yang dilakukan sekarang dan apa yang datang berikutnya.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Baca case study</a>
+            <a class="btn btn-quiet" href="/langkah/id/">Halaman produk</a>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="phone phone-first"><img src="/work/assets/img/langkah/first.webp" width="720" height="1565" alt="Layar Child Mode dengan kartu FIRST dan timer yang berjalan."></div>
+          <div class="phone phone-main"><img src="/work/assets/img/langkah/board.webp" width="720" height="1565" alt="Layar Ready: board dengan kartu FIRST, kartu THEN, dan tombol Start."></div>
+          <div class="phone phone-then"><img src="/work/assets/img/langkah/then.webp" width="720" height="1565" alt="Layar Child Mode dengan kartu THEN."></div>
+          <span class="chip chip-first tag-first" aria-hidden="true">FIRST</span>
+          <span class="chip chip-then tag-then" aria-hidden="true">THEN</span>
+          <span class="chip chip-star tag-star" aria-hidden="true">+1 bintang</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Fakta proyek">
+      <div class="wrap">
+        <dl>
+          <div><dt>Peran</dt><dd>Product owner dan engineering lead</dd></div>
+          <div><dt>Periode</dt><dd>Oktober 2026 sampai sekarang</dd></div>
+          <div><dt>Platform</dt><dd>iPhone dan iPad (iOS 26+). Android dalam pengembangan.</dd></div>
+          <div><dt>Status</dt><dd>Pre-release. Submission ke App Store sedang disiapkan.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split-head reveal">
+          <div><p class="sec-num" aria-hidden="true">01</p>
+          <h2 id="overview-title">Ringkasan proyek</h2></div>
+          <div class="prose">
+          <p>Langkah: First Then adalah aplikasi rutinitas visual untuk iPhone dan iPad. Aplikasi ini menunjukkan dua langkah kepada anak: aktivitas sekarang (FIRST) dan aktivitas berikutnya (THEN).</p>
+          <p>Ada dua pengguna. Orang tua atau pendamping membuat board di Parent Mode. Anak, misalnya anak dengan autisme (ASD), menjalankan board di Child Mode.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="story" aria-labelledby="story-title">
+      <div class="wrap story">
+        <figure class="reveal">
+          <img src="/work/assets/img/langkah/buddy_dino_confused.webp" width="640" height="640" alt="Dino, buddy Langkah, terlihat bingung tentang apa yang terjadi berikutnya.">
+        </figure>
+        <div class="prose reveal">
+          <p class="sec-num" aria-hidden="true">02</p>
+          <h2 id="story-title">Masalah bisnis</h2>
+          <p>Anak saya memiliki autisme (ASD). Perubahan kegiatan sulit bagi anak saya.</p>
+          <p>Rutinitas visual membantu. Anak saya dapat melihat kegiatan sekarang dan kegiatan berikutnya. Timer menunjukkan sisa waktu. Bintang menunjukkan bahwa rutinitas sudah selesai.</p>
+          <p>Orang tua lain memiliki masalah yang sama. Seorang terapis memberi saran. Istri saya adalah pengguna pertama. Karena itu, saya menjadikan Langkah produk untuk keluarga.</p>
+          <p>Keluarga butuh alat yang sederhana untuk anak, aman diberikan kepada anak, dan menjaga privasi.</p>
+          <p class="note">Langkah tidak memberikan terapi. Langkah tidak membuat klaim medis.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="build" aria-labelledby="build-title">
+      <div class="wrap">
+        <div class="role">
+          <div class="reveal">
+            <p class="sec-num" aria-hidden="true">03</p>
+            <h2 id="build-title">Peran dan tanggung jawab saya</h2>
+          </div>
+          <div class="prose reveal">
+            <p>Saya memegang product, spesifikasi, architecture dan review akhir.</p>
+            <p>Saya membangun Langkah dengan AgentOS, agent harness buatan saya sendiri. AI agent (Claude Code dan OpenAI Codex) menulis kode dari ticket saya. Saya menyetujui setiap perubahan sebelum merge.</p>
+          </div>
+        </div>
+        <ol class="flow" aria-label="Langkah delivery untuk setiap ticket">
+          <li><strong>PRD dan user stories</strong><span>Acceptance criteria yang dikunci</span></li>
+          <li><strong>Architecture dan ADR</strong><span>ERD, state machine, navigation</span></li>
+          <li><strong>Ticket</strong><span>Satu branch per ticket</span></li>
+          <li><strong>Agent implementation</strong><span>Claude Code, OpenAI Codex</span></li>
+          <li><strong>Test dan validation report</strong><span>Unit, UI, accessibility</span></li>
+          <li class="human"><strong>Review dan merge oleh saya</strong><span>Human approval gate</span></li>
+        </ol>
+        <div class="tools reveal">
+          <h3>Tools yang saya gunakan</h3>
+          <ul aria-label="Tools"><li>Claude Code</li><li>OpenAI Codex</li><li>Xcode</li><li>Android Studio</li><li>AgentOS</li><li>Sourcetree</li><li>GitHub</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Tantangan teknis</h2>
+          <p>Masalah ini membentuk architecture dan keputusan di bawah.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Progres tidak hilang</strong><span>Sesi tidak boleh kehilangan progres saat aplikasi masuk background atau di-force quit.</span></li><li class="reveal"><strong>Purchase yang bisa dipercaya</strong><span>Pro harus berasal dari purchase yang terverifikasi, bukan dari flag yang disimpan. Anak tidak boleh membeli tanpa sengaja.</span></li><li class="reveal"><strong>Banyak ukuran layar</strong><span>Satu aplikasi harus berjalan di iPhone, iPad, Split View dan iPhone lipat.</span></li><li class="reveal"><strong>Privasi anak</strong><span>Foto dan rekaman suara anak harus tetap di perangkat.</span></li><li class="reveal"><strong>Dua bahasa</strong><span>Setiap teks harus tersedia dalam bahasa Inggris dan Bahasa Indonesia.</span></li><li class="reveal"><strong>Kode dari AI agent</strong><span>AI agent menulis kodenya. Setiap perubahan butuh spesifikasi yang jelas dan review dari manusia.</span></li></ul>
+      </div>
+    </section>
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>Dependency mengarah ke dalam. Features memakai Domain, dan Core mengimplementasikan protocol Domain. Layer App adalah satu-satunya tempat yang membuat tipe konkret. Tidak ada backend.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lk-arch-title lk-arch-desc" style="min-width:880px">
+<title id="lk-arch-title">Architecture module Langkah</title>
+<desc id="lk-arch-desc">Features dan Core sama-sama bergantung pada Domain. Layer App membuat tipe konkret dan menghubungkannya. Core memakai framework Apple di perangkat. Tidak ada backend dan tidak ada SDK pihak ketiga.</desc>
+<defs>
+<marker id="lk-arch-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#626864"/></marker>
+<marker id="lk-arch-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#447267"/></marker>
+<marker id="lk-arch-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4c6392"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#faf8f4"/>
+<path class="wire wire-dash" d="M 430 72 L 430 96 L 140 96 L 140 120" fill="none" stroke="#626864" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#lk-arch-arrow)"/><path class="wire wire-dash" d="M 430 96 L 720 96 L 720 120" fill="none" stroke="#626864" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#lk-arch-arrow)"/><path class="wire" pathLength="1" d="M 240 160 L 326 160" fill="none" stroke="#447267" stroke-width="1.5" marker-end="url(#lk-arch-arrow-accent)"/><path class="wire" pathLength="1" d="M 620 160 L 534 160" fill="none" stroke="#447267" stroke-width="1.5" marker-end="url(#lk-arch-arrow-accent)"/><path class="wire" pathLength="1" d="M 720 200 L 720 236" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-arch-arrow)"/><rect x="251" y="89" width="38" height="13" rx="2" fill="#faf8f4"/><text x="270" y="99" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">WIRES</text><rect x="267" y="143" width="32" height="13" rx="2" fill="#faf8f4"/><text x="283" y="153" fill="#447267" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">USES</text><rect x="544" y="143" width="66" height="13" rx="2" fill="#faf8f4"/><text x="577" y="153" fill="#447267" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">IMPLEMENTS</text><rect x="300" y="20" width="260" height="52" rx="8" fill="#faf8f4"/><rect x="300" y="20" width="260" height="52" rx="8" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="430" y="47" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">App</text><text x="430" y="63" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">composition root, Router</text><rect x="40" y="124" width="200" height="72" rx="8" fill="#faf8f4"/><rect x="40" y="124" width="200" height="72" rx="8" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="140" y="161" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Features</text><text x="140" y="177" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">View + ViewModel per layar</text><rect x="330" y="124" width="200" height="72" rx="8" fill="#faf8f4"/><rect x="330" y="124" width="200" height="72" rx="8" fill="#e5efea" stroke="#447267" stroke-width="1"/><text x="430" y="161" fill="#365c53" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Domain</text><text x="430" y="177" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">entities, use cases, protocols</text><rect x="620" y="124" width="200" height="72" rx="8" fill="#faf8f4"/><rect x="620" y="124" width="200" height="72" rx="8" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="720" y="161" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Core</text><text x="720" y="177" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">repositories, StoreKit, audio</text><rect x="540" y="240" width="320" height="52" rx="8" fill="#faf8f4"/><rect x="540" y="240" width="320" height="52" rx="8" fill="#e7ecf6" stroke="#4c6392" stroke-width="1"/><text x="700" y="267" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Framework Apple</text><text x="700" y="283" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">SwiftData, StoreKit 2, notifications, speech</text><rect x="40" y="240" width="300" height="52" rx="8" fill="#faf8f4"/><rect x="40" y="240" width="300" height="52" rx="8" fill="#ffffff" stroke="#626864" stroke-width="1"/><text x="190" y="267" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Hanya di perangkat</text><text x="190" y="283" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">tanpa backend, tanpa SDK pihak ketiga</text>
+</svg></div>
+          <figcaption>Gambaran module dari struktur kode. Nama module sesuai folder aslinya.</figcaption>
+          <p class="scroll-hint">Geser untuk melihat seluruh diagram.</p>
+        </figure>
+      </div>
+    </section>
+    <section class="section section-tint" id="engineering" aria-labelledby="engineering-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="engineering-title">Keputusan engineering</h2>
+          <p>Setiap kartu menunjukkan satu masalah dan keputusan yang saya ambil. Semua item sudah ada di kode saat ini.</p>
+        </div>
+
+        <div class="cluster">
+          <h3 class="reveal">Architecture dan data</h3>
+          <div class="pairs">
+            <article class="pair reveal">
+              <h4>Clean layers</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Layar, storage dan purchase bisa tercampur. Akibatnya, aturan sulit di-test.</div>
+                <div class="d"><b>Keputusan</b>Domain adalah pure Swift. Core mengimplementasikan protocol Domain. Satu composition root menghubungkan semua bagian.</div>
+              </div>
+            </article>
+            <article class="pair reveal">
+              <h4>SwiftData isolation</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Satu save yang gagal dapat merusak read berikutnya pada context yang dipakai bersama.</div>
+                <div class="d"><b>Keputusan</b>Model tetap di Core. Repository adalah actor dengan satu <code>ModelContext</code> per call. Schema memiliki versi.</div>
+              </div>
+            </article>
+            <article class="pair reveal">
+              <h4>Safe builds</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Test hook dan override Pro tidak boleh sampai ke pengguna.</div>
+                <div class="d"><b>Keputusan</b>Dua scheme, Development dan Production. Test support dan override tidak ikut di-compile ke Production.</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="cluster">
+          <h3 class="reveal">Purchase dan keamanan anak</h3>
+          <div class="pairs">
+            <article class="pair reveal">
+              <h4>Fail-closed limits</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Aturan Free dan Pro yang tersebar di banyak layar menjadi tidak konsisten.</div>
+                <div class="d"><b>Keputusan</b><code>LimitPolicy</code> adalah satu-satunya titik keputusan. Jika jumlah data tidak dapat dibaca, jawabannya "requires Pro".</div>
+              </div>
+            </article>
+            <article class="pair reveal">
+              <h4>Entitlement dari StoreKit 2</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Flag "Pro" yang disimpan mudah diubah secara manual.</div>
+                <div class="d"><b>Keputusan</b>Aplikasi tidak pernah menyimpan status Pro. Aplikasi membaca verified transaction saat launch dan setiap ada update. Refund tidak menghapus data.</div>
+              </div>
+            </article>
+            <article class="pair reveal">
+              <h4>Parent Gate</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Anak bisa mengetuk purchase atau link yang membuka aplikasi lain.</div>
+                <div class="d"><b>Keputusan</b>Satu soal penjumlahan sederhana menjaga purchase, restore, system Settings dan semua link keluar. Ini mengikuti aturan Kids Category.</div>
+              </div>
+            </article>
+          </div>
+          <figure class="diagram-panel reveal">
+            <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 960 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lk-limit-title lk-limit-desc" style="min-width:960px">
+<title id="lk-limit-title">Keputusan Free atau Pro</title>
+<desc id="lk-limit-desc">Flow pemeriksaan LimitPolicy: Pro langsung create, Free hanya create jika jumlah data terbaca dan di bawah free limit, dan semua kasus lain membuka paywall.</desc>
+<defs>
+<marker id="lk-limit-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#626864"/></marker>
+<marker id="lk-limit-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#447267"/></marker>
+<marker id="lk-limit-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4c6392"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#faf8f4"/>
+<path class="wire" pathLength="1" d="M 164 150 L 188 150" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-limit-arrow)"/><path class="wire" pathLength="1" d="M 260 106 L 260 64 Q 260 56 268 56 L 776 56" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-limit-arrow)"/><path class="wire" pathLength="1" d="M 328 150 L 388 150" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-limit-arrow)"/><path class="wire" pathLength="1" d="M 528 150 L 588 150" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-limit-arrow)"/><path class="wire" pathLength="1" d="M 660 106 L 660 80 Q 660 72 668 72 L 776 72" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-limit-arrow)"/><path class="wire" pathLength="1" d="M 460 194 L 460 254 Q 460 262 468 262 L 776 262" fill="none" stroke="#447267" stroke-width="1.5" marker-end="url(#lk-limit-arrow-accent)"/><path class="wire" pathLength="1" d="M 660 194 L 660 238 Q 660 246 668 246 L 776 246" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-limit-arrow)"/><rect x="507" y="35" width="27" height="13" rx="2" fill="#faf8f4"/><text x="520" y="45" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">PRO</text><rect x="342" y="129" width="32" height="13" rx="2" fill="#faf8f4"/><text x="358" y="139" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FREE</text><rect x="545" y="129" width="27" height="13" rx="2" fill="#faf8f4"/><text x="558" y="139" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text><rect x="668" y="85" width="27" height="13" rx="2" fill="#faf8f4"/><text x="673" y="95" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.06em">YES</text><rect x="468" y="219" width="100" height="13" rx="2" fill="#faf8f4"/><text x="473" y="229" fill="#447267" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.06em">NO · FAIL CLOSED</text><rect x="668" y="209" width="21" height="13" rx="2" fill="#faf8f4"/><text x="673" y="219" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.06em">NO</text><rect x="24" y="126" width="140" height="48" rx="24" fill="#faf8f4"/><rect x="24" y="126" width="140" height="48" rx="24" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="94" y="148" fill="#3f4542" font-size="13" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Parent creates</text><text x="94" y="163" fill="#626864" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">board, child, card</text><polygon points="260,106 328,150 260,194 192,150" fill="#faf8f4"/><polygon points="260,106 328,150 260,194 192,150" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="260" y="152" fill="#3f4542" font-size="12.5" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Entitlement?</text><text x="260" y="166" fill="#626864" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">unknown = free</text><polygon points="460,106 528,150 460,194 392,150" fill="#faf8f4"/><polygon points="460,106 528,150 460,194 392,150" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="460" y="152" fill="#3f4542" font-size="12.5" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Count read?</text><text x="460" y="166" fill="#626864" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">from storage</text><polygon points="660,106 728,150 660,194 592,150" fill="#faf8f4"/><polygon points="660,106 728,150 660,194 592,150" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="660" y="152" fill="#3f4542" font-size="12.5" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Under limit?</text><text x="660" y="166" fill="#626864" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">free tier</text><rect x="780" y="36" width="156" height="52" rx="8" fill="#faf8f4"/><rect x="780" y="36" width="156" height="52" rx="8" fill="#e5efea" stroke="#447267" stroke-width="1"/><text x="858" y="63" fill="#447267" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Create</text><rect x="780" y="228" width="156" height="52" rx="8" fill="#faf8f4"/><rect x="780" y="228" width="156" height="52" rx="8" fill="#fbeadb" stroke="#955c2d" stroke-width="1"/><text x="858" y="255" fill="#955c2d" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Paywall</text><text x="858" y="271" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">Parent Gate first</text><text x="24" y="300" fill="#626864" font-size="12" font-style="italic" font-family="Nunito, ui-rounded, system-ui, sans-serif">LimitPolicy is the only place that decides Free or Pro. Pro comes only from verified StoreKit 2 transactions.</text>
+</svg></div>
+            <p class="scroll-hint">Geser untuk melihat seluruh keputusan.</p>
+          </figure>
+        </div>
+
+        <div class="cluster">
+          <h3 class="reveal">Child Mode yang tidak kehilangan progres</h3>
+          <div class="pairs">
+            <article class="pair reveal">
+              <h4>Timer berbasis timestamp</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Countdown berhenti saat aplikasi masuk ke background.</div>
+                <div class="d"><b>Keputusan</b>Timer menyimpan waktu mulai. Sisa waktu dihitung dari waktu itu, sehingga tidak pernah negatif.</div>
+              </div>
+            </article>
+            <article class="pair reveal">
+              <h4>Resume setelah force quit</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Session yang hilang membuat anak harus mulai lagi. Itu bisa membuat anak tertekan.</div>
+                <div class="d"><b>Keputusan</b>Session disimpan pada setiap perubahan. Aplikasi terbuka di langkah yang sama. Jika waktu habis di background, satu notifikasi muncul.</div>
+              </div>
+            </article>
+          </div>
+          <figure class="diagram-panel reveal">
+            <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 960 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lk-run-title lk-run-desc" style="min-width:960px">
+<title id="lk-run-title">Run session di Child Mode</title>
+<desc id="lk-run-desc">State machine satu run di Child Mode: ready, langkah berjalan, time up yang menunggu anak, completed dengan satu bintang tersimpan, dan layar Good job yang hanya bisa ditinggalkan lewat Parent Gate.</desc>
+<defs>
+<marker id="lk-run-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#626864"/></marker>
+<marker id="lk-run-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#447267"/></marker>
+<marker id="lk-run-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4c6392"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#faf8f4"/>
+<g transform="translate(0,-56)"><path class="wire" pathLength="1" d="M 46 200 L 76 200" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-run-arrow)"/><path class="wire" pathLength="1" d="M 220 200 L 296 200" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-run-arrow)"/><path class="wire" pathLength="1" d="M 440 200 L 556 200" fill="none" stroke="#447267" stroke-width="1.5" marker-end="url(#lk-run-arrow-accent)"/><path class="wire" pathLength="1" d="M 700 200 L 776 200" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-run-arrow)"/><path class="wire" pathLength="1" d="M 340 232 L 340 296" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-run-arrow)"/><path class="wire" pathLength="1" d="M 400 296 L 400 236" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-run-arrow)"/><path class="wire" pathLength="1" d="M 440 332 L 622 332 Q 630 332 630 324 L 630 236" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-run-arrow)"/><path class="wire" pathLength="1" d="M 350 168 L 350 144 Q 350 136 358 136 L 382 136 Q 390 136 390 144 L 390 164" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-run-arrow)"/><path class="wire wire-dash" d="M 630 168 L 630 108 Q 630 100 622 100 L 158 100 Q 150 100 150 108 L 150 164" fill="none" stroke="#626864" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#lk-run-arrow)"/><path class="wire" pathLength="1" d="M 850 232 L 850 288" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-run-arrow)"/><rect x="239" y="177" width="38" height="13" rx="2" fill="#faf8f4"/><text x="258" y="187" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">START</text><rect x="468" y="177" width="60" height="13" rx="2" fill="#faf8f4"/><text x="498" y="187" fill="#447267" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">LAST DONE</text><rect x="722" y="177" width="32" height="13" rx="2" fill="#faf8f4"/><text x="738" y="187" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">DONE</text><rect x="283" y="257" width="49" height="13" rx="2" fill="#faf8f4"/><text x="327" y="267" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="end" letter-spacing="0.06em">TIME UP</text><rect x="408" y="257" width="72" height="13" rx="2" fill="#faf8f4"/><text x="413" y="267" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.06em">DONE · MORE</text><rect x="506" y="311" width="60" height="13" rx="2" fill="#faf8f4"/><text x="536" y="321" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">LAST DONE</text><rect x="334" y="115" width="72" height="13" rx="2" fill="#faf8f4"/><text x="370" y="125" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">DONE · MORE</text><rect x="371" y="79" width="38" height="13" rx="2" fill="#faf8f4"/><text x="390" y="89" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">AGAIN</text><rect x="858" y="253" width="72" height="13" rx="2" fill="#faf8f4"/><text x="863" y="263" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.06em">LOCK + GATE</text><circle cx="40" cy="200" r="6" fill="#3f4542"/><rect x="80" y="168" width="140" height="64" rx="8" fill="#faf8f4"/><rect x="80" y="168" width="140" height="64" rx="8" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="150" y="201" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Ready</text><text x="150" y="217" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">no timer yet</text><rect x="300" y="168" width="140" height="64" rx="8" fill="#faf8f4"/><rect x="300" y="168" width="140" height="64" rx="8" fill="#e7ecf6" stroke="#4c6392" stroke-width="1"/><text x="370" y="201" fill="#4c6392" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Running</text><text x="370" y="217" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">step N of board</text><rect x="300" y="296" width="140" height="64" rx="8" fill="#faf8f4"/><rect x="300" y="296" width="140" height="64" rx="8" fill="#fbeadb" stroke="#955c2d" stroke-width="1"/><text x="370" y="329" fill="#955c2d" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Time up</text><text x="370" y="345" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">waits for Done</text><rect x="560" y="168" width="140" height="64" rx="8" fill="#faf8f4"/><rect x="560" y="168" width="140" height="64" rx="8" fill="#e5efea" stroke="#447267" stroke-width="1"/><text x="630" y="201" fill="#447267" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Completed</text><text x="630" y="217" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">1 star saved</text><rect x="780" y="168" width="140" height="64" rx="8" fill="#faf8f4"/><rect x="780" y="168" width="140" height="64" rx="8" fill="#fdf3d6" stroke="#b9861c" stroke-width="1"/><text x="850" y="201" fill="#8a6514" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Good job</text><text x="850" y="217" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">no countdown</text><circle cx="850" cy="300" r="8" fill="none" stroke="#3f4542" stroke-width="1"/><circle cx="850" cy="300" r="5" fill="#3f4542"/><text x="80" y="386" fill="#626864" font-size="12" font-style="italic" font-family="Nunito, ui-rounded, system-ui, sans-serif">Every change is saved. After a force quit, the child returns to the same step.</text><text x="560" y="386" fill="#626864" font-size="12" font-style="italic" font-family="Nunito, ui-rounded, system-ui, sans-serif">The lock works in every state. An early exit saves no star.</text></g>
+</svg></div>
+            <p class="scroll-hint">Geser untuk melihat semua state.</p>
+          </figure>
+        </div>
+
+        <div class="cluster">
+          <h3 class="reveal">Perangkat, aksesibilitas dan bahasa</h3>
+          <div class="pairs">
+            <article class="pair reveal">
+              <h4>Adaptive layout</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Satu aplikasi harus berjalan di iPhone, iPad Split View dan iPhone lipat.</div>
+                <div class="d"><b>Keputusan</b>Satu universal target. Layout ditentukan dari ukuran window di root, bukan dari setiap layar.</div>
+              </div>
+            </article>
+            <article class="pair reveal">
+              <h4>Pemeriksaan accessibility</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Contrast, ukuran area sentuh dan Dynamic Type bisa rusak tanpa disadari.</div>
+                <div class="d"><b>Keputusan</b>UI test menjalankan accessibility audit pada layar. Saya memeriksa VoiceOver secara manual.</div>
+              </div>
+            </article>
+            <article class="pair reveal">
+              <h4>Dua bahasa, tanpa celah</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Terjemahan yang hilang menampilkan teks English kepada keluarga Indonesia.</div>
+                <div class="d"><b>Keputusan</b>Test gagal jika ada satu string English atau Indonesia yang hilang.</div>
+              </div>
+            </article>
+            <article class="pair reveal">
+              <h4>Privacy by design</h4>
+              <div class="pair-body">
+                <div class="p"><b>Masalah</b>Foto dan suara anak adalah data sensitif.</div>
+                <div class="d"><b>Keputusan</b>Tanpa backend dan tanpa third-party SDK. Media tetap sebagai file lokal. Diagnostics hanya keluar jika orang tua membagikannya.</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="how-title">Implementasi</h2>
+          <p>Orang tua membuat board. Anak menjalankannya. Hanya orang tua yang bisa keluar dari Child Mode.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lk-flow-title lk-flow-desc" style="min-width:860px">
+<title id="lk-flow-title">User flow Langkah</title>
+<desc id="lk-flow-desc">Orang tua menyiapkan board di Parent Mode, anak menjalankan FIRST lalu THEN di Child Mode dan mendapat bintang, dan hanya Parent Gate yang mengembalikan perangkat ke Home.</desc>
+<defs>
+<marker id="lk-flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#626864"/></marker>
+<marker id="lk-flow-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#447267"/></marker>
+<marker id="lk-flow-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4c6392"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#faf8f4"/>
+<rect x="16" y="16" width="828" height="132" rx="10" fill="#eef3ee"/><rect x="16" y="196" width="828" height="112" rx="10" fill="#f1f2f5"/><text x="32" y="36" fill="#447267" font-size="9" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">PARENT MODE</text><text x="32" y="216" fill="#4c6392" font-size="9" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">CHILD MODE</text><path class="wire" pathLength="1" d="M 190 96 L 246 96" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-flow-arrow)"/><path class="wire" pathLength="1" d="M 400 96 L 456 96" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-flow-arrow)"/><path class="wire" pathLength="1" d="M 535 128 L 535 172 Q 535 180 527 180 L 123 180 Q 115 180 115 188 L 115 228" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-flow-arrow)"/><path class="wire" pathLength="1" d="M 190 264 L 246 264" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-flow-arrow)"/><path class="wire" pathLength="1" d="M 400 264 L 456 264" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-flow-arrow)"/><path class="wire" pathLength="1" d="M 610 264 L 666 264" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-flow-arrow)"/><path class="wire" pathLength="1" d="M 745 232 L 745 132" fill="none" stroke="#626864" stroke-width="1.2" marker-end="url(#lk-flow-arrow)"/><path class="wire" pathLength="1" d="M 745 64 L 745 36 Q 745 28 737 28 L 333 28 Q 325 28 325 36 L 325 60" fill="none" stroke="#447267" stroke-width="1.5" marker-end="url(#lk-flow-arrow-accent)"/><rect x="199" y="73" width="38" height="13" rx="2" fill="#eef3ee"/><text x="218" y="83" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">SETUP</text><rect x="415" y="73" width="27" height="13" rx="2" fill="#eef3ee"/><text x="428" y="83" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">NEW</text><rect x="291" y="159" width="77" height="13" rx="2" fill="#faf8f4"/><text x="330" y="169" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">SAVE + START</text><rect x="199" y="241" width="38" height="13" rx="2" fill="#f1f2f5"/><text x="218" y="251" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">START</text><rect x="412" y="241" width="32" height="13" rx="2" fill="#f1f2f5"/><text x="428" y="251" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">DONE</text><rect x="622" y="241" width="32" height="13" rx="2" fill="#f1f2f5"/><text x="638" y="251" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">DONE</text><rect x="753" y="173" width="32" height="13" rx="2" fill="#faf8f4"/><text x="758" y="183" fill="#626864" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.06em">LOCK</text><rect x="499" y="35" width="72" height="13" rx="2" fill="#eef3ee"/><text x="535" y="45" fill="#447267" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">CORRECT SUM</text><rect x="40" y="64" width="150" height="64" rx="8" fill="#faf8f4"/><rect x="40" y="64" width="150" height="64" rx="8" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="115" y="97" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Onboarding</text><text x="115" y="113" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">name + buddy</text><rect x="250" y="64" width="150" height="64" rx="8" fill="#faf8f4"/><rect x="250" y="64" width="150" height="64" rx="8" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="325" y="97" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Home</text><text x="325" y="113" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">boards, stars</text><rect x="460" y="64" width="150" height="64" rx="8" fill="#faf8f4"/><rect x="460" y="64" width="150" height="64" rx="8" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="535" y="97" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Board editor</text><text x="535" y="113" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">FIRST + THEN</text><rect x="670" y="64" width="150" height="64" rx="8" fill="#faf8f4"/><rect x="670" y="64" width="150" height="64" rx="8" fill="#e5efea" stroke="#447267" stroke-width="1"/><text x="745" y="97" fill="#447267" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Parent Gate</text><text x="745" y="113" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">one sum, 4 answers</text><rect x="40" y="232" width="150" height="64" rx="8" fill="#faf8f4"/><rect x="40" y="232" width="150" height="64" rx="8" fill="#ffffff" stroke="#3f4542" stroke-width="1"/><text x="115" y="265" fill="#3f4542" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Ready?</text><text x="115" y="281" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">timer waits</text><rect x="250" y="232" width="150" height="64" rx="8" fill="#faf8f4"/><rect x="250" y="232" width="150" height="64" rx="8" fill="#e7ecf6" stroke="#4c6392" stroke-width="1"/><text x="325" y="265" fill="#4c6392" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">FIRST</text><text x="325" y="281" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">optional timer</text><rect x="460" y="232" width="150" height="64" rx="8" fill="#faf8f4"/><rect x="460" y="232" width="150" height="64" rx="8" fill="#fbeadb" stroke="#955c2d" stroke-width="1"/><text x="535" y="265" fill="#955c2d" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">THEN</text><text x="535" y="281" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">next activity</text><rect x="670" y="232" width="150" height="64" rx="8" fill="#faf8f4"/><rect x="670" y="232" width="150" height="64" rx="8" fill="#fdf3d6" stroke="#b9861c" stroke-width="1"/><text x="745" y="265" fill="#8a6514" font-size="14" font-weight="800" font-family="Nunito, ui-rounded, system-ui, sans-serif" text-anchor="middle">Good job</text><text x="745" y="281" fill="#626864" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">+1 star</text>
+</svg></div>
+          <p class="scroll-hint">Geser untuk melihat seluruh flow.</p>
+        </figure>
+        <div class="demo">
+          <video class="reveal" controls muted playsinline preload="none" width="1440" height="1028" poster="/videos/langkah-poster.jpg">
+            <source src="/videos/langkah-1440.mp4" type="video/mp4">
+            <a href="/videos/langkah-1440.mp4">Tonton video demonstrasi Langkah</a>
+          </video>
+          <ul class="reveal" aria-label="Free dan Pro">
+            <li><span class="chip chip-sage">Free</span><span>10 aktivitas, 1 board, 1 anak. Timer, read aloud dan bintang sudah termasuk.</span></li>
+            <li><span class="chip chip-star">Pro</span><span>Sekali beli, tanpa langganan. Semua 60 aktivitas, foto sendiri dan suara sendiri.</span></li>
+            <li><span class="chip chip-first">Private</span><span>Tanpa akun, tanpa iklan, tanpa analytics SDK. Semua data tetap di perangkat.</span></li>
+            <li><span class="chip chip-then">Dua bahasa</span><span>English dan Bahasa Indonesia. Aplikasi mengikuti bahasa perangkat.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="evidence" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="evidence-title">Testing dan reliability</h2>
+          <p>Hasil ini berasal dari catatan validasi proyek.</p>
+        </div>
+        <div class="evidence evidence-one">
+          <div class="table-wrap reveal">
+            <table>
+              <caption>Hasil test (simulator iPhone 17 dan iPad A16)</caption>
+              <thead><tr><th scope="col">Pemeriksaan</th><th scope="col">Hasil</th><th scope="col">Sumber</th></tr></thead>
+              <tbody>
+                <tr><td>Unit tests (Swift Testing)</td><td class="ok">401 dari 401 pass</td><td>Commit <span class="mono">9a8eb2e</span>, 31 Okt 2026</td></tr>
+                <tr><td>UI tests (XCUITest), dijalankan per class</td><td class="ok">95 dari 95 pass</td><td>Commit <span class="mono">b4a8166</span></td></tr>
+                <tr><td>Unsigned Release archive</td><td class="ok">Pass</td><td>Commit <span class="mono">c1b4454</span></td></tr>
+                <tr><td>Test di perangkat fisik</td><td class="open">Belum dilakukan</td><td>Release item yang masih terbuka</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="limits reveal">Quality gate untuk setiap tiket: unit test, UI test, accessibility audit dan validation report. Setelah itu saya me-review perubahan dan melakukan merge.</p>
+        <p class="limits reveal">Batasan: UI run yang panjang menunjukkan beberapa test yang tidak stabil. Saya mencatatnya dan tidak menyembunyikannya. VoiceOver, audio dan penggunaan offline diperiksa secara manual.</p>
+      </div>
+    </section>
+    <section class="section" id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">09</p><h2 id="status-title">Dampak dan hasil</h2></div>
+        <div class="results-grid">
+          <div class="size reveal">
+            <h3>Ukuran Release asset catalog</h3>
+            <div class="from-to"><span class="sr-only">Dari </span><s>348 MB</s><span class="sr-only"> menjadi </span><strong>76 MB</strong></div>
+            <p>Lossy compression pada artwork aktivitas membuat Release asset catalog lebih kecil. Gambar asli tetap ada di source file.</p>
+          </div>
+        <div class="status">
+          <article class="ios reveal">
+            <h3>iOS dan iPadOS <span class="chip">Swift 6, SwiftUI</span></h3>
+            <ul>
+              <li>Teks App Store sudah siap dalam English dan Bahasa Indonesia.</li>
+              <li>Berikutnya: test di perangkat fisik, lalu submission.</li>
+            </ul>
+          </article>
+          <article class="android reveal">
+            <h3>Android <span class="chip">Kotlin, Jetpack Compose</span></h3>
+            <ul>
+              <li>Dalam pengembangan. UI masih di tahap mock.</li>
+              <li>Empat ADR Android mencakup layout, local storage, timer dan Google Play.</li>
+            </ul>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Pelajaran</h2></div>
+        <ol class="lessons">
+          <li class="reveal"><strong>Terapkan spec-driven development dari awal sampai akhir.</strong><p>PRD, user stories, architecture dan ticket dibuat sebelum kode. Setiap tahap memakai hasil dari tahap sebelumnya.</p></li>
+          <li class="reveal"><strong>Gunakan multi-agent harness untuk spec-driven development.</strong><p>AgentOS, harness buatan saya sendiri, memberikan spesifikasi kepada lebih dari satu AI agent: Claude Code dan OpenAI Codex. Saya me-review setiap perubahan sebelum merge.</p></li>
+          <li class="reveal"><strong>Belajar lagi native mobile development.</strong><p>Sebelum Langkah, saya membuat aplikasi mobile multiplatform dengan Flutter. Untuk Langkah, saya memakai Swift untuk iOS dan Kotlin untuk Android.</p></li>
+        </ol>
+        <div class="next reveal"><h3>Perbaikan berikutnya</h3><ul><li>Test di perangkat fisik, lalu submission ke App Store.</li><li>Membangun aplikasi Android dengan Kotlin dan Jetpack Compose. UI masih di tahap mock.</li><li>Membuat UI test run yang panjang menjadi stabil.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing reveal">
+          <div>
+            <h2 id="closing-title">Lihat produknya</h2>
+            <p>Halaman produk menampilkan aplikasi untuk orang tua, dalam English dan Bahasa Indonesia.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="/langkah/id/">Halaman produk</a>
+            <a class="btn btn-quiet" href="/#projects">Semua karya</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/langkah/" lang="en" hreflang="en">English</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
