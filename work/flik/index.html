@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLIK: Shop and Get Rewards, mobile engineering case study | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi built Flutter features for the FLIK shopping app: cart, checkout, rewards, orders, a voucher engine and JNE shipping integration.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/flik/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/flik/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/flik/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/flik/">
+  <meta name="theme-color" content="#012d5e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/flik/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="FLIK: Shop and Get Rewards, mobile engineering case study">
+  <meta property="og:description" content="Flutter and BLoC work on a live shopping app in Indonesia: cart to rewards, an end-to-end voucher engine, JNE shipping and Merchant Cash Advance.">
+  <meta property="og:image" content="https://alhaz.me/images/flik-1600.webp">
+  <meta property="og:image:alt" content="FLIK app screens: home feed, orders, checkout and profile.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FLIK: Shop and Get Rewards, mobile engineering case study">
+  <meta name="twitter:description" content="Flutter and BLoC work on a live shopping app in Indonesia: cart to rewards, an end-to-end voucher engine, JNE shipping and Merchant Cash Advance.">
+  <meta name="twitter:image" content="https://alhaz.me/images/flik-1600.webp">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/flik/#article",
+      "headline": "FLIK: Shop and Get Rewards, mobile engineering case study",
+      "description": "How Moch Fariz Al Hazmi built Flutter features for the FLIK shopping app: cart, checkout, rewards, orders, a voucher engine and JNE shipping integration.",
+      "url": "https://alhaz.me/work/flik/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "image": "https://alhaz.me/images/flik-1600.webp",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      },
+      "about": {
+        "@id": "https://alhaz.me/work/flik/#app"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://alhaz.me/work/flik/#app",
+      "name": "FLIK: Shop and Get Rewards",
+      "applicationCategory": "ShoppingApplication",
+      "operatingSystem": "iOS, Android",
+      "url": "https://apps.apple.com/id/app/flik-shop-and-get-rewards/id6467357556"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FLIK case study",
+          "item": "https://alhaz.me/work/flik/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/images/flik-1600.webp" imagesrcset="/images/flik-1024.webp 1024w, /images/flik-1600.webp 1600w, /images/flik-2400.webp 2400w" imagesizes="(max-width: 1120px) calc(100vw - 40px), 1120px" fetchpriority="high">
+  <link rel="stylesheet" href="/work/assets/flik.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi, back to the portfolio">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study sections">
+        <a class="opt" href="#mobile">Mobile</a>
+        <a class="opt" href="#vouchers">Vouchers</a>
+        <a class="opt" href="#quality">Quality</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
+        <a class="lang-link" href="/work/flik/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study</p>
+          <h1 id="hero-title"><span class="wordmark">FLIK</span> Shop and Get Rewards</h1>
+          <p class="lede">A shopping app for Indonesia. I built mobile features for shoppers, from the cart to the rewards.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#mobile">Read the mobile work</a>
+            <a class="btn btn-ghost" href="https://apps.apple.com/id/app/flik-shop-and-get-rewards/id6467357556" rel="noopener">View in the App Store</a>
+          </div>
+        </div>
+        <figure class="hero-media"><picture><source type="image/avif" srcset="/images/flik-1024.avif 1024w, /images/flik-1600.avif 1600w, /images/flik-2400.avif 2400w" sizes="(max-width: 1120px) calc(100vw - 40px), 1120px"><source type="image/webp" srcset="/images/flik-1024.webp 1024w, /images/flik-1600.webp 1600w, /images/flik-2400.webp 2400w" sizes="(max-width: 1120px) calc(100vw - 40px), 1120px"><img src="/images/flik-1600.webp" width="2400" height="1209" alt="FLIK app screens: home feed, orders, checkout and profile." fetchpriority="high" decoding="async"></picture></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Project facts">
+      <div class="wrap">
+        <dl>
+          <div><dt>Role</dt><dd>Mobile Engineer</dd></div>
+          <div><dt>Period</dt><dd>August 2023 to April 2026</dd></div>
+          <div><dt>Platform</dt><dd>Flutter app for iOS and Android</dd></div>
+          <div><dt>Status</dt><dd>Live in the App Store</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="mobile" aria-labelledby="mobile-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal">
+            <h2 id="mobile-title">The Shopper App</h2>
+            <p class="intro">Most of my work was on the Shopper App. The app lets people shop, save and earn rewards in one place.</p>
+          </div>
+          <ul class="areas reveal" aria-label="Shopper App areas that I worked on"><li><strong>Cart</strong><span>Items, quantities and notes before checkout.</span></li><li><strong>Checkout</strong><span>Address, shipping, payment and discount in one flow.</span></li><li><strong>Rewards</strong><span>Rewards and vouchers that the shopper collects.</span></li><li><strong>Orders</strong><span>Order status from payment to delivery.</span></li><li><strong>Account</strong><span>Profile, addresses and settings.</span></li><li><strong>Notifications</strong><span>Messages to the shopper in the app.</span></li></ul>
+        </div>
+        <h3 class="sub reveal">How I built it</h3>
+        <ol class="how"><li class="reveal"><strong>BLoC state management</strong><p>Screens get their state from BLoC. This keeps the UI and the logic apart.</p></li><li class="reveal"><strong>Interface and toolchain refresh</strong><p>I contributed to a major refresh of the app interface and the build tools.</p></li><li class="reveal"><strong>List performance</strong><p>I improved the performance of the mobile lists.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="architecture" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="arch-title">Where the app sits</h2>
+          <p>The Flutter app talks to Go APIs. The backend keeps data in PostgreSQL and MongoDB, with a Redis cache. This is a general view, not the real service map.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-arch-title fk-arch-desc" style="min-width:860px"><title id="fk-arch-title">General architecture of the FLIK Shopper App</title><desc id="fk-arch-desc">The Flutter app with BLoC calls Go APIs. The Go APIs use PostgreSQL, MongoDB and a Redis cache, and connect to JNE for shipping.</desc><defs><marker id="fk-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><text x="24" y="34" fill="#c24a14" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">MOBILE</text><text x="324" y="34" fill="#4d5d74" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">BACKEND (CONTEXT)</text><path class="wire" pathLength="1" d="M 224 124 L 316 124" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-arrow-accent)"/><path class="wire" pathLength="1" d="M 504 124 L 556 124 L 556 68 L 616 68" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-arrow)"/><path class="wire" pathLength="1" d="M 556 124 L 616 124" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-arrow)"/><path class="wire" pathLength="1" d="M 556 124 L 556 180 L 616 180" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-arrow)"/><path class="wire wire-dash" pathLength="1" d="M 412 156 L 412 222" fill="none" stroke="#4d5d74" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fk-arrow)"/><rect x="24" y="88" width="200" height="72" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="124.0" y="122.0" fill="#012d5e" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Flutter app</text><text x="124.0" y="139.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">BLoC · iOS + Android</text><rect x="320" y="92" width="184" height="64" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="412.0" y="122.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Go APIs</text><text x="412.0" y="139.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">checkout, vouchers, shipping</text><rect x="620" y="44" width="216" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="728.0" y="66.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">PostgreSQL</text><text x="728.0" y="83.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">relational data</text><rect x="620" y="100" width="216" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="728.0" y="122.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">MongoDB</text><text x="728.0" y="139.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">document data</text><rect x="620" y="156" width="216" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="728.0" y="178.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Redis</text><text x="728.0" y="195.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">cache</text><rect x="318" y="226" width="188" height="56" rx="8" fill="#ffffff" stroke="#8a99ad" stroke-width="1.2" stroke-dasharray="5,4"/><text x="412.0" y="252.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">JNE</text><text x="412.0" y="269.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">rates, cancel, tracking</text></svg></div>
+          <figcaption>General view. Service names and endpoints are not shown. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="vouchers" aria-labelledby="vouchers-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="vouchers-title">Vouchers and shipping</h2>
+          <p>These two features go from the mobile screen to the backend.</p>
+        </div>
+        <div class="features">
+          <article class="feature reveal">
+            <h3>Voucher engine, end to end</h3>
+            <p>I developed the voucher engine across shared libraries, backend APIs and the mobile UI.</p>
+            <ol class="steps" aria-label="Voucher flows"><li><strong>Validation</strong><span>Check that a voucher can apply to the cart.</span></li><li><strong>Redemption</strong><span>Use the voucher on the order.</span></li><li><strong>Rollback</strong><span>Undo a redemption when it is necessary.</span></li></ol>
+          </article>
+          <article class="feature reveal">
+            <h3>JNE shipping integration</h3>
+            <p>I owned the direct integration with JNE, a courier in Indonesia.</p>
+            <ul class="ticks"><li>Rate calculation for each shipment</li><li>Shipment cancellation</li><li>Tracking updates through webhooks</li></ul>
+            <p class="more">I also contributed to other courier integrations and to area-coverage tooling for Malaysia.</p>
+          </article>
+        </div>
+        <article class="mca reveal" aria-labelledby="mca-title">
+          <h3 id="mca-title">Merchant Cash Advance</h3>
+          <p>I contributed to the Merchant Cash Advance (MCA) financing workflows. I worked on repayment discrepancies, period reconciliation, concurrency and regression tests. I also wrote product and technical specifications for this work.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="quality" aria-labelledby="quality-title">
+      <div class="wrap">
+        <div class="section-head reveal"><h2 id="quality-title">Quality in production</h2></div>
+        <ul class="quality"><li class="reveal"><strong>Production defects</strong><p>I handled production defects with structured logs, automated tests and monitoring.</p></li><li class="reveal"><strong>Reporting</strong><p>I improved reporting queries and database indexes.</p></li></ul>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Technology"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>Go</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <h2 id="results-title">Results</h2>
+          <p>The app is live in the App Store today. The features on this page are in production. I do not show internal numbers on this page.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">See the app</h2>
+          <p>FLIK is available in the App Store in Indonesia.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/id/app/flik-shop-and-get-rewards/id6467357556" rel="noopener">View in the App Store</a>
+          <a class="btn btn-ghost" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/flik/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

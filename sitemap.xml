@@ -6,6 +6,16 @@
     <image:image><image:loc>https://alhaz.me/og.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://alhaz.me/work/flik/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/id/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://alhaz.me/langkah/</loc>
     <lastmod>2026-10-12</lastmod>
   </url>

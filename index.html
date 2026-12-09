@@ -149,6 +149,7 @@
             "name": "FLIK - Shopper App",
             "description": "Flik is a Flutter shopping aggregator for the Indonesian market.",
             "genre": "Shopping",
+            "url": "https://alhaz.me/work/flik/",
             "image": "https://alhaz.me/images/flik-1600.webp",
             "creator": {
               "@id": "https://alhaz.me/#person"
@@ -1075,6 +1076,24 @@
       flex-shrink: 0;
     }
 
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-buttons);
+      border: 1px solid currentColor;
+      color: var(--color-electric-blue);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-link:hover { background: rgba(0, 153, 255, 0.1); transform: translateY(-1px); }
+    .project-link:focus-visible { outline: 2px solid var(--color-electric-blue); outline-offset: 3px; }
+
     .project-desc {
       font-size: 18px;
       line-height: 1.75;
@@ -1858,6 +1877,7 @@
         <p class="project-desc reveal" style="--d:3">
           Flik is a Flutter shopping aggregator for the Indonesian market.
         </p>
+        <a class="project-link reveal" style="--d:4" href="/work/flik/">Read the case study <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="project-img parallax">
         <picture class="rise-in">
