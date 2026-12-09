@@ -291,3 +291,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .quality + .tools-note { margin-top: 16px; }
 .section-head .sec-num, .results .sec-num, p.sec-num { margin: 0 0 10px; font-size: 13px; color: var(--orange-ink); }
 .next ul { list-style: disc; }
+.beyond { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.beyond .sub { margin: 0; }
+.beyond p { margin-top: 8px; color: var(--ink-2); }
+.mca + .tools-note { margin-top: 16px; }
