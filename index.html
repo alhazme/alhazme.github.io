@@ -139,11 +139,26 @@
       "@type": "ItemList",
       "@id": "https://alhaz.me/#work",
       "name": "Selected work",
-      "numberOfItems": 11,
+      "numberOfItems": 12,
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Langkah: First Then",
+            "description": "A First Then picture board app for children, with visual routines, an optional timer, and earned stars.",
+            "genre": "Education",
+            "url": "https://alhaz.me/work/langkah/",
+            "image": "https://alhaz.me/images/langkah-open-landscape-1600.webp",
+            "creator": {
+              "@id": "https://alhaz.me/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "item": {
             "@type": "CreativeWork",
             "name": "FLIK - Shopper App",
@@ -157,7 +172,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "item": {
             "@type": "CreativeWork",
             "name": "Bukalapak - Marketplace",
@@ -171,7 +186,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "item": {
             "@type": "CreativeWork",
             "name": "Collins Aerospace",
@@ -185,7 +200,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "item": {
             "@type": "CreativeWork",
             "name": "Alpha Pay",
@@ -199,7 +214,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "item": {
             "@type": "CreativeWork",
             "name": "Salesku",
@@ -213,7 +228,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "item": {
             "@type": "CreativeWork",
             "name": "Sepulsa",
@@ -227,7 +242,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "item": {
             "@type": "CreativeWork",
             "name": "MLis",
@@ -241,7 +256,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "item": {
             "@type": "CreativeWork",
             "name": "Lab Sakura",
@@ -255,7 +270,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "item": {
             "@type": "CreativeWork",
             "name": "Chaterpress",
@@ -269,7 +284,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "item": {
             "@type": "CreativeWork",
             "name": "The Graph",
@@ -283,7 +298,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 12,
           "item": {
             "@type": "CreativeWork",
             "name": "Shoutter Clock",
@@ -1075,6 +1090,24 @@
       flex-shrink: 0;
     }
 
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-buttons);
+      border: 1px solid currentColor;
+      color: var(--color-electric-blue);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-link:hover { background: rgba(0, 153, 255, 0.1); transform: translateY(-1px); }
+    .project-link:focus-visible { outline: 2px solid var(--color-electric-blue); outline-offset: 3px; }
+
     .project-desc {
       font-size: 18px;
       line-height: 1.75;
@@ -1834,13 +1867,15 @@
         <h3 class="project-title reveal" id="langkah-title" style="--d:1">Langkah: First Then</h3>
         <div class="project-tech reveal" style="--d:2">
           <span class="tech-tag"><span class="tech-dot" style="background:#F05138"></span>iOS Swift</span>
+          <span class="tech-tag"><span class="tech-dot" style="background:#7F52FF"></span>Android Kotlin (in progress)</span>
         </div>
         <p class="project-desc reveal" style="--d:3">
           A First Then picture board app for children, with visual routines, an optional timer, and earned stars.
         </p>
+        <a class="project-link reveal" style="--d:4" href="/work/langkah/">Read the case study <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="project-img langkah-media parallax">
-        <video class="langkah-video rise-in" width="1440" height="1028" autoplay muted loop playsinline preload="metadata" poster="videos/langkah-poster.png" aria-label="Langkah: First Then app demonstration">
+        <video class="langkah-video rise-in" width="1440" height="1028" autoplay muted loop playsinline preload="metadata" poster="videos/langkah-poster.jpg" aria-label="Langkah: First Then app demonstration">
           <source src="videos/langkah-1440.mp4" type="video/mp4">
           <a href="videos/langkah-1440.mp4">Watch the Langkah app demonstration</a>
         </video>
