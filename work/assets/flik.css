@@ -273,3 +273,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     .diagram .wire:not(.wire-dash) { stroke-dasharray: 1; animation: fk-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
   }
 }
+
+/* 10-section case study structure */
+.sec-num { margin: 0 0 10px; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--orange-ink); }
+.challenges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.challenges li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+.challenges strong { display: block; font-size: 1.05rem; font-weight: 750; color: var(--navy); }
+.challenges span { display: block; margin-top: 6px; color: var(--ink-2); font-size: 15.5px; }
+.pairs-gap { margin-top: 16px; }
+.areas-gap { margin-top: 32px; }
+.next { margin-top: 32px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; }
+.next h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 10px; }
+.next ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); }
+.next li + li { margin-top: 6px; }
+.results p + p { margin-top: 12px; }
+.diagram-panel + .quality { margin-top: 20px; }
+.quality + .tools-note { margin-top: 16px; }
+.section-head .sec-num, .results .sec-num, p.sec-num { margin: 0 0 10px; font-size: 13px; color: var(--orange-ink); }
+.next ul { list-style: disc; }
