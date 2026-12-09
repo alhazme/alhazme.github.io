@@ -99,19 +99,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Hero: drenched navy */
-.hero { background: var(--navy); color: var(--on-navy); padding: clamp(48px, 8vw, 96px) 0 0; overflow: hidden; position: relative; }
+.hero { background: #ffffff; color: var(--ink); padding: clamp(48px, 8vw, 96px) 0 0; overflow: hidden; position: relative; }
 .hero::before {
   content: ""; position: absolute; inset: auto -10% -40% auto; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px;
-  background: radial-gradient(closest-side, rgba(255, 110, 50, 0.22), transparent 70%); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 110, 50, 0.10), transparent 70%); pointer-events: none;
 }
 .hero .wrap { position: relative; display: grid; gap: clamp(32px, 5vw, 56px); }
 .hero-copy { max-width: 760px; }
-.kicker { color: var(--orange); font-weight: 750; font-size: 15px; margin-bottom: 14px; }
-.hero h1 { color: #fff; }
-.wordmark { color: var(--orange); letter-spacing: 0.02em; margin-right: 0.18em; }
-.lede { margin-top: 20px; font-size: clamp(1.1rem, 1.7vw, 1.3rem); color: var(--on-navy-2); max-width: 48ch; }
+.kicker { color: var(--orange-ink); font-weight: 750; font-size: 15px; margin-bottom: 14px; }
+.hero h1 { color: var(--navy); }
+.wordmark { color: var(--orange-ink); letter-spacing: 0.02em; margin-right: 0.18em; }
+.lede { margin-top: 20px; font-size: clamp(1.1rem, 1.7vw, 1.3rem); color: var(--ink); max-width: 48ch; }
 .hero .actions { margin-top: 28px; }
-.hero-media { margin: 0; border-radius: var(--radius-media) var(--radius-media) 0 0; background: #fff; padding: clamp(12px, 2.5vw, 28px) clamp(12px, 2.5vw, 28px) 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18); }
+.hero .btn-ghost { color: var(--navy); border-color: var(--navy); }
+.hero .btn-ghost:hover { color: var(--navy); background: var(--blue-tint); }
+.hero-media { margin: 0; border-radius: var(--radius-media) var(--radius-media) 0 0; background: var(--tint); border: 1px solid var(--line); border-bottom: 0; padding: clamp(12px, 2.5vw, 28px) clamp(12px, 2.5vw, 28px) 0; box-shadow: none; }
 .hero-media img { width: 100%; }
 
 /* Facts */
