@@ -208,6 +208,37 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero .actions .btn { flex: 1 1 100%; }
 }
 
+/* Context, role, architecture, Problem to Decision */
+.prose p + p { margin-top: 1em; }
+.prose { color: var(--ink); font-size: 1.08rem; max-width: var(--measure); }
+.journey { margin-top: clamp(32px, 5vw, 48px); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-panel); background: #fff; }
+.role-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.role-table th, .role-table td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.role-table tbody tr:last-child th, .role-table tbody tr:last-child td { border-bottom: 0; }
+.role-table thead th { background: var(--tint); font-size: 13px; letter-spacing: 0.04em; color: var(--ink-2); font-weight: 700; }
+.role-table tbody th { width: 160px; color: var(--orange-ink); font-weight: 750; white-space: nowrap; }
+.tools { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.tools h3 { font-size: 1rem; }
+.tools ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.tools li { padding: 6px 14px; border-radius: var(--radius-pill); background: #fff; border: 1.5px solid var(--line); font-weight: 650; font-size: 14px; color: var(--navy); }
+.arch { margin-top: clamp(48px, 7vw, 80px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.arch .sub { margin: 0; }
+.arch-text { margin-top: 10px; color: var(--ink-2); max-width: 60ch; }
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.pair { border: 1px solid var(--line); border-radius: var(--radius-panel); background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+.pair h4 { margin: 0; padding: 18px 22px 0; font-size: 1.08rem; color: var(--navy); }
+.pair-body { padding: 12px 22px 22px; display: grid; gap: 12px; flex: 1; }
+.pair-body b { display: block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+.pair-body .p { color: var(--ink-2); font-size: 15.5px; }
+.pair-body .p b { color: var(--ink-2); }
+.pair-body .d { padding: 12px 14px; border-radius: 10px; background: var(--blue-tint); color: var(--ink); font-size: 15.5px; }
+.pair-body .d b { color: var(--orange-ink); }
+.pair code { font-family: var(--mono); font-size: 0.9em; }
+.v-notes { margin-top: 24px; display: grid; gap: 8px; color: var(--ink-2); max-width: 80ch; }
+#vouchers .diagram-panel { margin-bottom: clamp(32px, 5vw, 48px); }
+@media (max-width: 560px) { .role-table tbody th { width: auto; white-space: normal; } .role-table th, .role-table td { padding: 14px; } }
+
 /* Motion: content is visible by default; scroll-driven reveal only where supported. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes fk-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
