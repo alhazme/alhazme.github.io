@@ -327,3 +327,22 @@ td.open { color: var(--then-ink); font-weight: 800; white-space: nowrap; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 10-section case study structure */
+.section-tint { background: #f3f0e9; }
+.sec-num { margin: 0 0 10px; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--sage-dark); }
+.split-head { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 6vw, 80px); align-items: start; }
+.split-head .prose p { color: var(--ink); font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+.challenges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.challenges li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-panel); padding: 22px 24px; }
+.challenges strong { display: block; font-size: 1.1rem; font-weight: 900; color: var(--sage-deep); }
+.challenges span { display: block; margin-top: 6px; color: var(--ink-2); }
+.evidence-one { grid-template-columns: minmax(0, 1fr); }
+.results-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 16px; align-items: stretch; }
+.next { margin-top: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-panel); padding: 24px 26px; }
+.next h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.next ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); }
+.next li + li { margin-top: 6px; }
+@media (max-width: 900px) {
+  .split-head, .results-grid { grid-template-columns: 1fr; }
+}
