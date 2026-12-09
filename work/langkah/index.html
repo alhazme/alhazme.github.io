@@ -197,6 +197,10 @@
           <li><strong>Tests and validation report</strong><span>Unit, UI, accessibility</span></li>
           <li class="human"><strong>My review and merge</strong><span>Human approval gate</span></li>
         </ol>
+        <div class="tools reveal">
+          <h3>Tools I used</h3>
+          <ul aria-label="Tools"><li>Claude Code</li><li>ChatGPT Codex</li><li>Xcode</li><li>Android Studio</li><li>AgentOS</li><li>Sourcetree</li><li>GitHub</li></ul>
+        </div>
       </div>
     </section>
 
@@ -400,9 +404,9 @@
       <div class="wrap">
         <div class="section-head reveal"><h2 id="lessons-title">Lessons learned</h2></div>
         <ol class="lessons">
-          <li class="reveal"><strong>Write the specification first.</strong><p>A clear PRD and clear acceptance criteria make the agents more accurate. They also make my review faster.</p></li>
-          <li class="reveal"><strong>Make each rule live in one place.</strong><p><code class="mono">LimitPolicy</code> and the composition root made changes small and safe to test.</p></li>
-          <li class="reveal"><strong>Test on real devices earlier.</strong><p>Simulators found many problems. Some checks still need a physical iPhone and iPad.</p></li>
+          <li class="reveal"><strong>Use spec-driven development from start to end.</strong><p>The PRD, the user stories, the architecture and the tickets come before the code. Each step uses the result of the step before it.</p></li>
+          <li class="reveal"><strong>Use a multi-agent harness for spec-driven development.</strong><p>AgentOS, my own harness, gives the specifications to more than one AI agent: Claude Code and ChatGPT Codex. I review each change before the merge.</p></li>
+          <li class="reveal"><strong>Learn native mobile development again.</strong><p>Before Langkah, I made multiplatform mobile apps with Flutter. For Langkah, I use Swift for iOS and Kotlin for Android.</p></li>
         </ol>
       </div>
     </section>
