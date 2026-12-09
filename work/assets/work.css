@@ -346,3 +346,5 @@ td.open { color: var(--then-ink); font-weight: 800; white-space: nowrap; }
 @media (max-width: 900px) {
   .split-head, .results-grid { grid-template-columns: 1fr; }
 }
+.section-head .sec-num, p.sec-num { margin: 0 0 10px; font-size: 13px; color: var(--sage-dark); }
+.next ul { list-style: disc; }
