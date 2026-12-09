@@ -184,7 +184,8 @@ p { margin: 0; text-wrap: pretty; }
 .demo { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(24px, 4vw, 48px); align-items: center; margin-top: clamp(28px, 4vw, 44px); }
 .demo video { width: 100%; height: auto; border-radius: var(--radius-media); background: #eef0ec; }
 .demo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
-.demo li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.demo ul { gap: 20px; }
+.demo li { display: grid; grid-template-columns: 1fr; gap: 6px; justify-items: start; }
 .demo li .chip { min-width: 64px; justify-content: center; }
 
 /* Delivery flow (a real sequence, so it is numbered) */
