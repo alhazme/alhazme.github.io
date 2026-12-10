@@ -1,0 +1,50 @@
+/*
+  alhaz.me case studies: Lab Sakura and mLIS (2016 work).
+  Loaded after flik.css. It only changes colours and adds the screen galleries.
+  Lab Sakura colours are sampled from the app design (orange). mLIS colours from its design (coral and blue).
+*/
+body.theme-labsakura {
+  --navy: #2b1f24; --navy-2: #4a2f36; --navy-deep: #1d1418;
+  --orange: #dc5127; --orange-ink: #dc5127;
+  --tint: #fbf6f3; --blue-tint: #fdeae2; --ink: #241a1d; --ink-2: #66585c; --line: #eadfd9;
+  --shadow: 0 1px 2px rgba(43, 31, 36, 0.06), 0 16px 40px rgba(43, 31, 36, 0.12);
+}
+body.theme-mlis {
+  --navy: #1d2a47; --navy-2: #2f4274; --navy-deep: #131c33;
+  --orange: #f05a59; --orange-ink: #f05a59;
+  --tint: #f6f8fc; --blue-tint: #e9eefb; --ink: #14203a; --ink-2: #52607a; --line: #dde3ee;
+  --shadow: 0 1px 2px rgba(29, 42, 71, 0.06), 0 16px 40px rgba(29, 42, 71, 0.12);
+}
+body.theme-labsakura .hero::before { background: radial-gradient(closest-side, rgba(220, 81, 39, 0.10), transparent 70%); }
+body.theme-mlis .hero::before { background: radial-gradient(closest-side, rgba(240, 90, 89, 0.10), transparent 70%); }
+
+/* Hero media: framed devices on a soft panel */
+.hero-media.hero-phones, .hero-media.hero-ipad { background: var(--tint); }
+.hero-media.hero-phones img { max-width: 1080px; margin-inline: auto; }
+.hero-media.hero-ipad img { max-width: 940px; margin-inline: auto; }
+
+/* Screen galleries */
+.shots { display: flex; gap: clamp(16px, 3vw, 32px); overflow-x: auto; padding: 8px 4px 20px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.shots li { flex: none; scroll-snap-align: start; }
+.shots figure { margin: 0; }
+.shots figcaption { margin-top: 10px; text-align: center; font-size: 14px; font-weight: 650; color: var(--ink-2); }
+.shots-phone li { width: clamp(200px, 22vw, 250px); }
+.shots-ipad li { width: min(86vw, 640px); }
+.shots img { width: 100%; height: auto; }
+.shots:focus-visible { outline: 3px solid var(--orange-ink); outline-offset: 3px; }
+
+/* Numbered cards for the flow: keep two rows of three on wide screens */
+@media (max-width: 900px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .how { grid-template-columns: 1fr; } }
+
+/* Primary buttons: mLIS uses the app navbar coral, Lab Sakura uses the app button blue. Text is white. */
+body.theme-mlis .btn-primary { background: #f05a59; color: #fff; }
+body.theme-mlis .btn-primary:hover { background: #e24a49; color: #fff; }
+body.theme-labsakura .btn-primary { background: #0077ff; color: #fff; }
+body.theme-labsakura .btn-primary:hover { background: #0066d9; color: #fff; }
+
+/* iPad galleries: show all screens in a grid on wide screens so no image is cut by the scroll edge */
+@media (min-width: 900px) {
+  .shots-ipad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .shots-ipad li { width: auto; }
+}

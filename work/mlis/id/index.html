@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mLIS: aplikasi iPad untuk petugas lab, studi kasus iOS | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Cara Moch Fariz Al Hazmi membangun mLIS pada 2016, aplikasi iPad untuk petugas laboratorium: registrasi pasien, pilih dokter dan pemeriksaan dengan diskon, serah terima hasil, dan laporan omset.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/mlis/id/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/mlis/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/mlis/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/mlis/">
+  <meta name="theme-color" content="#1d2a47">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/mlis/id/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="mLIS: aplikasi iPad untuk petugas lab, studi kasus iOS">
+  <meta property="og:description" content="Aplikasi iPad yang dipakai petugas lab di loket: registrasi pasien, pilih dokter dan pemeriksaan dengan diskon, serah terima hasil. Swift, MVP, dan Realm.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/mlis/og.jpg">
+  <meta property="og:image:alt" content="Aplikasi iPad mLIS dalam bingkai iPad putih: daftar pasien di kiri dan data pasien di kanan.">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="mLIS: aplikasi iPad untuk petugas lab, studi kasus iOS">
+  <meta name="twitter:description" content="Aplikasi iPad yang dipakai petugas lab di loket: registrasi pasien, pilih dokter dan pemeriksaan dengan diskon, serah terima hasil. Swift, MVP, dan Realm.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/mlis/og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/mlis/id/#article",
+      "headline": "mLIS: aplikasi iPad untuk petugas lab, studi kasus iOS",
+      "description": "Cara Moch Fariz Al Hazmi membangun mLIS pada 2016, aplikasi iPad untuk petugas laboratorium: registrasi pasien, pilih dokter dan pemeriksaan dengan diskon, serah terima hasil, dan laporan omset.",
+      "url": "https://alhaz.me/work/mlis/id/",
+      "inLanguage": "id",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/mlis/og.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Alhazme",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://alhaz.me/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "mLIS",
+          "item": "https://alhaz.me/work/mlis/id/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/mlis/service-patient-list.webp">
+  <link rel="stylesheet" href="/work/assets/flik.css">
+  <link rel="stylesheet" href="/work/assets/legacy.css">
+</head>
+<body class="theme-mlis">
+  <a class="skip" href="#main">Lompat ke konten</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Studi kasus · 2016">
+        <a class="opt" href="#overview">Ringkasan</a><a class="opt" href="#role">Peran</a><a class="opt" href="#architecture">Arsitektur</a><a class="opt" href="#implementation">Implementasi</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">Semua karya</a>
+        <a class="lang-link" href="/work/mlis/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Studi kasus · 2016</p>
+          <h1 id="hero-title"><span class="wordmark">mLIS</span> Aplikasi iPad untuk petugas lab</h1>
+          <p class="lede">Aplikasi iPad yang dipakai petugas sebuah laboratorium klinik di loket. Mereka mendaftarkan pasien, memilih dokter dan pemeriksaan, dan menyerahkan hasil. Saya adalah iOS engineer-nya.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Baca studi kasus</a>
+            <a class="btn btn-ghost" href="/#projects">Semua karya</a>
+          </div>
+        </div>
+        <figure class="hero-media hero-ipad"><img src="/work/assets/img/mlis/service-patient-list.webp" width="1400" height="1070" alt="Aplikasi iPad mLIS dalam bingkai iPad putih: daftar pasien di kiri dan data pasien di kanan." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Studi kasus · 2016">
+      <div class="wrap">
+        <dl>
+          <div><dt>Peran</dt><dd>iOS Engineer</dd></div><div><dt>Periode</dt><dd>September sampai Desember 2016</dd></div><div><dt>Platform</dt><dd>iPad, iOS 8.4 ke atas</dd></div><div><dt>Status</dt><dd>Dipakai internal oleh petugas lab</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Ringkasan proyek</h2></div>
+          <div class="prose reveal"><p>mLIS adalah mobile lab information system untuk iPad. Petugas sebuah laboratorium klinik memakainya untuk mendaftarkan pasien, memilih dokter dan kontraktor, memilih pemeriksaan, dan melihat total harga beserta diskon. Mereka juga mengikuti status pasien, menyerahkan hasil, dan membaca laporan omset.</p><p>Saya membangun aplikasi ini di Montazze Studio. Seorang partner studio membawa proyek ini ke Montazze. Project manager, yang juga UI/UX designer, membuat desainnya. Saya membangunnya dengan Swift.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">02</p>
+          <h2 id="role-title">Peran dan tanggung jawab saya</h2>
+          <p>Saya adalah iOS engineer. Tabel ini menunjukkan apa yang saya pegang dan siapa yang mengerjakan bagian lain.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Tingkat</th><th scope="col">Pekerjaan</th></tr></thead>
+            <tbody><tr><th scope="row">Dipegang</th><td>Aplikasi iPad dari commit pertama sampai build yang berjalan. Seluruh 63 commit di repositori adalah milik saya.</td></tr><tr><th scope="row">Menulis</th><td>Kontrak data dengan backend: daftar query untuk setiap layar dan request JSON, misalnya request untuk memilih dokter, kontraktor, dan komisi.</td></tr><tr><th scope="row">Dibangun</th><td>Registrasi, pengelolaan dokter dan kontraktor, pemilihan pemeriksaan dengan diskon, status pasien, serah terima hasil, laporan omset, dan simulasi harga.</td></tr><tr><th scope="row">Bekerja dengan</th><td>Tim backend yang membuat API. Project manager dan UI/UX designer yang membuat desain.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools yang saya pakai</h3>
+          <ul aria-label="Tools yang saya pakai"><li>Xcode</li><li>Swift 2</li><li>CocoaPods</li><li>Git</li><li>Bitbucket</li><li>Sketch (untuk membaca desain)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="architecture-title">Arsitektur</h2>
+          <p>Aplikasi iPad berkomunikasi dengan server lab. Petugas mengetik alamat server di aplikasi, lalu aplikasi mengujinya sebelum login. Realm menyimpan data master di iPad. Ini gambaran umum, bukan peta layanan yang sebenarnya.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ml-arch-t ml-arch-d" style="min-width:860px"><title id="ml-arch-t">Arsitektur mLIS</title><desc id="ml-arch-d">View controller memanggil presenter. Presenter memanggil API controller, lalu API controller memanggil server lab. Realm menyimpan data master di iPad.</desc><defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--ink-2)"/></marker><marker id="ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--orange-ink)"/></marker></defs><rect width="100%" height="100%" fill="var(--tint)"/><text x="24" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--orange-ink)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">APLIKASI IPAD</text><text x="724" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">LAB</text><path class="wire" pathLength="1" d="M 204 120 L 246 120" fill="none" stroke="var(--orange-ink)" stroke-width="1.6" marker-end="url(#ar-a)"/><path class="wire" pathLength="1" d="M 446 120 L 496 120" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 676 120 L 722 120" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire wire-dash" pathLength="1" d="M 346 168 L 346 206" fill="none" stroke="var(--ink-2)" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="24" y="80" width="180" height="80" rx="8" fill="var(--blue-tint)" stroke="var(--navy)" stroke-width="1.4"/><text x="114.0" y="116.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">View controller</text><text x="114.0" y="134.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">layar · storyboard</text><rect x="250" y="70" width="196" height="100" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="348.0" y="107.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Presenter</text><text x="348.0" y="125.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">15</text><text x="348.0" y="141.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">callback success / failed</text><rect x="500" y="80" width="176" height="80" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="588.0" y="107.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">API controller</text><text x="588.0" y="125.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">15 · /api/v1</text><text x="588.0" y="141.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Alamofire · SwiftyJSON</text><rect x="726" y="80" width="110" height="80" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="781.0" y="125.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Server lab</text><rect x="250" y="210" width="196" height="56" rx="8" fill="#ffffff" stroke="var(--ink-2)" stroke-width="1.4" stroke-dasharray="5,4"/><text x="348.0" y="234.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Realm</text><text x="348.0" y="252.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">10 daftar data master</text></svg></div>
+          <figcaption>Gambaran umum. Nama layanan dan endpoint tidak ditampilkan. <span class="scroll-hint">Geser untuk melihat diagram penuh.</span></figcaption>
+        </figure>
+        <h3 class="sub reveal">Di dalam aplikasi</h3>
+        <p class="arch-text reveal">Aplikasi memakai MVP. View controller menampilkan layar dan mengirim aksi pengguna ke presenter. Presenter memanggil API controller, membaca JSON, dan menjawab view melalui protocol dengan callback success dan failed. Ada 15 presenter, 15 API controller, dan 21 model.</p>
+        <div style="margin-top:28px"><dl class="found reveal"><div><dt>Pengaturan server</dt><dd>Petugas mengisi alamat server di aplikasi. Aplikasi memanggil endpoint uji, lalu menampilkan login.</dd></div><div><dt>Data master</dt><dd>Realm menyimpan 10 daftar di iPad: kota, negara, pendidikan, grup pemeriksaan, pekerjaan, janji, agama, spesialisasi, status, dan gelar. Daftar ini tersinkron saat menu dibuka. Sebuah tombol menyinkronkannya secara manual.</dd></div><div><dt>Harga dan diskon</dt><dd>Aplikasi menghitung harga sebelum dan sesudah diskon untuk setiap pemeriksaan, lalu subtotal, diskon, dan grand total.</dd></div><div><dt>Foto</dt><dd>Foto pasien diunggah dengan request multipart.</dd></div><div><dt>Laporan</dt><dd>Laporan omset dimuat di web view. Aplikasi memeriksa rentang tanggal lebih dulu.</dd></div><div><dt>Sesi</dt><dd>Penyimpan preferensi menjaga status login, alamat server, dan user ID.</dd></div></dl></div>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Stack"><li>Swift 2</li><li>Xcode</li><li>CocoaPods</li><li>Realm</li><li>Alamofire</li><li>SwiftyJSON</li><li>SDWebImage</li><li>SCLAlertView</li><li>SKPhotoBrowser</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="implementation-title">Implementasi</h2>
+          <p>Alur registrasi dan layar-layar aplikasi.</p>
+        </div>
+        <h3 class="sub reveal">Alur registrasi</h3>
+        <ol class="how"><li class="reveal"><strong>Cari atau buat pasien</strong><p>Petugas mencari di daftar pasien atau membuat pasien baru dengan foto.</p></li><li class="reveal"><strong>Pilih dokter dan kontraktor</strong><p>Petugas memilih dokter dan kontraktor, dan menetapkan komisi untuk setiap dokter.</p></li><li class="reveal"><strong>Pilih pemeriksaan</strong><p>Petugas memilih pemeriksaan per grup. Aplikasi menampilkan harga, diskon, dan total.</p></li><li class="reveal"><strong>Registrasi</strong><p>Aplikasi mengirim request dan menampilkan nomor lab.</p></li><li class="reveal"><strong>Ikuti status</strong><p>Petugas melihat status setiap pasien dan tiga checkup terakhir.</p></li><li class="reveal"><strong>Serahkan hasil</strong><p>Petugas menandai hasil sebagai sudah diserahkan. Laporan omset menampilkan total untuk rentang tanggal.</p></li></ol>
+        <h3 class="sub reveal">Layar</h3>
+        <ul class="shots shots-ipad"><li class="reveal"><figure><img src="/work/assets/img/mlis/service-patient-list.webp" width="1400" height="1070" alt="Daftar pasien dan data pasien" loading="lazy" decoding="async"><figcaption>Daftar dan data pasien</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/mlis/service-choose-doctor-contractor.webp" width="1000" height="764" alt="Pemilihan dokter dan kontraktor" loading="lazy" decoding="async"><figcaption>Dokter dan kontraktor</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/mlis/price-simulation.webp" width="1000" height="764" alt="Simulasi harga" loading="lazy" decoding="async"><figcaption>Simulasi harga</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/mlis/patient-status.webp" width="1000" height="764" alt="Tabel status pasien" loading="lazy" decoding="async"><figcaption>Status pasien</figcaption></figure></li></ul>
+        <p class="tools-note reveal">Layar-layar ini berasal dari file desain, bukan tangkapan layar aplikasi yang dirilis. Semua data pasien adalah data contoh.</p>
+        <ul class="areas areas-gap reveal"><li><strong>Registrasi</strong><span>Daftar pasien dengan pencarian, dan data pasien. Buat, ubah, dan hapus.</span></li><li><strong>Dokter dan kontraktor</strong><span>Daftar dan formulir. Pilih dokter dan kontraktor untuk satu kunjungan.</span></li><li><strong>Pemeriksaan dan diskon</strong><span>Pemeriksaan per grup, daftar permintaan, diskon, dan total harga.</span></li><li><strong>Status pasien</strong><span>Status per nomor lab, dan tiga checkup terakhir.</span></li><li><strong>Serah terima hasil</strong><span>Daftar hasil dan pembaruan saat petugas menyerahkannya.</span></li><li><strong>Laporan omset</strong><span>Laporan untuk rentang tanggal, dengan pemeriksaan tanggal.</span></li><li><strong>Simulasi harga</strong><span>Pengecekan harga sebelum registrasi.</span></li><li><strong>Server dan login</strong><span>Alamat server, uji koneksi, dan login.</span></li></ul>
+        <div class="v-notes reveal"><p>Satu halaman, tiga tabel: halaman pemeriksaan menampilkan daftar dokter, daftar pemeriksaan, dan pemeriksaan yang diminta pada saat yang sama. Setiap tabel punya sumber data dan status pilihan sendiri.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p><h2 id="lessons-title">Pelajaran yang saya dapat</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Tulis kontrak data dengan backend.</strong><p>Saya menulis daftar query dan request JSON untuk layar-layar aplikasi. Hal ini mengajarkan saya merancang layar dan data bersama-sama.</p></li><li class="reveal"><strong>Pelajari Auto Layout di layar besar.</strong><p>iPad memiliki layar besar dan banyak elemen dalam satu halaman. Auto Layout membuat satu tata letak muat dengan konten di layar besar.</p></li><li class="reveal"><strong>Bangun desain sampai pixel perfect.</strong><p>Saya mengikuti desain Sketch dengan teliti, lalu memperbaiki jarak dan font di iPad.</p></li><li class="reveal"><strong>Simpan data master di perangkat.</strong><p>Realm menyimpan daftar yang dibutuhkan petugas setiap hari di iPad, dan sebuah tombol menyinkronkannya secara manual.</p></li><li class="reveal"><strong>Satu halaman dapat mengelola banyak tabel.</strong><p>Halaman dengan tiga table view membutuhkan sumber data yang jelas dan status pilihan yang jelas untuk masing-masing tabel.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">Karya lainnya</h2>
+          <p>Ini karya awal dari 2016. Lihat studi kasus yang lebih baru di portofolio.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#projects">Semua karya</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/mlis/" lang="en" hreflang="en">English</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
