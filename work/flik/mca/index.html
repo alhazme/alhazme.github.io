@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLIK Merchant Cash Advance: onboarding and order data service | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi led the first service for FLIK Merchant Cash Advance in Go and Python: spec first, a merchant onboarding wizard, order data from store platforms and uploaded files, an AI column mapper, and background jobs.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/flik/mca/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/flik/mca/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/flik/mca/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/flik/mca/">
+  <meta name="theme-color" content="#012d5e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/flik/mca/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="FLIK Merchant Cash Advance: onboarding and order data service">
+  <meta property="og:description" content="A new FLIK product that grew out of bulk purchase: a Go and Python service for merchant onboarding and order data, built spec first with Claude Code and OpenCode.">
+  <meta property="og:image" content="https://alhaz.me/images/flik-1600.webp">
+  <meta property="og:image:alt" content="FLIK app screens: home feed, orders, checkout and profile.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FLIK Merchant Cash Advance: onboarding and order data service">
+  <meta name="twitter:description" content="A new FLIK product that grew out of bulk purchase: a Go and Python service for merchant onboarding and order data, built spec first with Claude Code and OpenCode.">
+  <meta name="twitter:image" content="https://alhaz.me/images/flik-1600.webp">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/flik/mca/#article",
+      "headline": "FLIK Merchant Cash Advance: onboarding and order data service",
+      "description": "How Moch Fariz Al Hazmi led the first service for FLIK Merchant Cash Advance in Go and Python: spec first, a merchant onboarding wizard, order data from store platforms and uploaded files, an AI column mapper, and background jobs.",
+      "url": "https://alhaz.me/work/flik/mca/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/images/flik-1600.webp",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FLIK case study",
+          "item": "https://alhaz.me/work/flik/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCA",
+          "item": "https://alhaz.me/work/flik/mca/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="/work/assets/flik.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study sections">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Decisions</a>
+        <a class="btn btn-quiet btn-sm" href="/work/flik/">All FLIK case studies</a>
+        <a class="lang-link" href="/work/flik/mca/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-solo" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">FLIK deep dive</p>
+          <h1 id="hero-title"><span class="wordmark"><span class="wm-f">F</span>LIK</span> Merchant Cash Advance</h1>
+          <p class="lede">Bulk purchase grew into Merchant Cash Advance, a separate FLIK product. I led the first service for it, from the specification to the onboarding flow and the order data pipeline.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/work/flik/">All FLIK case studies</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Facts">
+      <div class="wrap">
+        <dl><div><dt>Role</dt><dd>Lead backend engineer</dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Go, Python, PostgreSQL and Redis</dd></div><div><dt>Platform</dt><dd>Flik MCA service</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>Merchant Cash Advance (MCA) started inside the Flik bulk purchase program. It then became its own product, because it brought new merchants and new partners to Flik.</p><p>In 2026 I led the first service for MCA. I wrote the RFC and the specification first. Then I wrote most of the code: sign-up, an onboarding wizard, order data from store platforms and uploaded files, and the jobs that run in the background.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Business problem</h2></div>
+          <div class="prose reveal"><p>A merchant needs to show its sales history so that Flik can check it. That history lives in many places. Some merchants sell through a marketplace or an order management system (OMS). Some only have an export file.</p><p>The data does not look the same in every source. Column names differ, date formats differ, and the same order can appear twice. A new product in a sensitive domain also needs a clear plan before code.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>The table shows what I led and what I shared with the team.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Led</th><td>The first MCA service in Go, and a separate Python service for the AI agent. I wrote most of the code. I wrote the RFC, the specification and the blueprint, and kept them up to date.</td></tr><tr><th scope="row">Built</th><td>Sign-up and sign-in, the five-step onboarding wizard, the store platform link, the order file upload and date parsing, the AI column mapper, the scoring check job, and the rule that removes conflicting data.</td></tr><tr><th scope="row">Shared</th><td>Other engineers worked on the same service and on the rest of Flik.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools I used</h3>
+          <ul aria-label="Tools I used"><li>Go</li><li>Python</li><li>PostgreSQL</li><li>Redis</li><li>GitHub</li><li>Jira</li><li>Claude Code</li><li>OpenCode</li></ul>
+        </div>
+        <p class="tools-note reveal">I used Claude Code and OpenCode on this work, not on the mobile app.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Technical challenges</h2>
+          <p>These problems shaped the architecture and the decisions below.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Many data sources</strong><span>Order data comes from store platforms and from uploaded files.</span></li><li class="reveal"><strong>Columns that differ</strong><span>Each file names its columns in its own way.</span></li><li class="reveal"><strong>Dates that differ</strong><span>Marketplace exports and CSV files write dates in different formats.</span></li><li class="reveal"><strong>Duplicate and conflicting rows</strong><span>The same order can arrive from two sources with different values.</span></li><li class="reveal"><strong>Slow work</strong><span>Fetching orders and running a check can take a long time. A request must not wait for it.</span></li><li class="reveal"><strong>A new product, no code yet</strong><span>The team needed a clear plan to build on.</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>The service has two ways to get order data. Both end in a scoring check. This is a general view, not the real service map, and the order of steps is simplified.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-mca-title fk-mca-desc" style="min-width:880px"><title id="fk-mca-title">MCA onboarding and data flow</title><desc id="fk-mca-desc">A merchant signs up, goes through a five-step wizard and picks a data source. A store platform link fetches orders in a background job. A document upload goes through an AI agent that maps columns and a parser that reads dates. Conflicting rows are removed. A scoring check then runs as a background job.</desc><defs><marker id="fk-mca-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-mca-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><text x="20" y="28" fill="#012d5e" font-size="10" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.08em">ONBOARDING</text><rect x="20" y="38" width="140" height="60" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="90.0" y="65.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Sign up, sign in</text><text x="90.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">email code</text><rect x="190" y="38" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="260.0" y="65.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Wizard</text><text x="260.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">five steps</text><rect x="360" y="38" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="430.0" y="65.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Data source</text><text x="430.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">platform or file</text><path class="wire" pathLength="1" d="M 160 68.0 L 186 68.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-mca-arrow)"/><path class="wire" pathLength="1" d="M 330 68.0 L 356 68.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-mca-arrow)"/><text x="20" y="138" fill="#012d5e" font-size="10" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.08em">OPTION A: STORE PLATFORM</text><rect x="20" y="148" width="140" height="60" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="90.0" y="175.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Platform link</text><text x="90.0" y="192.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">marketplace or OMS</text><rect x="190" y="148" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="260.0" y="175.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Fetch orders</text><text x="260.0" y="192.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">background job</text><path class="wire" pathLength="1" d="M 160 178 L 186 178" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-mca-arrow)"/><text x="20" y="248" fill="#012d5e" font-size="10" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.08em">OPTION B: DOCUMENT UPLOAD</text><rect x="20" y="258" width="140" height="60" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="90.0" y="285.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Upload</text><text x="90.0" y="302.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">order history file</text><rect x="190" y="258" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="260.0" y="285.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Map columns</text><text x="260.0" y="302.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">AI agent, Python</text><rect x="360" y="258" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="430.0" y="285.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Read dates</text><text x="430.0" y="302.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">several formats</text><rect x="530" y="258" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="600.0" y="285.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Remove conflicts</text><text x="600.0" y="302.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">duplicate rows</text><path class="wire" pathLength="1" d="M 160 288.0 L 186 288.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-mca-arrow)"/><path class="wire" pathLength="1" d="M 330 288.0 L 356 288.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-mca-arrow)"/><path class="wire" pathLength="1" d="M 500 288.0 L 526 288.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-mca-arrow)"/><rect x="700" y="258" width="140" height="60" rx="8" fill="#fdeee6" stroke="#c24a14" stroke-width="1.2"/><text x="770.0" y="285.0" fill="#c24a14" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Scoring check</text><text x="770.0" y="302.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">background job</text><path class="wire" pathLength="1" d="M 670 288 L 696 288" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-mca-arrow)"/><path class="wire wire-dash" pathLength="1" d="M 330 178 L 770 178 L 770 254" fill="none" stroke="#4d5d74" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fk-mca-arrow)"/><rect x="504.0" y="162" width="92.0" height="13" rx="2" fill="#f5f8fc"/><text x="550" y="172" fill="#4d5d74" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FEEDS THE CHECK</text></svg></div>
+          <figcaption>General view. Names are examples. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
+        </figure>
+        
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Technology"><li>Go</li><li>Python</li><li>PostgreSQL</li><li>Redis</li><li>Background jobs</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="decisions-title">Engineering decisions</h2>
+        </div>
+        <div class="pairs"><article class="pair reveal"><h4>Spec first</h4><div class="pair-body"><div class="p"><b>Problem</b>A new product with a sensitive domain can drift if the team starts with code.</div><div class="d"><b>Decision</b>I wrote the RFC, the specification and the blueprint before the main code, and I kept them current as the service grew.</div></div></article><article class="pair reveal"><h4>Background jobs for slow steps</h4><div class="pair-body"><div class="p"><b>Problem</b>Fetching orders from a platform and running the scoring check are slow.</div><div class="d"><b>Decision</b>Both run as background jobs. The request returns fast, and the job does the work.</div></div></article><article class="pair reveal"><h4>An AI agent for column mapping</h4><div class="pair-body"><div class="p"><b>Problem</b>Uploaded files name their columns in many ways. A fixed map for each format does not scale.</div><div class="d"><b>Decision</b>A separate Python service uses an AI agent to map the columns of an uploaded file to the Flik schema. The Go service keeps the rest of the logic.</div></div></article><article class="pair reveal"><h4>One reader for many date formats</h4><div class="pair-body"><div class="p"><b>Problem</b>Marketplace exports and CSV files write dates in different ways.</div><div class="d"><b>Decision</b>The upload step reads several date formats, so later steps get one clean form.</div></div></article><article class="pair reveal"><h4>Remove conflicts early</h4><div class="pair-body"><div class="p"><b>Problem</b>The same order can arrive from two sources.</div><div class="d"><b>Decision</b>A rule resolves conflicting rows, so the check works on one version of each order.</div></div></article></div>
+      </div>
+    </section>
+
+    <section class="section" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>The main parts of the service.</p>
+        </div>
+        <ul class="areas reveal" aria-label="Work in time order"><li><strong>Sign-up and sign-in</strong><span>Merchant accounts with an email code.</span></li><li><strong>Onboarding wizard</strong><span>Five steps that take a merchant from account to data source.</span></li><li><strong>Store platform link</strong><span>A link to a marketplace or an OMS, with a background job that fetches orders.</span></li><li><strong>File upload</strong><span>Order history upload with date parsing for several formats.</span></li><li><strong>AI column mapper</strong><span>A Python service that maps file columns to the Flik schema.</span></li><li><strong>Scoring check</strong><span>A check that runs as a background job.</span></li><li><strong>Docs</strong><span>RFC, specification and blueprint in the repository.</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="results-title">Impact and results</h2>
+          <p>MCA became its own Flik product. It brought new merchants and new partners to Flik.</p><p>I do not publish business numbers or the rules of the scoring check.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">More about this work</h2>
+          <p>See the FLIK overview, or the other deep dives.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/work/flik/">All FLIK case studies</a>
+          <a class="btn btn-ghost" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+    <section class="section cs-more" aria-label="More about this work"><div class="wrap"><div class="cs-links"><a class="cs-link" href="/work/flik/jne-integration/"><strong>JNE shipping and area mapping</strong><span>I built the direct link between the Flik shipping service and JNE, a national courier in Indonesia. It covers rates, orders, cancellation and tracking.</span></a><a class="cs-link" href="/work/flik/bulk-purchase/"><strong>Bulk purchase: period limits and safe counting</strong><span>In the Flik bulk purchase program, Flik collects an amount from completed merchant orders, up to a limit. I built the period limits, the rollover and the safe counting that keep the totals right.</span></a><a class="cs-link" href="/work/flik/voucher/"><strong>Vouchers: claim, apply, redeem and roll back</strong><span>A shopper can claim a voucher in the FLIK app and use it on an order. I built the voucher APIs for the app, the redeem step and the first voucher pages.</span></a></div></div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/flik/mca/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
