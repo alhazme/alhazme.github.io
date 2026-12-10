@@ -25,7 +25,9 @@
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); }
 @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } }
 .shot { margin: clamp(24px, 4vw, 40px) 0 0; }
-.shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-panel); background: #fff; box-shadow: var(--shadow); }
+/* iPad frame: bezel colour sampled from the Collins image on the homepage (#131215). */
+.ipad { background: #131215; padding: 3.4%; border-radius: 4.6% / 6%; box-shadow: inset 0 0 0 1.5px #3b3a3f, 0 1px 2px rgba(10, 37, 64, 0.08), 0 18px 40px rgba(10, 37, 64, 0.18); }
+.ipad img { display: block; width: 100%; height: auto; border-radius: 1.2% / 1.6%; background: #fff; }
 .shot figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 .shots > figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.shots > figure:last-child:nth-child(odd) img { max-width: 560px; }
+.shots > figure:last-child:nth-child(odd) .ipad { max-width: 560px; }
