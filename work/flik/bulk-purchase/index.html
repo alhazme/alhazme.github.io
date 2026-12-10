@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLIK bulk purchase: period limits and safe counting | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi built period limits, rollover, priority and safe counting for the FLIK bulk purchase collection flow in Go, with a Redis lock and an atomic MongoDB update.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/flik/bulk-purchase/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/flik/bulk-purchase/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/flik/bulk-purchase/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/flik/bulk-purchase/">
+  <meta name="theme-color" content="#012d5e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/flik/bulk-purchase/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="FLIK bulk purchase: period limits and safe counting">
+  <meta property="og:description" content="Go backend work on FLIK bulk purchase: daily, weekly and monthly limits, rollover of unused limit, and a lock with an atomic update.">
+  <meta property="og:image" content="https://alhaz.me/images/flik-1600.webp">
+  <meta property="og:image:alt" content="FLIK app screens: home feed, orders, checkout and profile.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FLIK bulk purchase: period limits and safe counting">
+  <meta name="twitter:description" content="Go backend work on FLIK bulk purchase: daily, weekly and monthly limits, rollover of unused limit, and a lock with an atomic update.">
+  <meta name="twitter:image" content="https://alhaz.me/images/flik-1600.webp">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/flik/bulk-purchase/#article",
+      "headline": "FLIK bulk purchase: period limits and safe counting",
+      "description": "How Moch Fariz Al Hazmi built period limits, rollover, priority and safe counting for the FLIK bulk purchase collection flow in Go, with a Redis lock and an atomic MongoDB update.",
+      "url": "https://alhaz.me/work/flik/bulk-purchase/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/images/flik-1600.webp",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FLIK case study",
+          "item": "https://alhaz.me/work/flik/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Period limits",
+          "item": "https://alhaz.me/work/flik/bulk-purchase/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="/work/assets/flik.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study sections">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Decisions</a><a class="opt" href="#testing">Testing</a>
+        <a class="btn btn-quiet btn-sm" href="/work/flik/">All FLIK case studies</a>
+        <a class="lang-link" href="/work/flik/bulk-purchase/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-solo" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">FLIK deep dive</p>
+          <h1 id="hero-title"><span class="wordmark"><span class="wm-f">F</span>LIK</span> Bulk purchase: period limits and safe counting</h1>
+          <p class="lede">In the Flik bulk purchase program, Flik collects an amount from completed merchant orders, up to a limit. I built the period limits, the rollover and the safe counting that keep the totals right.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/work/flik/">All FLIK case studies</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Facts">
+      <div class="wrap">
+        <dl><div><dt>Role</dt><dd>Backend engineer in Go</dd></div><div><dt>Period</dt><dd>August 2025 to March 2026</dd></div><div><dt>Stack</dt><dd>Go, MongoDB and Redis</dd></div><div><dt>Platform</dt><dd>Flik order service</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>A merchant can have a bulk purchase project in Flik. When one of the merchant orders is completed, the order service can collect an amount from that order. The service stops when a limit is reached.</p><p>Another engineer built the first version in late 2024. From August 2025 I extended it. I added limits for each period, a rollover of unused limit, priority for projects that run at the same time, and safe counting.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Business problem</h2></div>
+          <div class="prose reveal"><p>Merchants have cash flow needs. Some need a daily amount to run the business. Some need a weekly amount for a supplier. Some plan by the month. Without limits for each period, nobody controls how fast Flik collects. A merchant could lose working capital, and the team had to pause collection by hand.</p><p>A second problem was the count. Two orders can complete at the same time. Totals were also kept in more than one place, and they did not always match.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>This work was on the Go order service. The table shows what I owned and what came from others.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Owned</th><td>The period logic: limits for each period, rollover, and the atomic counting. Also the priority rule for projects that run at the same time, the buy-back handling, the data repair scripts, and the tests.</td></tr><tr><th scope="row">Shared</th><td>The first bulk purchase service was built by another engineer. The payment service works out the amount to collect when a payment is verified. My work is on the order side: when to collect, and how much.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools I used</h3>
+          <ul aria-label="Tools I used"><li>Go</li><li>MongoDB</li><li>Redis</li><li>GitHub</li><li>Jira</li><li>Claude Code</li><li>OpenCode</li></ul>
+        </div>
+        <p class="tools-note reveal">I used Claude Code and OpenCode on the Flik backend work, not on the mobile app.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Technical challenges</h2>
+          <p>These problems shaped the architecture and the decisions below.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Orders complete at the same time</strong><span>Two requests can read the same remaining limit and both add to it.</span></li><li class="reveal"><strong>Limits for each period</strong><span>Daily, weekly, monthly and all-time limits have different boundaries.</span></li><li class="reveal"><strong>Unused limit</strong><span>A limit that a merchant did not use must not disappear at the end of a period.</span></li><li class="reveal"><strong>Projects that overlap</strong><span>One merchant can have more than one active project. The service needs one clear rule to choose.</span></li><li class="reveal"><strong>Partial collection</strong><span>An order can be larger than the remaining limit. The service must collect only the rest.</span></li><li class="reveal"><strong>Totals that do not match</strong><span>The same amount lived in more than one collection, and the totals did not agree.</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>The collect step runs when an order is completed. This is a general view of the flow, not the real code.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-rec-title fk-rec-desc" style="min-width:880px"><title id="fk-rec-title">Collect step for a completed order</title><desc id="fk-rec-desc">A completed order triggers a check. If the order must be collected, the service takes a lock for the bulk purchase, moves unused limit from earlier periods, and adds the amount with one atomic conditional update. The result is a full amount, the remaining amount only, or nothing. The service then saves an order record and releases the lock.</desc><defs><marker id="fk-rec-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-rec-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><text x="20" y="28" fill="#012d5e" font-size="10" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.08em">ORDER COMPLETED</text><path class="wire" pathLength="1" d="M 160 68 L 186 68" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-rec-arrow)"/><path class="wire" pathLength="1" d="M 330 68 L 356 68" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-rec-arrow)"/><path class="wire" pathLength="1" d="M 500 68 L 526 68" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-rec-arrow)"/><path class="wire" pathLength="1" d="M 670 68 L 696 68" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-rec-arrow)"/><rect x="20" y="38" width="140" height="60" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="90.0" y="65.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Order completed</text><text x="90.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">event</text><polygon points="260,34 330,68 260,102 190,68" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="260" y="69" fill="#0b1f3a" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Collect?</text><text x="260" y="83" fill="#4d5d74" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">rules and limit</text><rect x="360" y="38" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="430.0" y="65.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Take lock</text><text x="430.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">per bulk purchase</text><rect x="530" y="38" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="600.0" y="65.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Roll over</text><text x="600.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">unused limit moves on</text><rect x="700" y="38" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="770.0" y="65.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Atomic add</text><text x="770.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">one conditional update</text><path class="wire" pathLength="1" d="M 770 98 L 770 158" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-rec-arrow)"/><text x="20" y="138" fill="#012d5e" font-size="10" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.08em">RESULT AND CLEAN UP</text><rect x="700" y="160" width="140" height="60" rx="8" fill="#fdeee6" stroke="#c24a14" stroke-width="1.2"/><text x="770.0" y="187.0" fill="#c24a14" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Result</text><text x="770.0" y="204.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">full, rest, or none</text><rect x="530" y="160" width="140" height="60" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="600.0" y="187.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Save record</text><text x="600.0" y="204.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">for reports</text><rect x="360" y="160" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="430.0" y="187.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Release lock</text><text x="430.0" y="204.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">even if cancelled</text><path class="wire" pathLength="1" d="M 700 190 L 674 190" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-rec-arrow)"/><path class="wire" pathLength="1" d="M 530 190 L 504 190" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-rec-arrow)"/></svg></div>
+          <figcaption>General view. Names are examples. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
+        </figure>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-roll-title fk-roll-desc" style="min-width:880px"><title id="fk-roll-title">Rollover of unused limit</title><desc id="fk-roll-desc">Period one has a limit and an amount collected. The unused part moves to period two, which then has a larger limit. Period three follows the same rule.</desc><defs><marker id="fk-roll-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-roll-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><rect x="20" y="40" width="230" height="66" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="135.0" y="70.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Period 1</text><text x="135.0" y="87.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">limit L, collected c</text><rect x="325" y="40" width="230" height="66" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="440.0" y="70.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Period 2</text><text x="440.0" y="87.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">limit L + unused</text><rect x="630" y="40" width="230" height="66" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="745.0" y="70.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Period 3</text><text x="745.0" y="87.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">same rule again</text><path class="wire" pathLength="1" d="M 250 73 L 321 73" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-roll-arrow)"/><path class="wire" pathLength="1" d="M 555 73 L 626 73" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-roll-arrow)"/><rect x="241.8" y="50" width="86.4" height="13" rx="2" fill="#f5f8fc"/><text x="285" y="60" fill="#4d5d74" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">UNUSED = L - c</text><rect x="569.2" y="50" width="41.6" height="13" rx="2" fill="#f5f8fc"/><text x="590" y="60" fill="#4d5d74" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">UNUSED</text></svg></div>
+          <figcaption>Rollover in general terms. L is the limit and c is the amount collected. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
+        </figure>
+        
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Technology"><li>Go</li><li>MongoDB</li><li>Redis</li><li>Distributed lock</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="decisions-title">Engineering decisions</h2>
+        </div>
+        <div class="pairs"><article class="pair reveal"><h4>A lock for each project</h4><div class="pair-body"><div class="p"><b>Problem</b>Two completions at the same time must not both collect.</div><div class="d"><b>Decision</b>A Redis lock for each bulk purchase starts before the collect check and ends after the order record is saved. The code releases the lock with a separate context, so the lock is released even when the request is cancelled.</div></div></article><article class="pair reveal"><h4>One atomic update</h4><div class="pair-body"><div class="p"><b>Problem</b>A read followed by a write lets two requests pass the same check.</div><div class="d"><b>Decision</b>One conditional update in MongoDB checks that limit remains, adds the amount, and marks the period completed when nothing remains. The update supports partial collection: the service collects only the rest.</div></div></article><article class="pair reveal"><h4>Rollover of unused limit</h4><div class="pair-body"><div class="p"><b>Problem</b>A limit that is not used would be lost at the end of a period.</div><div class="d"><b>Decision</b>When an order completes, the unused limit of earlier periods moves to the current period. This works for daily, weekly and monthly periods. A fourth type, all-time, has no period boundary.</div></div></article><article class="pair reveal"><h4>Priority for projects at the same time</h4><div class="pair-body"><div class="p"><b>Problem</b>One merchant can have two active projects. A strict ban on overlap blocks real use.</div><div class="d"><b>Decision</b>I removed the strict overlap check. Each project has a priority. When the first project has nothing left to collect, the service moves to the next priority.</div></div></article><article class="pair reveal"><h4>Repair old data and show silent problems</h4><div class="pair-body"><div class="p"><b>Problem</b>Totals in different collections did not agree, and some problems were silent.</div><div class="d"><b>Decision</b>I fixed the causes of the mismatch for the recollection amount, and I wrote scripts that repair older data. Each flow has an identifier in the logs, so a silent problem can be traced.</div></div></article></div>
+      </div>
+    </section>
+
+    <section class="section" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>The main parts of the work.</p>
+        </div>
+        <ul class="areas reveal" aria-label="Work in time order"><li><strong>Periods</strong><span>Daily, weekly, monthly and all-time periods, created in advance for each project.</span></li><li><strong>Rollover</strong><span>Unused limit moves from earlier periods to the current one when an order completes.</span></li><li><strong>Priority</strong><span>A priority for each project and a flag that allows projects to run in parallel.</span></li><li><strong>Order records</strong><span>A record for each collected order, kept for reports and for checks of the totals.</span></li><li><strong>Buy-back</strong><span>When a project changes to buy-back, its active periods change to incomplete.</span></li><li><strong>Data repair</strong><span>Migrations that repair older data after the fixes for the totals.</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="testing-title">Testing and reliability</h2>
+          <p>I wrote the tests with the code. Each fix for a mismatch came with a test.</p>
+        </div>
+        <ul class="quality"><li class="reveal"><strong>Unit tests</strong><p>Tests with mocks for the collect check, the rollover and the limit rules.</p></li><li class="reveal"><strong>Race condition</strong><p>A fix for a race condition came with the lock and the atomic update. Fixes for a difference in the amount and for over-collection came with tests.</p></li><li class="reveal"><strong>Traceable flows</strong><p>Logs carry a flow identifier. This helps to find silent problems.</p></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <p class="sec-num" aria-hidden="true">09</p>
+          <h2 id="results-title">Impact and results</h2>
+          <p>Engineering results that I can describe: a period limit that two requests cannot pass, unused limit that moves forward, one rule for projects that overlap, and a repair for older data.</p><p>I do not publish amounts or business numbers for this work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Lessons learned</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Check and update in one step.</strong><p>A read followed by a write is not safe when requests run at the same time. One conditional update is.</p></li><li class="reveal"><strong>Release a lock even when the request stops.</strong><p>A lock that depends on the request can stay forever. A separate context releases it.</p></li><li class="reveal"><strong>Name the source of truth.</strong><p>When one amount lives in many places, the totals drift. Decide which record is true, and keep the others as reports.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">More about this work</h2>
+          <p>See the FLIK overview, or the other deep dives.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/work/flik/">All FLIK case studies</a>
+          <a class="btn btn-ghost" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+    <section class="section cs-more" aria-label="More about this work"><div class="wrap"><div class="cs-links"><a class="cs-link" href="/work/flik/jne-integration/"><strong>JNE shipping and area mapping</strong><span>I built the direct link between the Flik shipping service and JNE, a national courier in Indonesia. It covers rates, orders, cancellation and tracking.</span></a><a class="cs-link" href="/work/flik/voucher/"><strong>Vouchers: claim, apply, redeem and roll back</strong><span>A shopper can claim a voucher in the FLIK app and use it on an order. I built the voucher APIs for the app, the redeem step and the first voucher pages.</span></a></div></div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/flik/bulk-purchase/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

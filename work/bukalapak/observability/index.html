@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bukalapak Observability, engineering case study | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi added section trackers, a load-time tracker and an API latency tracker to the Bukalapak iOS app, with a filter for personal data.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/bukalapak/observability/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/bukalapak/observability/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/bukalapak/observability/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/bukalapak/observability/">
+  <meta name="theme-color" content="#24202b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/bukalapak/observability/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Bukalapak Observability, iOS engineering case study">
+  <meta property="og:description" content="How Moch Fariz Al Hazmi added section trackers, a load-time tracker and an API latency tracker to the Bukalapak iOS app, with a filter for personal data.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/bukalapak/obs-og.jpg">
+  <meta property="og:image:alt" content="Diagram: section tracker, load-time tracker and API latency tracker send events to analytics.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bukalapak Observability, iOS engineering case study">
+  <meta name="twitter:description" content="How Moch Fariz Al Hazmi added section trackers, a load-time tracker and an API latency tracker to the Bukalapak iOS app, with a filter for personal data.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/bukalapak/obs-og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/bukalapak/observability/#article",
+      "headline": "Bukalapak Observability, iOS engineering case study",
+      "description": "How Moch Fariz Al Hazmi added section trackers, a load-time tracker and an API latency tracker to the Bukalapak iOS app, with a filter for personal data.",
+      "url": "https://alhaz.me/work/bukalapak/observability/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/bukalapak/obs-og.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bukalapak Observability case study",
+          "item": "https://alhaz.me/work/bukalapak/observability/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/bukalapak/obs-hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/work/assets/bukalapak.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi, back to the portfolio">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study sections">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Decisions</a><a class="opt" href="#testing">Testing</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
+        <a class="lang-link" href="/work/bukalapak/observability/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · Bukalapak</p>
+          <h1 id="hero-title"><span class="wordmark">Bukalapak</span> Observability for Commerce Pages</h1>
+          <p class="lede">A team cannot improve what it cannot see. I built trackers for each section and for each API call.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/#projects">All work</a>
+          </div>
+        </div>
+        <figure class="hero-media"><img src="/work/assets/img/bukalapak/obs-hero.webp" width="2400" height="1260" alt="Diagram: section tracker, load-time tracker and API latency tracker send events to analytics." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Project facts">
+      <div class="wrap">
+        <dl>
+          <div><dt>Role</dt><dd>iOS Engineer</dd></div><div><dt>Period</dt><dd>May 2021 to June 2022</dd></div><div><dt>Platform</dt><dd>Bukalapak iOS app, Swift</dd></div><div><dt>Status</dt><dd>Trackers in the app code</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>Bukalapak is a large online marketplace in Indonesia. I worked on its iOS app from January 2020 to September 2022.</p><p>Product teams needed data about how buyers use a page and how fast the page loads. I built the trackers for three areas: checkout, the product page and the transaction detail page.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Business problem</h2></div>
+          <div class="prose reveal"><p>Teams needed the same kind of data in each area. Each team did it in its own way.</p><p>Checkout has many sections. A team needs to know what happens in each section.</p><p>A slow product page is a problem. But the team did not know which section was slow.</p><p>The transaction detail page calls many endpoints. The team needed the time of each call.</p><p>I cannot share dashboards or business numbers from Bukalapak.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>I worked in the Checkout, Product Review and Transaction teams. This table shows what I built.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Built</th><td>A tracker for each checkout section, with enter and leave events.</td></tr><tr><th scope="row">Built</th><td>A fix so the address tracker does not send personal data.</td></tr><tr><th scope="row">Built</th><td>A load-time tracker for the product page, section by section.</td></tr><tr><th scope="row">Built</th><td>An API latency tracker for the transaction detail page.</td></tr><tr><th scope="row">Built</th><td>Pixel trackers for scroll and impression events in the transaction detail sections.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools in the repository</h3>
+          <ul aria-label="Tools in the repository"><li>Xcode</li><li>Swift</li><li>GitLab</li><li>Jira</li><li>SwiftLint</li><li>Danger</li></ul>
+        </div>
+        <p class="tools-note reveal">This list comes from the repository.</p>
+      </div>
+    </section>
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Technical challenges</h2>
+          <p>These problems shaped the work.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Many sections</strong><span>Checkout has about a dozen sections, and each one has its own events.</span></li><li class="reveal"><strong>Personal data</strong><span>An address event can hold names and phone numbers.</span></li><li class="reveal"><strong>Many fetches</strong><span>The product page loads data from many calls, and they finish at different times.</span></li><li class="reveal"><strong>Double events</strong><span>A screen can redraw. The tracker must send an event one time.</span></li><li class="reveal"><strong>Join the data</strong><span>Latency and events must connect to one visit.</span></li></ul>
+      </div>
+    </section>
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>Each area has its own tracker. All trackers send to the same pipeline. This is a general view.</p>
+        </div>
+        <figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bo-map-title bo-map-desc" style="min-width:900px"><title id="bo-map-title">Trackers in three areas</title><desc id="bo-map-desc">Checkout sections send events through a section tracker with a filter for personal data. The product page sends load-time events from fetch callbacks, one time. The transaction detail page sends API latency and pixel events. All events go to the analytics pipeline with one click ID for each visit.</desc><defs><marker id="bo-map-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="bo-map-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><text x="20" y="30" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">CHECKOUT</text><text x="20" y="120" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">PRODUCT PAGE</text><text x="20" y="210" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">TRANSACTION DETAIL</text><path class="wire" pathLength="1" d="M 170 65 L 230 65" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-map-ar)"/><path class="wire" pathLength="1" d="M 400 65 L 460 65" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-map-ar)"/><path class="wire" pathLength="1" d="M 590 65 L 640 65 L 640 150 L 696 150" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#bo-map-ar-a)"/><path class="wire" pathLength="1" d="M 170 155 L 230 155" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-map-ar)"/><path class="wire" pathLength="1" d="M 400 155 L 696 170" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#bo-map-ar-a)"/><path class="wire" pathLength="1" d="M 170 245 L 230 245" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-map-ar)"/><path class="wire" pathLength="1" d="M 400 245 L 660 245 L 660 195 L 696 195" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#bo-map-ar-a)"/><path class="wire" pathLength="1" d="M 170 304 L 230 304" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-map-ar)"/><path class="wire" pathLength="1" d="M 400 304 L 680 304 L 680 205 L 696 205" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#bo-map-ar-a)"/><rect x="20" y="40" width="150" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="95.0" y="70.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Each section</text><rect x="230" y="40" width="170" height="50" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="315.0" y="63.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Section tracker</text><text x="315.0" y="79.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">protocol + impl</text><rect x="460" y="40" width="130" height="50" rx="8" fill="#ffebeb" stroke="#d71149" stroke-width="1.2"/><text x="525.0" y="70.0" fill="#d71149" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">PII filter</text><rect x="20" y="130" width="150" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="95.0" y="160.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Fetch callbacks</text><rect x="230" y="130" width="170" height="50" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="315.0" y="153.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Load-time tracker</text><text x="315.0" y="169.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">send once</text><rect x="20" y="220" width="150" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="95.0" y="250.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Services</text><rect x="230" y="220" width="170" height="50" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="315.0" y="243.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">API latency tracker</text><text x="315.0" y="259.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">path, ms, ok, cache</text><rect x="20" y="284" width="150" height="40" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="95.0" y="309.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Sections</text><rect x="230" y="284" width="170" height="40" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="315.0" y="309.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Pixel tracker</text><rect x="700" y="110" width="180" height="120" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="790.0" y="168.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Analytics pipeline</text><text x="790.0" y="184.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">one click ID per visit</text></svg></div><figcaption>General view. Names are generic. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure>
+        <div class="arch">
+          <div class="reveal">
+            <h3 class="sub">Inside a tracker</h3>
+            <p class="arch-text">A section does not know how events are sent. It calls a tracker through a protocol. The tracker builds the event and sends it. In tests, a mock tracker replaces the real one. The latency tracker wraps a service call: it starts a timer, waits for the end and sends one record.</p>
+          </div>
+        </div>
+        <dl class="found reveal" style="margin-top:24px"><div><dt>Protocols</dt><dd>A protocol and an implementation for each section tracker.</dd></div><div><dt>Callbacks</dt><dd>A callback at the end of each fetch for the load-time tracker.</dd></div><div><dt>Delegates</dt><dd>A delegate for each section for pixel events.</dd></div><div><dt>Join key</dt><dd>One click ID for each visit joins latency and events.</dd></div></dl>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Technology"><li>Swift</li><li>Tracker protocols</li><li>Delegates and callbacks</li><li>XCTest</li><li>Nimble</li><li>Mockit</li></ul>
+        </div>
+        
+      </div>
+    </section>
+    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="decisions-title">Engineering decisions</h2>
+        </div>
+        <div class="pairs"><article class="pair reveal"><h4>One tracker for each section</h4><div class="pair-body"><div class="p"><b>Problem</b>One big tracker for checkout would be hard to read and to test.</div><div class="d"><b>Decision</b>A protocol and an implementation for each section. Each one has its own tests.</div></div></article><article class="pair reveal"><h4>Filter personal data in the tracker</h4><div class="pair-body"><div class="p"><b>Problem</b>An address event can hold personal data.</div><div class="d"><b>Decision</b>The address tracker removes personal data fields before it sends.</div></div></article><article class="pair reveal"><h4>Send load-time events one time</h4><div class="pair-body"><div class="p"><b>Problem</b>A screen can redraw, and the same section can be ready many times.</div><div class="d"><b>Decision</b>The tracker keeps state. It sends each section event and the full screen event one time.</div></div></article><article class="pair reveal"><h4>Measure each call</h4><div class="pair-body"><div class="p"><b>Problem</b>The team needed to know which endpoint is slow.</div><div class="d"><b>Decision</b>The latency tracker records the path, the method, the time, success and the cache source for each call.</div></div></article><article class="pair reveal"><h4>One click ID for each visit</h4><div class="pair-body"><div class="p"><b>Problem</b>Latency and events are in different places.</div><div class="d"><b>Decision</b>All records carry the click ID of the visit. The data team can join them.</div></div></article></div>
+        <h3 class="sub reveal">Product page load time</h3><figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bo-load-title bo-load-desc" style="min-width:900px"><title id="bo-load-title">Load time per section on the product page</title><desc id="bo-load-desc">Each fetch on the product page calls a callback when it finishes. A tracker marks a section as ready when its data is in. When all main sections are ready, it marks the full screen as ready. It sends each event one time.</desc><defs><marker id="bo-load-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="bo-load-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><text x="470" y="186" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">SECTIONS: NAVBAR, IMAGES, PRICE, NAME, RATING, BUTTON</text><path class="wire" pathLength="1" d="M 190 43 L 230 43 L 230 103 L 266 103" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-load-ar)"/><path class="wire" pathLength="1" d="M 190 103 L 230 103 L 230 103 L 266 103" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-load-ar)"/><path class="wire" pathLength="1" d="M 190 163 L 230 163 L 230 103 L 266 103" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-load-ar)"/><path class="wire" pathLength="1" d="M 430 104 L 466 104" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#bo-load-ar-a)"/><path class="wire" pathLength="1" d="M 660 104 L 696 104" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-load-ar)"/><rect x="20" y="20" width="170" height="46" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="105.0" y="48.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product fetch</text><rect x="20" y="80" width="170" height="46" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="105.0" y="108.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Price, campaign fetch</text><rect x="20" y="140" width="170" height="46" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="105.0" y="168.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review fetch</text><rect x="270" y="76" width="160" height="56" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="350.0" y="102.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">On finished</text><text x="350.0" y="118.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">callback</text><rect x="470" y="60" width="190" height="90" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="565.0" y="103.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Load-time tracker</text><text x="565.0" y="119.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">section ready, full screen</text><rect x="700" y="76" width="180" height="56" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="790.0" y="102.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Analytics</text><text x="790.0" y="118.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">sent one time</text></svg></div><figcaption>Simplified view. Section names are examples. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure><h3 class="sub reveal">Filter for personal data</h3><figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bo-pii-title bo-pii-desc" style="min-width:900px"><title id="bo-pii-title">Filter for personal data in the address tracker</title><desc id="bo-pii-desc">The address section builds an event. A filter removes personal data fields. Only safe fields go to analytics.</desc><defs><marker id="bo-pii-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="bo-pii-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><path class="wire" pathLength="1" d="M 260 72 L 316 72" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-pii-ar)"/><path class="wire" pathLength="1" d="M 560 72 L 616 72" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#bo-pii-ar-a)"/><rect x="20" y="40" width="240" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="140.0" y="70.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Address event</text><text x="140.0" y="86.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">from the section</text><rect x="320" y="40" width="240" height="64" rx="8" fill="#ffebeb" stroke="#d71149" stroke-width="1.2"/><text x="440.0" y="70.0" fill="#d71149" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">PII filter</text><text x="440.0" y="86.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">remove personal data</text><rect x="620" y="40" width="240" height="64" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="740.0" y="70.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Safe fields</text><text x="740.0" y="86.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">go to analytics</text></svg></div><figcaption>Simplified view. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure>
+      </div>
+    </section>
+    <section class="section" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>The latency tracker, and the list of trackers that I built.</p>
+        </div>
+        <figure class="diagram-panel reveal journey"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bo-lat-title bo-lat-desc" style="min-width:900px"><title id="bo-lat-title">API latency tracker</title><desc id="bo-lat-desc">A service call starts and a timer starts. When the call ends, the tracker records the path, the method, the time in milliseconds, success or failure and the cache source. It sends the record with the click ID of the visit.</desc><defs><marker id="bo-lat-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="bo-lat-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><text x="20" y="150" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">SAME SHAPE FOR EACH ENDPOINT</text><path class="wire" pathLength="1" d="M 210 72 L 238 72" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-lat-ar)"/><path class="wire" pathLength="1" d="M 432 72 L 460 72" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bo-lat-ar)"/><path class="wire" pathLength="1" d="M 654 72 L 682 72" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#bo-lat-ar-a)"/><rect x="20" y="40" width="190" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="115.0" y="70.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Call starts</text><text x="115.0" y="86.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">timer starts</text><rect x="242" y="40" width="190" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="337.0" y="70.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Call ends</text><text x="337.0" y="86.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">success or error</text><rect x="464" y="40" width="190" height="64" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="559.0" y="70.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Record</text><text x="559.0" y="86.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">path, method, ms, ok, cache</text><rect x="686" y="40" width="190" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="781.0" y="70.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Send</text><text x="781.0" y="86.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">with the click ID</text></svg></div><figcaption>Latency record. Simplified. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure><h3 class="sub reveal">Latency record fields</h3><div class="table-wrap reveal"><table class="role-table"><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row"><code>path</code></th><td>The endpoint that the app called</td></tr><tr><th scope="row"><code>method</code></th><td>GET, POST and so on</td></tr><tr><th scope="row"><code>duration</code></th><td>Time in milliseconds</td></tr><tr><th scope="row"><code>success</code></th><td>The call worked or failed</td></tr><tr><th scope="row"><code>cache source</code></th><td>Network or cache</td></tr><tr><th scope="row"><code>click ID</code></th><td>One ID for each visit, to join with other events</td></tr></tbody></table></div><h3 class="sub reveal">What I built</h3><div class="reveal"><ol class="sec-list"><li><div><strong>Checkout trackers</strong><span>One tracker for each section: address, seller, product insurance, courier, shipping insurance, cross-selling, marketplace voucher, e-wallet voucher, main payment, mixed payment and summary. Also enter and leave events.</span></div></li><li><div><strong>Personal data filter</strong><span>A fix so the address tracker does not send personal data.</span></div></li><li><div><strong>Product page load time</strong><span>A callback for each fetch. A tracker marks each section ready and the full screen ready. It sends each event one time.</span></div></li><li><div><strong>API latency</strong><span>A tracker for each service call on the transaction detail page: path, method, time, success and cache source.</span></div></li><li><div><strong>Pixel trackers</strong><span>A delegate for each section for scroll and impression events.</span></div></li></ol></div>
+      </div>
+    </section>
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="testing-title">Testing and reliability</h2>
+          <p>Trackers are small and have protocols, so tests are simple.</p>
+        </div>
+        
+        <ul class="quality"><li class="reveal"><strong>Unit tests</strong><p>The Transaction module has specs for the service latency tracker, the pixel delegates and the screen-load tracker.</p></li><li class="reveal"><strong>Mock trackers</strong><p>Sections use a protocol. A test can use a mock and check the events.</p></li><li class="reveal"><strong>Edge cases</strong><p>Send one time, the personal data filter, and a call that fails. These are the cases to test.</p></li><li class="reveal"><strong>Review gates</strong><p>SwiftLint, Danger and code review on each merge request.</p></li></ul>
+      </div>
+    </section>
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <p class="sec-num" aria-hidden="true">09</p>
+          <h2 id="results-title">Impact and results</h2>
+          <p>Checkout sections, the product page and the transaction detail page send events and timings from the app code.</p><p>The address tracker removes personal data before it sends.</p><p>The dashboards and the results of the analysis are not in the repository, so I do not show them.</p><p>I cannot share business numbers from Bukalapak.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Lessons learned</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Make a tracker a small part.</strong><p>One protocol for each section is easy to read and to test.</p></li><li class="reveal"><strong>Think about personal data early.</strong><p>A filter in the tracker is safer than a filter later.</p></li><li class="reveal"><strong>Give each visit one ID.</strong><p>Without a join key, latency and events do not help each other.</p></li></ol>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing-col">
+        <div class="reveal">
+          <h2 id="closing-title">More from Bukalapak</h2>
+          <p>More case studies from my work on the Bukalapak iOS app.</p>
+        </div>
+        <div class="more-work"><a href="/work/bukalapak/transaction-detail-revamp/"><strong>Transaction Detail Revamp</strong><span>Sections, a payment factory and an A/B release, 2021 to 2022.</span></a><a href="/work/bukalapak/one-click-checkout/"><strong>One-Click Checkout</strong><span>Pay from the product page in one sheet, 2020.</span></a><a href="/work/bukalapak/product-reviewer/"><strong>Product Review</strong><span>Seller replies, reviews on the product page and a new camera, 2021.</span></a><a href="/work/bukalapak/api-v4-migration/"><strong>API v2 to v4 Migration</strong><span>Converters, the strangler pattern and a module move, 2020.</span></a><a href="/work/bukalapak/mvi-in-practice/"><strong>MVI in Practice</strong><span>One in-house pattern in three features, 2020 to 2022.</span></a></div>
+        <div class="actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/bukalapak/observability/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

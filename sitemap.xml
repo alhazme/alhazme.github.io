@@ -17,11 +17,16 @@
   </url>
   <url>
     <loc>https://alhaz.me/work/flik/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://alhaz.me/work/flik/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/shopper-app/</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
@@ -34,6 +39,41 @@
     <loc>https://alhaz.me/work/collins-aerospace/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/images/collins-aerospace-1600.webp</image:loc></image:image>
+    <loc>https://alhaz.me/work/flik/shopper-app/id/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/jne-integration/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/jne-integration/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/bulk-purchase/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/bulk-purchase/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/voucher/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/voucher/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://alhaz.me/work/labsakura/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/labsakura/og.jpg</image:loc></image:image>
@@ -52,34 +92,76 @@
     <loc>https://alhaz.me/work/mlis/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/mlis/og.jpg</image:loc></image:image>
-    <loc>https://alhaz.me/work/bukalapak-transaction-detail/</loc>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/trx-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-transaction-detail/id/</loc>
+    <loc>https://alhaz.me/work/bukalapak/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/trx-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-one-click-checkout/</loc>
+    <loc>https://alhaz.me/work/bukalapak/transaction-detail-revamp/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/trx-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/transaction-detail-revamp/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/trx-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/one-click-checkout/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/checkout-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-one-click-checkout/id/</loc>
+    <loc>https://alhaz.me/work/bukalapak/one-click-checkout/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/checkout-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-product-review/</loc>
+    <loc>https://alhaz.me/work/bukalapak/product-reviewer/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/review-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-product-review/id/</loc>
+    <loc>https://alhaz.me/work/bukalapak/product-reviewer/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/review-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/api-v4-migration/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/api-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/api-v4-migration/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/api-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/observability/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/obs-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/observability/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/obs-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/mvi-in-practice/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/mvi-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/mvi-in-practice/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/mvi-og.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://alhaz.me/langkah/</loc>

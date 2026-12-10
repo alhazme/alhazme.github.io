@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bukalapak Product Review, engineering case study | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi built seller replies, reviews on the product page and an A/B tested camera in the Bukalapak iOS app, across module borders.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/bukalapak/product-reviewer/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/bukalapak/product-reviewer/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/bukalapak/product-reviewer/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/bukalapak/product-reviewer/">
+  <meta name="theme-color" content="#24202b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/bukalapak/product-reviewer/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Bukalapak Product Review, iOS engineering case study">
+  <meta property="og:description" content="How Moch Fariz Al Hazmi built seller replies, reviews on the product page and an A/B tested camera in the Bukalapak iOS app, across module borders.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/bukalapak/review-og.jpg">
+  <meta property="og:image:alt" content="Three review screens from the design in iPhone frames: confirm receipt with a seller rating, the camera, and the review form.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bukalapak Product Review, iOS engineering case study">
+  <meta name="twitter:description" content="How Moch Fariz Al Hazmi built seller replies, reviews on the product page and an A/B tested camera in the Bukalapak iOS app, across module borders.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/bukalapak/review-og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/bukalapak/product-reviewer/#article",
+      "headline": "Bukalapak Product Review, iOS engineering case study",
+      "description": "How Moch Fariz Al Hazmi built seller replies, reviews on the product page and an A/B tested camera in the Bukalapak iOS app, across module borders.",
+      "url": "https://alhaz.me/work/bukalapak/product-reviewer/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/bukalapak/review-og.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bukalapak Product Review case study",
+          "item": "https://alhaz.me/work/bukalapak/product-reviewer/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/bukalapak/review-phones.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/work/assets/bukalapak.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi, back to the portfolio">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study sections">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Decisions</a><a class="opt" href="#testing">Testing</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
+        <a class="lang-link" href="/work/bukalapak/product-reviewer/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · Bukalapak</p>
+          <h1 id="hero-title"><span class="wordmark">Bukalapak</span> Product Review</h1>
+          <p class="lede">Reviews help buyers choose. I built seller replies, reviews on the product page and a new camera for review photos.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/#projects">All work</a>
+          </div>
+        </div>
+        <figure class="hero-media"><img src="/work/assets/img/bukalapak/review-phones.webp" width="2400" height="1254" alt="Three review screens from the design in iPhone frames: confirm receipt with a seller rating, the camera, and the review form." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Project facts">
+      <div class="wrap">
+        <dl>
+          <div><dt>Role</dt><dd>iOS Engineer</dd></div><div><dt>Period</dt><dd>January to September 2021</dd></div><div><dt>Platform</dt><dd>Bukalapak iOS app, Swift</dd></div><div><dt>Status</dt><dd>Camera A/B test done, toggle removed</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>Buyers read reviews before they buy. After delivery, buyers rate the seller and review the product.</p><p>In 2021 I worked in the product review team of the iOS app. I worked on three areas: seller replies, reviews on the product page, and photos in the review form.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Business problem</h2></div>
+          <div class="prose reveal"><p>Sellers could not answer reviews in the app. Buyers did not see the side of the seller.</p><p>The product page needed reviews with replies. But the product page and the review area are in different modules.</p><p>The team wanted a better camera for review photos. The team tested it with an A/B test first.</p><p>I cannot share business numbers from Bukalapak.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>I worked in the product review team. Product designers made the designs. This table shows what I built.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Built</th><td>The seller reply MVP: a new review row, the reply form, edit and delete, and a first-use hint.</td></tr><tr><th scope="row">Built</th><td>A review section for the product page, from the review module, with trackers.</td></tr><tr><th scope="row">Built</th><td>The new camera in the review form and in the confirm receipt screen, behind an A/B test. After the decision, I removed the toggle.</td></tr><tr><th scope="row">Built</th><td>A load-time tracker for the product page, section by section.</td></tr><tr><th scope="row">Contributed</th><td>Unit tests for many review UI parts, and fixes on the product page.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools in the repository</h3>
+          <ul aria-label="Tools in the repository"><li>Xcode</li><li>Swift</li><li>GitLab</li><li>Jira</li><li>Figma</li><li>SwiftLint</li><li>Danger</li></ul>
+        </div>
+        <p class="tools-note reveal">This list comes from the repository and the design files.</p>
+      </div>
+    </section>
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Technical challenges</h2>
+          <p>These problems shaped the work.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Module borders</strong><span>The product page must not depend on the inside of the review module.</span></li><li class="reveal"><strong>Many row states</strong><span>With or without a reply, anonymous names, hidden likes and long seller names.</span></li><li class="reveal"><strong>Two users</strong><span>Sellers write replies. Buyers read them.</span></li><li class="reveal"><strong>A/B test on a camera</strong><span>The old photo picker and the new camera stay in the app during the test.</span></li><li class="reveal"><strong>Busy confirm screen</strong><span>One screen has the seller rating, the product rating and photos.</span></li><li class="reveal"><strong>Slow product page</strong><span>The team needed to know which section loads slowly.</span></li></ul>
+      </div>
+    </section>
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>The review module owns its screens and parts. Other modules get the review section through a provider. This is a general view.</p>
+        </div>
+        <figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="br-mod-title br-mod-desc" style="min-width:900px"><title id="br-mod-title">Product review module and the product page</title><desc id="br-mod-desc">The product page asks a provider for the review section. The provider is in the product review module. The review module owns the review list, the review rows, the footer with or without a reply, the reply form and the review form. The review form uses an A/B experiment for the camera.</desc><defs><marker id="br-mod-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="br-mod-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><rect x="240" y="20" width="640" height="290" rx="10" fill="#f2eeeb"/><text x="256" y="42" fill="#24202b" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">PRODUCT REVIEW MODULE</text><path class="wire" pathLength="1" d="M 170 160 L 236 160" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-mod-ar-a)"/><path class="wire" pathLength="1" d="M 420 75 L 456 75" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 420 160 L 440 160 L 440 90 L 456 90" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 640 70 L 660 70 L 660 50 L 676 50" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 660 70 L 660 100 L 676 100" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 770 120 L 770 136" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-mod-ar-a)"/><path class="wire" pathLength="1" d="M 420 260 L 460 260" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 596 252 L 636 237" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-mod-ar-a)"/><path class="wire wire-dash" pathLength="1" d="M 596 268 L 636 281" fill="none" stroke="#5b5560" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#br-mod-ar)"/><rect x="20" y="130" width="150" height="60" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="95.0" y="158.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product page</text><text x="95.0" y="174.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">other module</text><rect x="176.6" y="142" width="52.8" height="13" rx="2" fill="#f7f4f2"/><text x="203" y="152" fill="#d71149" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">PROVIDER</text><rect x="260" y="130" width="160" height="60" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="340.0" y="158.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review section</text><text x="340.0" y="174.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">for product page</text><rect x="260" y="50" width="160" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="340.0" y="73.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review list</text><text x="340.0" y="89.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">seller and buyer</text><rect x="460" y="50" width="180" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="550.0" y="73.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review row</text><text x="550.0" y="89.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">stars, photos, name</text><rect x="680" y="30" width="180" height="40" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="770.0" y="55.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Footer with reply</text><rect x="680" y="80" width="180" height="40" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="770.0" y="105.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Footer without reply</text><rect x="680" y="140" width="180" height="54" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="770.0" y="165.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Reply form</text><text x="770.0" y="181.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">write, edit, delete</text><rect x="260" y="230" width="160" height="60" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="340.0" y="258.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review form</text><text x="340.0" y="274.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">stars, photos, text</text><polygon points="530,226 596,260 530,294 464,260" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="530" y="265" fill="#1d1a21" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Experiment</text><rect x="640" y="220" width="220" height="34" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="750.0" y="242.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">New camera, upload</text><rect x="640" y="264" width="220" height="34" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="750.0" y="286.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Old photo picker</text></svg></div><figcaption>General view. Class names are not shown. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure>
+        <div class="arch">
+          <div class="reveal">
+            <h3 class="sub">Inside the module</h3>
+            <p class="arch-text">The review screens use the in-house MVI framework. The review row is made of molecule views. The footer has two versions: with a reply and without a reply. The product page asks a provider function for the review section, so it does not use the inside of the module.</p>
+          </div>
+        </div>
+        <dl class="found reveal" style="margin-top:24px"><div><dt>Architecture</dt><dd>In-house MVI framework and molecule views.</dd></div><div><dt>Module borders</dt><dd>A provider function gives the review section to the product page.</dd></div><div><dt>Experiments</dt><dd>An experiment manager picks the camera variant.</dd></div><div><dt>Tracking</dt><dd>Event trackers for the review section and banners, and a load-time tracker.</dd></div></dl>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Technology"><li>Swift</li><li>In-house MVI</li><li>Module providers</li><li>A/B platform</li><li>Remote config</li><li>XCTest</li><li>Nimble</li><li>Mockit</li></ul>
+        </div>
+        
+      </div>
+    </section>
+    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="decisions-title">Engineering decisions</h2>
+        </div>
+        <div class="pairs"><article class="pair reveal"><h4>Review section from the review module</h4><div class="pair-body"><div class="p"><b>Problem</b>The product page needs reviews, but it is another module.</div><div class="d"><b>Decision</b>The review module gives a review section through a provider function. The product page does not use review classes directly.</div></div></article><article class="pair reveal"><h4>Two footers</h4><div class="pair-body"><div class="p"><b>Problem</b>A review with a reply and a review without a reply look different.</div><div class="d"><b>Decision</b>Two footer components, each with its own tests. The row picks the footer.</div></div></article><article class="pair reveal"><h4>Camera behind an A/B test</h4><div class="pair-body"><div class="p"><b>Problem</b>A new camera can change how many buyers add photos.</div><div class="d"><b>Decision</b>An experiment picks the old picker or the new camera. After the decision, I removed the toggle in September 2021.</div></div></article><article class="pair reveal"><h4>Load time for each section</h4><div class="pair-body"><div class="p"><b>Problem</b>The team did not know which part of the product page was slow.</div><div class="d"><b>Decision</b>Each fetch calls a callback when it finishes. A tracker sends one event when a section is ready, and one when the full screen is ready.</div></div></article></div>
+        <h3 class="sub reveal">Product page load time</h3><figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="br-load-title br-load-desc" style="min-width:900px"><title id="br-load-title">Load time per section on the product page</title><desc id="br-load-desc">Each fetch on the product page calls a callback when it finishes. A tracker marks a section as ready when its data is in. When all main sections are ready, it marks the full screen as ready. It sends each event one time.</desc><defs><marker id="br-load-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="br-load-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><text x="470" y="186" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">SECTIONS: NAVBAR, IMAGES, PRICE, NAME, RATING, BUTTON</text><path class="wire" pathLength="1" d="M 190 43 L 230 43 L 230 103 L 266 103" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-load-ar)"/><path class="wire" pathLength="1" d="M 190 103 L 230 103 L 230 103 L 266 103" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-load-ar)"/><path class="wire" pathLength="1" d="M 190 163 L 230 163 L 230 103 L 266 103" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-load-ar)"/><path class="wire" pathLength="1" d="M 430 104 L 466 104" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-load-ar-a)"/><path class="wire" pathLength="1" d="M 660 104 L 696 104" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-load-ar)"/><rect x="20" y="20" width="170" height="46" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="105.0" y="48.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product fetch</text><rect x="20" y="80" width="170" height="46" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="105.0" y="108.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Price, campaign fetch</text><rect x="20" y="140" width="170" height="46" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="105.0" y="168.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review fetch</text><rect x="270" y="76" width="160" height="56" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="350.0" y="102.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">On finished</text><text x="350.0" y="118.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">callback</text><rect x="470" y="60" width="190" height="90" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="565.0" y="103.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Load-time tracker</text><text x="565.0" y="119.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">section ready, full screen</text><rect x="700" y="76" width="180" height="56" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="790.0" y="102.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Analytics</text><text x="790.0" y="118.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">sent one time</text></svg></div><figcaption>Simplified view. Section names are examples. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure>
+      </div>
+    </section>
+    <section class="section" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>The reply flow, and the parts that I built.</p>
+        </div>
+        <figure class="diagram-panel reveal journey"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="br-reply-title br-reply-desc" style="min-width:900px"><title id="br-reply-title">Seller reply flow</title><desc id="br-reply-desc">A buyer writes a review. The seller opens the review list and writes a reply. The seller can edit or delete the reply. Buyers see the review and the reply on the product page.</desc><defs><marker id="br-reply-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="br-reply-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><text x="20" y="150" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">REPLY MVP, FEBRUARY TO APRIL 2021</text><path class="wire" pathLength="1" d="M 176 82 L 192 82" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-reply-ar)"/><path class="wire" pathLength="1" d="M 352 82 L 368 82" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-reply-ar-a)"/><path class="wire" pathLength="1" d="M 528 82 L 544 82" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-reply-ar)"/><path class="wire" pathLength="1" d="M 704 82 L 720 82" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-reply-ar)"/><rect x="20" y="50" width="156" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="98.0" y="80.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Buyer review</text><text x="98.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">after delivery</text><rect x="196" y="50" width="156" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="274.0" y="80.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Seller list</text><text x="274.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">reviews to answer</text><rect x="372" y="50" width="156" height="64" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="450.0" y="80.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Write reply</text><text x="450.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">first time: hint</text><rect x="548" y="50" width="156" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="626.0" y="80.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Edit or delete</text><text x="626.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">seller only</text><rect x="724" y="50" width="156" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="802.0" y="80.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product page</text><text x="802.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">review + reply</text></svg></div><figcaption>Reply flow. Simplified. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure><div class="sections-map" style="margin-top:40px"><figure class="shot reveal"><img src="/work/assets/img/bukalapak/review-ktb-initial.webp" width="720" height="1434" alt="Confirm receipt screen from the design: the seller rating with thumbs, and the product review below it." loading="lazy" decoding="async"><figcaption>The confirm receipt screen. I added the new camera and the first-use hint here. Screens come from the Figma files of the team. The data in the screens is sample data.</figcaption></figure><div class="reveal"><h3 class="sub" style="margin-top:0">What I built</h3><ol class="sec-list"><li><div><strong>Review row</strong><span>A new review row with stars, photos, an anonymous label and a hidden like state.</span></div></li><li><div><strong>Seller reply</strong><span>A reply form, edit and delete, error messages and a first-use hint.</span></div></li><li><div><strong>Reviews on the product page</strong><span>A review section for the product page, with a header and trackers.</span></div></li><li><div><strong>Deep link</strong><span>A deep link to the Your Reviews page.</span></div></li><li><div><strong>New camera</strong><span>A new camera and upload in the review form and the confirm receipt screen, behind an A/B test.</span></div></li><li><div><strong>Product page</strong><span>A load-time tracker, a favorite product card and a fix for vouchers out of quota.</span></div></li></ol></div></div>
+      </div>
+    </section>
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="testing-title">Testing and reliability</h2>
+          <p>Many tickets in this team were for unit test coverage of review UI parts.</p>
+        </div>
+        
+        <ul class="quality"><li class="reveal"><strong>Unit tests</strong><p>Specs for review rows, footers, the reply form and screen actions.</p></li><li class="reveal"><strong>UI tests</strong><p>UI tests for review form parts.</p></li><li class="reveal"><strong>Scale</strong><p>In the Product Review module, I added or changed 52 test files.</p></li><li class="reveal"><strong>Review gates</strong><p>SwiftLint, Danger and code review on each merge request.</p></li></ul>
+      </div>
+    </section>
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <p class="sec-num" aria-hidden="true">09</p>
+          <h2 id="results-title">Impact and results</h2>
+          <p>The seller reply, the review section and the new camera went into the app code in 2021.</p><p>After the camera A/B test, I removed the toggle in September 2021.</p><p>The product page got a load-time tracker for each section.</p><p>I cannot share business numbers from Bukalapak.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Lessons learned</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Keep module borders clear.</strong><p>A provider function let the product page show reviews without the inside of the review module.</p></li><li class="reveal"><strong>Test one state in one component.</strong><p>Two footers were easier to test than one footer with many flags.</p></li><li class="reveal"><strong>Measure by section.</strong><p>Load time for each section shows where a page is slow.</p></li></ol>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing-col">
+        <div class="reveal">
+          <h2 id="closing-title">More from Bukalapak</h2>
+          <p>More case studies from my work on the Bukalapak iOS app.</p>
+        </div>
+        <div class="more-work"><a href="/work/bukalapak/transaction-detail-revamp/"><strong>Transaction Detail Revamp</strong><span>Sections, a payment factory and an A/B release, 2021 to 2022.</span></a><a href="/work/bukalapak/one-click-checkout/"><strong>One-Click Checkout</strong><span>Pay from the product page in one sheet, 2020.</span></a><a href="/work/bukalapak/api-v4-migration/"><strong>API v2 to v4 Migration</strong><span>Converters, the strangler pattern and a module move, 2020.</span></a><a href="/work/bukalapak/observability/"><strong>Observability</strong><span>Section trackers, load time and API latency, 2021 to 2022.</span></a><a href="/work/bukalapak/mvi-in-practice/"><strong>MVI in Practice</strong><span>One in-house pattern in three features, 2020 to 2022.</span></a></div>
+        <div class="actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/bukalapak/product-reviewer/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
