@@ -1,0 +1,15 @@
+/*
+  alhaz.me case study: Chaterpress (2015 to 2016 work).
+  Loaded after flik.css and legacy.css. Colours sampled from the app design: orange #ffc170 (buttons), warm white surfaces.
+*/
+body.theme-chaterpress {
+  --navy: #2f2a26; --navy-2: #4a4038; --navy-deep: #1f1b18;
+  --orange: #ffc170; --orange-ink: #b8650a;
+  --tint: #fff8ee; --blue-tint: #ffeccf; --ink: #26211d; --ink-2: #6a5f55; --line: #ece1d3;
+  --shadow: 0 1px 2px rgba(47, 42, 38, 0.06), 0 16px 40px rgba(47, 42, 38, 0.12);
+}
+body.theme-chaterpress .hero::before { background: radial-gradient(closest-side, rgba(255, 193, 112, 0.18), transparent 70%); }
+/* App orange, darkened so white button text keeps contrast. */
+body.theme-chaterpress .btn-primary { background: #b8650a; color: #fff; }
+body.theme-chaterpress .btn-primary:hover { background: #9c5508; color: #fff; }
+.hero-media.hero-phones img { max-width: 1080px; }
