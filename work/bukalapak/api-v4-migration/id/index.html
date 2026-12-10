@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bukalapak API v2 to v4 Migration, engineering case study (Bahasa Indonesia) | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Cara Moch Fariz Al Hazmi memindahkan aplikasi iOS Bukalapak dari API v2 ke v4 pada 2020 dengan converter, pola strangler, dan pemindahan modul. Endpoint dan data hanya ilustrasi.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/bukalapak/api-v4-migration/id/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/bukalapak/api-v4-migration/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/bukalapak/api-v4-migration/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/bukalapak/api-v4-migration/">
+  <meta name="theme-color" content="#24202b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/bukalapak/api-v4-migration/id/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Bukalapak API v2 to v4 Migration, iOS engineering case study">
+  <meta property="og:description" content="Cara Moch Fariz Al Hazmi memindahkan aplikasi iOS Bukalapak dari API v2 ke v4 pada 2020 dengan converter, pola strangler, dan pemindahan modul. Endpoint dan data hanya ilustrasi.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/bukalapak/api-og.jpg">
+  <meta property="og:image:alt" content="Diagram: layar lama memanggil service, service memanggil API v4, dan converter membuat model lama. API v2 dihapus di akhir.">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bukalapak API v2 to v4 Migration, iOS engineering case study">
+  <meta name="twitter:description" content="Cara Moch Fariz Al Hazmi memindahkan aplikasi iOS Bukalapak dari API v2 ke v4 pada 2020 dengan converter, pola strangler, dan pemindahan modul. Endpoint dan data hanya ilustrasi.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/bukalapak/api-og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/bukalapak/api-v4-migration/id/#article",
+      "headline": "Bukalapak API v2 to v4 Migration, iOS engineering case study",
+      "description": "Cara Moch Fariz Al Hazmi memindahkan aplikasi iOS Bukalapak dari API v2 ke v4 pada 2020 dengan converter, pola strangler, dan pemindahan modul. Endpoint dan data hanya ilustrasi.",
+      "url": "https://alhaz.me/work/bukalapak/api-v4-migration/id/",
+      "inLanguage": "id",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/bukalapak/api-og.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bukalapak API v2 to v4 Migration case study",
+          "item": "https://alhaz.me/work/bukalapak/api-v4-migration/id/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/bukalapak/api-hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/work/assets/bukalapak.css">
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi, kembali ke portofolio">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Bagian case study">
+        <a class="opt" href="#overview">Ringkasan</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Keputusan</a><a class="opt" href="#testing">Testing</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">Semua karya</a>
+        <a class="lang-link" href="/work/bukalapak/api-v4-migration/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · Bukalapak</p>
+          <h1 id="hero-title"><span class="wordmark">Bukalapak</span> Migrasi API v2 ke v4</h1>
+          <p class="lede">Pada 2020 aplikasi pindah dari API v2 ke v4. Saya memindahkan alur satu per satu, dan layar lama tidak berubah.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Baca case study</a>
+            <a class="btn btn-ghost" href="/#projects">Semua karya</a>
+          </div>
+        </div>
+        <figure class="hero-media"><img src="/work/assets/img/bukalapak/api-hero.webp" width="2400" height="1260" alt="Diagram: layar lama memanggil service, service memanggil API v4, dan converter membuat model lama. API v2 dihapus di akhir." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Fakta proyek">
+      <div class="wrap">
+        <dl>
+          <div><dt>Peran</dt><dd>iOS Engineer</dd></div><div><dt>Periode</dt><dd>Januari sampai Desember 2020</dd></div><div><dt>Platform</dt><dd>Aplikasi iOS Bukalapak, Swift</dd></div><div><dt>Status</dt><dd>Kode v2 dihapus</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Ringkasan proyek</h2></div>
+          <div class="prose reveal"><p>Ini adalah kasus nyata dari pekerjaan saya. Endpoint dan data di halaman ini tidak nyata. Semuanya hanya gambaran tentang bagaimana saya menyelesaikan masalahnya.</p><p>Bukalapak adalah marketplace online besar di Indonesia. Saya mengerjakan aplikasi iOS-nya dari Januari 2020 sampai September 2022.</p><p>Pada 2020 tim backend menyediakan API v4. Banyak layar di app masih memakai API v2. Saya memindahkan alur invoice, keranjang, dan alur lain ke v4. Pada tahun yang sama saya memindahkan pintu masuk checkout dari global provider ke modul Checkout.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Masalah bisnis</h2></div>
+          <div class="prose reveal"><p>App punya banyak layar yang memakai model v2. Menulis ulang semua layar sekaligus terlalu berisiko.</p><p>Tim merilis fitur setiap minggu. Migrasi harus berjalan bersama pekerjaan biasa.</p><p>Checkout dibuka lewat global provider. Modul mana pun dapat memanggilnya, dan sulit di-test.</p><p>Saya tidak dapat membagikan angka bisnis Bukalapak.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="role-title">Peran dan tanggung jawab saya</h2>
+          <p>Saya bekerja di upaya migrasi API dan di modul Checkout. Tabel ini menunjukkan yang saya bangun.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Pekerjaan</th></tr></thead>
+            <tbody><tr><th scope="row">Membangun</th><td>Pemindahan alur invoice ke v4: list, detail, quick buy, deep link, dan update info.</td></tr><tr><th scope="row">Membangun</th><td>Converter dari model v4 ke model lama, dengan data mock dan unit test.</td></tr><tr><th scope="row">Membangun</th><td>Pagination, sort, dan search untuk daftar invoice v4, serta fetch yang lebih cepat.</td></tr><tr><th scope="row">Membangun</th><td>Router di modul Checkout yang menggantikan global provider.</td></tr><tr><th scope="row">Membersihkan</th><td>Saya menghapus kode v2 setelah alur berpindah.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools di repository</h3>
+          <ul aria-label="Tools di repository"><li>Xcode</li><li>Swift</li><li>GitLab</li><li>Jira</li><li>SwiftLint</li><li>Danger</li></ul>
+        </div>
+        <p class="tools-note reveal">Daftar ini berasal dari repository.</p>
+      </div>
+    </section>
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Tantangan teknis</h2>
+          <p>Masalah ini membentuk pekerjaannya.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Banyak layar lama</strong><span>Setiap layar memakai bentuk data v2.</span></li><li class="reveal"><strong>Tanpa big bang</strong><span>App harus rilis setiap minggu selama migrasi.</span></li><li class="reveal"><strong>Dua bentuk API</strong><span>Nama, tipe, dan field yang hilang berbeda antara v2 dan v4.</span></li><li class="reveal"><strong>State global</strong><span>Global provider menyembunyikan siapa yang membuka checkout.</span></li><li class="reveal"><strong>Penghapusan aman</strong><span>Saya hanya boleh menghapus v2 saat tidak ada layar yang memakainya.</span></li></ul>
+      </div>
+    </section>
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>Batasnya ada di service layer. Layar memakai interface yang sama. Di belakangnya, data datang dari v4 dan converter. Ini gambaran umum.</p>
+        </div>
+        <figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ba-str-title ba-str-desc" style="min-width:900px"><title id="ba-str-title">Three phases of the API migration</title><desc id="ba-str-desc">Before: legacy screens use API v2. During: legacy screens call a service. The service calls API v4 and a converter makes the legacy model, so the screens stay as they are. After: screens use API v4 and the v2 endpoints are removed.</desc><defs><marker id="ba-str-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="ba-str-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><rect x="20" y="20" width="230" height="290" rx="10" fill="#f2eeeb"/><text x="36" y="42" fill="#24202b" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">BEFORE</text><rect x="275" y="20" width="350" height="290" rx="10" fill="#f2eeeb"/><text x="291" y="42" fill="#24202b" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">DURING</text><text x="295" y="300" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">ONE FLOW AT A TIME</text><rect x="650" y="20" width="230" height="290" rx="10" fill="#f2eeeb"/><text x="666" y="42" fill="#24202b" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">AFTER</text><text x="670" y="296" fill="#B04A4A" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">API V2 REMOVED</text><path class="wire" pathLength="1" d="M 135 160 L 135 220" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-str-ar)"/><path class="wire" pathLength="1" d="M 250 165 L 271 165" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-str-ar)"/><path class="wire" pathLength="1" d="M 365 100 L 365 140" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-str-ar)"/><path class="wire" pathLength="1" d="M 365 190 L 365 255 L 466 255" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#ba-str-ar-a)"/><path class="wire" pathLength="1" d="M 540 230 L 540 190" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#ba-str-ar-a)"/><path class="wire" pathLength="1" d="M 470 165 L 439 165" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#ba-str-ar-a)"/><path class="wire" pathLength="1" d="M 625 165 L 646 165" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-str-ar)"/><path class="wire" pathLength="1" d="M 765 160 L 765 220" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-str-ar)"/><rect x="40" y="110" width="190" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="135.0" y="140.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Legacy screens</text><rect x="40" y="220" width="190" height="50" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="135.0" y="250.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">API v2</text><rect x="295" y="50" width="140" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="365.0" y="73.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Screens</text><text x="365.0" y="89.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">legacy model</text><rect x="295" y="140" width="140" height="50" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="365.0" y="163.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Service</text><text x="365.0" y="179.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">same interface</text><rect x="470" y="230" width="140" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="540.0" y="253.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">API v4</text><text x="540.0" y="269.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">generated client</text><rect x="470" y="140" width="140" height="50" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="540.0" y="163.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Converter</text><text x="540.0" y="179.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">v4 to legacy</text><rect x="670" y="110" width="190" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="765.0" y="133.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Screens</text><text x="765.0" y="149.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">v4 model</text><rect x="670" y="220" width="190" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="765.0" y="250.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">API v4</text></svg></div><figcaption>Gambaran umum. Disederhanakan. Nama bersifat generik. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption></figure>
+        <div class="arch">
+          <div class="reveal">
+            <h3 class="sub">Di dalam service layer</h3>
+            <p class="arch-text">Setiap service mempertahankan interface lamanya. Service memanggil client v4 hasil generate, lalu converter membuat model lama. Saat tidak ada layar yang membutuhkan model lama, saya mengubah layar ke model v4 dan menghapus converter serta kode v2. Ini pola strangler: jalur baru tumbuh dan jalur lama menyusut.</p>
+          </div>
+        </div>
+        <dl class="found reveal" style="margin-top:24px"><div><dt>Pola</dt><dd>Strangler: jalur baru di samping jalur lama, lalu jalur lama dihapus.</dd></div><div><dt>API client</dt><dd>Client v4 hasil generate dari spesifikasi API.</dd></div><div><dt>Converter</dt><dd>Satu converter untuk setiap model, dengan data mock dan test.</dd></div><div><dt>Modul</dt><dd>Checkout punya router sendiri. Modul lain memanggilnya.</dd></div></dl>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Technology"><li>Swift</li><li>Generated API client</li><li>Alamofire</li><li>Promises</li><li>XCTest</li><li>Nimble</li><li>Mockit</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="decisions-title">Keputusan engineering</h2>
+        </div>
+        <div class="pairs"><article class="pair reveal"><h4>Converter, bukan rewrite</h4><div class="pair-body"><div class="p"><b>Masalah</b>Menulis ulang semua layar sekaligus terlalu berisiko.</div><div class="d"><b>Keputusan</b>Service memanggil v4 dan membuat model lama dengan converter. Layar tetap sama. Saya memindahkan layar ke model v4 nanti, satu per satu.</div></div></article><article class="pair reveal"><h4>Satu alur sekali jalan</h4><div class="pair-body"><div class="p"><b>Masalah</b>Tim merilis setiap minggu.</div><div class="d"><b>Keputusan</b>Saya memindahkan satu alur di setiap merge request, dengan test. Jika ada masalah, perubahannya kecil.</div></div></article><article class="pair reveal"><h4>Nilai default untuk data yang hilang</h4><div class="pair-body"><div class="p"><b>Masalah</b>v4 dapat kehilangan field yang dimiliki v2.</div><div class="d"><b>Keputusan</b>Converter memakai nilai default yang aman, bukan crash. Unit test mencakup kasusnya.</div></div></article><article class="pair reveal"><h4>Router untuk checkout</h4><div class="pair-body"><div class="p"><b>Masalah</b>Global provider membuka checkout dari banyak tempat.</div><div class="d"><b>Keputusan</b>Router di modul Checkout. Keranjang, halaman produk, popup tawar-menawar, dan shortcut checkout memakainya. Router punya unit test.</div></div></article><article class="pair reveal"><h4>Hapus v2 di akhir</h4><div class="pair-body"><div class="p"><b>Masalah</b>Kode lama yang tersisa membuat app lebih sulit diubah.</div><div class="d"><b>Keputusan</b>Setelah setiap alur berpindah, saya menghapus panggilan v2 dan modelnya.</div></div></article></div>
+        <h3 class="sub reveal">Pintu masuk checkout</h3><figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ba-rt-title ba-rt-desc" style="min-width:900px"><title id="ba-rt-title">Checkout entry before and after the module move</title><desc id="ba-rt-desc">Before: the cart, the product page, the bargain popup and the checkout shortcut open checkout through a global provider. After: the same four callers use a router in the Checkout module.</desc><defs><marker id="ba-rt-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="ba-rt-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><rect x="20" y="20" width="860" height="150" rx="10" fill="#f2eeeb"/><text x="36" y="42" fill="#24202b" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">BEFORE</text><rect x="20" y="190" width="860" height="150" rx="10" fill="#f2eeeb"/><text x="36" y="212" fill="#24202b" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">AFTER</text><path class="wire" pathLength="1" d="M 110 88 L 110 104" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-rt-ar)"/><path class="wire" pathLength="1" d="M 270 88 L 270 104" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-rt-ar)"/><path class="wire" pathLength="1" d="M 430 88 L 430 104" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-rt-ar)"/><path class="wire" pathLength="1" d="M 590 88 L 590 104" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-rt-ar)"/><path class="wire" pathLength="1" d="M 660 128 L 700 128 L 700 108 L 716 108" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-rt-ar)"/><path class="wire" pathLength="1" d="M 110 258 L 110 274" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-rt-ar)"/><path class="wire" pathLength="1" d="M 270 258 L 270 274" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-rt-ar)"/><path class="wire" pathLength="1" d="M 430 258 L 430 274" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-rt-ar)"/><path class="wire" pathLength="1" d="M 590 258 L 590 274" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#ba-rt-ar)"/><path class="wire" pathLength="1" d="M 660 298 L 700 298 L 700 278 L 716 278" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#ba-rt-ar-a)"/><rect x="40" y="54" width="140" height="34" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="110.0" y="76.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Cart</text><rect x="200" y="54" width="140" height="34" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="270.0" y="76.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product page</text><rect x="360" y="54" width="140" height="34" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="430.0" y="76.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Bargain popup</text><rect x="520" y="54" width="140" height="34" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="590.0" y="76.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Checkout shortcut</text><rect x="40" y="106" width="620" height="44" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="350.0" y="133.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Global provider</text><rect x="720" y="80" width="140" height="56" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="790.0" y="113.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Checkout</text><rect x="40" y="224" width="140" height="34" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="110.0" y="246.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Cart</text><rect x="200" y="224" width="140" height="34" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="270.0" y="246.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product page</text><rect x="360" y="224" width="140" height="34" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="430.0" y="246.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Bargain popup</text><rect x="520" y="224" width="140" height="34" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="590.0" y="246.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Checkout shortcut</text><rect x="40" y="276" width="620" height="44" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="350.0" y="303.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Checkout module router</text><rect x="720" y="250" width="140" height="56" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="790.0" y="283.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Checkout</text></svg></div><figcaption>Gambaran sederhana. Sebelum dan sesudah pemindahan modul. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption></figure>
+      </div>
+    </section>
+    <section class="section" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="implementation-title">Implementasi</h2>
+          <p>Ilustrasi ide converter, dan daftar alur yang saya pindahkan.</p>
+        </div>
+        <p class="illus-note reveal"><strong>Ilustrasi.</strong> Ini adalah kasus nyata dari pekerjaan saya. Endpoint dan data di halaman ini tidak nyata. Semuanya hanya gambaran tentang bagaimana saya menyelesaikan masalahnya.</p><h3 class="sub reveal">Pesanan yang sama dalam dua bentuk</h3><div class="ex-grid reveal"><figure><figcaption>Bentuk lama (ilustrasi)<br><code>GET /v2/orders/A-1001</code></figcaption><pre class="ex"><code>{
+  "order": {
+    "id": "A-1001",
+    "state": "paid",
+    "total": "150000",
+    "items": [
+      { "name": "Sample item", "qty": 2 }
+    ]
+  }
+}</code></pre></figure><figure><figcaption>Bentuk baru (ilustrasi)<br><code>GET /v4/orders/A-1001</code></figcaption><pre class="ex"><code>{
+  "data": {
+    "id": "A-1001",
+    "status": "PAID",
+    "amount": { "value": 150000, "currency": "IDR" },
+    "lines": [
+      { "title": "Sample item", "quantity": 2 }
+    ]
+  }
+}</code></pre></figure></div><h3 class="sub reveal">Aturan converter</h3><div class="table-wrap reveal"><table class="role-table"><thead><tr><th scope="col">Field lama</th><th scope="col">Field v4 (ilustrasi)</th><th scope="col">Aturan</th></tr></thead><tbody><tr><th scope="row"><code>state</code></th><td><code>status</code></td><td>Petakan setiap nama. Nilai yang tidak dikenal menjadi “unknown”. App tidak crash.</td></tr><tr><th scope="row"><code>total</code></th><td><code>amount.value</code></td><td>Angka menjadi teks, karena model lama memakai teks.</td></tr><tr><th scope="row"><code>items[].name</code></th><td><code>lines[].title</code></td><td>Ganti nama field.</td></tr><tr><th scope="row"><code>items[].qty</code></th><td><code>lines[].quantity</code></td><td>Ganti nama field.</td></tr><tr><th scope="row"><code>Field yang tidak ada</code></th><td><code>tidak ada</code></td><td>Pakai nilai default yang aman.</td></tr></tbody></table></div><h3 class="sub reveal">Yang saya pindahkan</h3><div class="reveal"><ol class="sec-list"><li><div><strong>Invoice</strong><span>List, detail, quick buy, deep link, dan update info. Pagination, sort, dan search di v4.</span></div></li><li><div><strong>Converter</strong><span>Invoice, daftar invoice, cek invoice, keranjang, dan produk. Masing-masing punya data mock dan unit test.</span></div></li><li><div><strong>Alur lain</strong><span>Transaksi pulsa dan paket data, metode bayar terakhir, indeks keranjang, dan upload gambar chat.</span></div></li><li><div><strong>Pintu masuk checkout</strong><span>Router di modul Checkout. Keranjang, halaman produk, popup tawar-menawar, dan shortcut checkout memakainya.</span></div></li><li><div><strong>Pembersihan</strong><span>Saya menghapus kode v2 setelah setiap alur pindah ke v4.</span></div></li></ol></div>
+      </div>
+    </section>
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="testing-title">Testing dan reliability</h2>
+          <p>Setiap converter punya data mock dan unit test. Router juga punya unit test.</p>
+        </div>
+        
+        <ul class="quality"><li class="reveal"><strong>Unit test</strong><p>Spec untuk setiap converter dan untuk router checkout.</p></li><li class="reveal"><strong>Data mock</strong><p>Response mock untuk setiap converter, sehingga test tidak butuh jaringan.</p></li><li class="reveal"><strong>Edge case</strong><p>Field hilang, state tidak dikenal, dan list kosong.</p></li><li class="reveal"><strong>Review gate</strong><p>SwiftLint, Danger, dan code review di setiap merge request.</p></li></ul>
+      </div>
+    </section>
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <p class="sec-num" aria-hidden="true">09</p>
+          <h2 id="results-title">Dampak dan hasil</h2>
+          <p>Alur invoice, keranjang, dan alur lain pindah ke API v4 pada 2020.</p><p>Saya menghapus kode v2 setelah alur berpindah.</p><p>Checkout dibuka lewat router di modulnya sendiri.</p><p>Saya tidak dapat membagikan angka bisnis Bukalapak.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Pelajaran</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Taruh batas di service layer.</strong><p>Layar tidak perlu berubah saat API berubah.</p></li><li class="reveal"><strong>Ambil langkah kecil.</strong><p>Satu alur per merge request mudah di-review dan dibatalkan.</p></li><li class="reveal"><strong>Rencanakan penghapusan.</strong><p>Migrasi selesai saat jalur lama hilang, bukan saat jalur baru berjalan.</p></li></ol>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing-col">
+        <div class="reveal">
+          <h2 id="closing-title">Case study Bukalapak lainnya</h2>
+          <p>Case study lain dari pekerjaan saya di aplikasi iOS Bukalapak.</p>
+        </div>
+        <div class="more-work"><a href="/work/bukalapak/transaction-detail-revamp/id/"><strong>Transaction Detail Revamp</strong><span>Section, payment factory, dan rilis A/B, 2021 sampai 2022.</span></a><a href="/work/bukalapak/one-click-checkout/id/"><strong>One-Click Checkout</strong><span>Bayar dari halaman produk dalam satu sheet, 2020.</span></a><a href="/work/bukalapak/product-reviewer/id/"><strong>Product Review</strong><span>Balasan seller, ulasan di halaman produk, dan kamera baru, 2021.</span></a><a href="/work/bukalapak/observability/id/"><strong>Observability</strong><span>Tracker section, waktu muat, dan latency API, 2021 sampai 2022.</span></a></div>
+        <div class="actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="/#projects">Semua karya</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/bukalapak/api-v4-migration/" lang="en" hreflang="en">English</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

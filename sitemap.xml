@@ -86,6 +86,26 @@
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/review-og.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://alhaz.me/work/bukalapak/api-v4-migration/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/api-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/api-v4-migration/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/api-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/observability/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/obs-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/observability/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/obs-og.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://alhaz.me/langkah/</loc>
     <lastmod>2026-10-12</lastmod>
   </url>
