@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FLIK: Shop and Get Rewards, mobile engineering case study | Moch Fariz Al Hazmi</title>
-  <meta name="description" content="How Moch Fariz Al Hazmi built Flutter features for the FLIK shopping app, and the Go backend work behind them: vouchers, the referral program and a direct JNE shipping integration.">
+  <title>FLIK case studies, mobile and backend engineering | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Case studies from my work on FLIK, an Indonesian shopping app: the Flutter Shopper App, the direct JNE integration, bulk purchase period limits and the voucher lifecycle.">
   <meta name="author" content="Moch Fariz Al Hazmi">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://alhaz.me/work/flik/">
@@ -15,292 +15,49 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://alhaz.me/work/flik/">
   <meta property="og:site_name" content="Alhazme">
-  <meta property="og:title" content="FLIK: Shop and Get Rewards, mobile engineering case study">
-  <meta property="og:description" content="Flutter and BLoC work on a live shopping app in Indonesia, plus Go backend work: voucher lifecycle and rollback, JNE status and area mapping, and a new merchant financing service.">
+  <meta property="og:title" content="FLIK case studies, mobile and backend engineering">
+  <meta property="og:description" content="Case studies from my work on FLIK, an Indonesian shopping app: the Flutter Shopper App, the direct JNE integration, bulk purchase period limits and the voucher lifecycle.">
   <meta property="og:image" content="https://alhaz.me/images/flik-1600.webp">
-  <meta property="og:image:alt" content="FLIK app screens: home feed, orders, checkout and profile.">
   <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="id_ID">
-  <meta property="article:author" content="https://alhaz.me/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FLIK: Shop and Get Rewards, mobile engineering case study">
-  <meta name="twitter:description" content="Flutter and BLoC work on a live shopping app in Indonesia, plus Go backend work: voucher lifecycle and rollback, JNE status and area mapping, and a new merchant financing service.">
-  <meta name="twitter:image" content="https://alhaz.me/images/flik-1600.webp">
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "@id": "https://alhaz.me/work/flik/#article",
-      "headline": "FLIK: Shop and Get Rewards, mobile engineering case study",
-      "description": "How Moch Fariz Al Hazmi built Flutter features for the FLIK shopping app, and the Go backend work behind them: vouchers, the referral program and a direct JNE shipping integration.",
-      "url": "https://alhaz.me/work/flik/",
-      "inLanguage": "en",
-      "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
-      "image": "https://alhaz.me/images/flik-1600.webp",
-      "author": {
-        "@type": "Person",
-        "@id": "https://alhaz.me/#person",
-        "name": "Moch Fariz Al Hazmi",
-        "url": "https://alhaz.me/"
-      },
-      "isPartOf": {
-        "@id": "https://alhaz.me/#website"
-      },
-      "about": {
-        "@id": "https://alhaz.me/work/flik/#app"
-      }
-    },
-    {
-      "@type": "MobileApplication",
-      "@id": "https://alhaz.me/work/flik/#app",
-      "name": "FLIK: Shop and Get Rewards",
-      "applicationCategory": "ShoppingApplication",
-      "operatingSystem": "iOS, Android",
-      "url": "https://apps.apple.com/id/app/flik-shop-and-get-rewards/id6467357556"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://alhaz.me/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "FLIK case study",
-          "item": "https://alhaz.me/work/flik/"
-        }
-      ]
-    }
-  ]
-}
-  </script>
-
-  <link rel="preload" as="image" href="/images/flik-1600.webp" imagesrcset="/images/flik-1024.webp 1024w, /images/flik-1600.webp 1600w, /images/flik-2400.webp 2400w" imagesizes="(max-width: 1120px) calc(100vw - 40px), 1120px" fetchpriority="high">
   <link rel="stylesheet" href="/work/assets/flik.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi, back to the portfolio">
-        <img src="/favicon.svg" alt="" width="32" height="32">
-        <span>Fariz Al Hazmi</span>
-      </a>
-      <nav class="site-nav" aria-label="Case study sections">
-        <a class="opt" href="#overview">Overview</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Decisions</a><a class="opt" href="#testing">Testing</a>
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi"><img src="/favicon.svg" alt="" width="32" height="32"><span>Fariz Al Hazmi</span></a>
+      <nav class="site-nav" aria-label="Case studies">
         <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
         <a class="lang-link" href="/work/flik/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
       </nav>
     </div>
   </header>
-
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero hero-solo" aria-labelledby="hero-title">
       <div class="wrap">
         <div class="hero-copy">
-          <p class="kicker">Case study</p>
-          <h1 id="hero-title"><span class="wordmark">FLIK</span> Shop and Get Rewards</h1>
-          <p class="lede">A shopping app for Indonesia. I built mobile features for shoppers, from the cart to the rewards.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#overview">Read the case study</a>
-            <a class="btn btn-ghost" href="https://apps.apple.com/id/app/flik-shop-and-get-rewards/id6467357556" rel="noopener">View in the App Store</a>
-          </div>
-        </div>
-        <figure class="hero-media"><picture><source type="image/avif" srcset="/images/flik-1024.avif 1024w, /images/flik-1600.avif 1600w, /images/flik-2400.avif 2400w" sizes="(max-width: 1120px) calc(100vw - 40px), 1120px"><source type="image/webp" srcset="/images/flik-1024.webp 1024w, /images/flik-1600.webp 1600w, /images/flik-2400.webp 2400w" sizes="(max-width: 1120px) calc(100vw - 40px), 1120px"><img src="/images/flik-1600.webp" width="2400" height="1209" alt="FLIK app screens: home feed, orders, checkout and profile." fetchpriority="high" decoding="async"></picture></figure>
-      </div>
-    </section>
-
-    <section class="facts" aria-label="Project facts">
-      <div class="wrap">
-        <dl>
-          <div><dt>Role</dt><dd>Mobile Engineer</dd></div>
-          <div><dt>Period</dt><dd>August 2023 to April 2026</dd></div>
-          <div><dt>Platform</dt><dd>Flutter app for iOS and Android</dd></div>
-          <div><dt>Status</dt><dd>Live in the App Store</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section" id="overview" aria-labelledby="overview-title">
-      <div class="wrap">
-        <div class="split">
-          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
-          <div class="prose reveal"><p>FLIK: Shop and Get Rewards is a shopping app for Indonesia, on iOS and Android. Shoppers buy from many partner merchants in one place. They also collect rewards and use vouchers.</p><p>There are three groups of users. Shoppers use the app. Partner merchants and the internal team use web dashboards.</p></div>
+          <p class="kicker">Case studies · FLIK</p>
+          <h1 id="hero-title"><span class="wordmark"><span class="wm-f">F</span>LIK</span> case studies</h1>
+          <p class="lede">From August 2023 to April 2026 I worked on FLIK, a shopping app for Indonesia. I built the Flutter Shopper App and a number of Go backend services behind it. Start with the Shopper App. The other pages go deep on one backend topic each.</p>
         </div>
       </div>
     </section>
-
-    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+    <section class="section" aria-labelledby="idx-title">
       <div class="wrap">
-        <div class="split">
-          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Business problem</h2></div>
-          <div class="prose reveal"><p>The Flik Shopper App is a catalog app. Its goal is to give the merchants that work with Flik one more sales channel: Flik itself.</p><p>These merchants already had their own online stores on Shopify or WooCommerce, but payment and shipping in Indonesia were difficult for them. Flik made plugins for Shopify and WooCommerce, with a revenue share on each transaction.</p><p>Later, the Shopper App added extra shopping vouchers that shoppers can use only in the Shopper App.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="role" aria-labelledby="role-title">
-      <div class="wrap">
-        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
-          <h2 id="role-title">My role and responsibilities</h2>
-          <p>I joined as a Mobile Engineer. Most of my work was on the Shopper App. Some features also needed backend work in Go, so I worked on both sides. This table shows what I owned and what I shared with the team.</p>
-        </div>
-        <div class="table-wrap reveal">
-          <table class="role-table">
-            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
-            <tbody><tr><th scope="row">Owned</th><td>Direct integration in Go with JNE, an Indonesian courier: rates, cancellation, a status webhook, and status and area mapping. I also worked on order creation with the team.</td></tr><tr><th scope="row">Led</th><td>A new merchant financing service in 2026, spec first.</td></tr><tr><th scope="row">Built</th><td>Shopper App features: Home revamp, cart, pay now, orders and tracking, rewards, notifications, profile and the referral program. Voucher work on the backend and the first voucher pages in the app.</td></tr><tr><th scope="row">Contributed</th><td>Other courier integrations, Flutter, Xcode and Android SDK upgrades, feature flags, and a design system module that is not released yet.</td></tr></tbody>
-          </table>
-        </div>
-        <div class="tools reveal">
-          <h3>Tools I used</h3>
-          <ul aria-label="Tools I used"><li>VS Code</li><li>Crashlytics</li><li>Codemagic</li><li>Sourcetree</li><li>GitHub</li><li>Jira</li><li>Postman</li><li>Amazon S3</li><li>Firebase App Distribution</li><li>Amplitude</li><li>Facebook Event Tracker</li><li>Google Analytics</li><li>Claude Code</li><li>OpenCode</li></ul>
-        </div>
-        <p class="tools-note reveal">I used Claude Code and OpenCode only for the Flik backend work, not for the mobile app.</p>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
-      <div class="wrap">
-        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
-          <h2 id="challenges-title">Technical challenges</h2>
-          <p>These problems shaped the architecture and the decisions below.</p>
-        </div>
-        <ul class="challenges"><li class="reveal"><strong>Busy Home page</strong><span>Home has many sections, and each section has its own data.</span></li><li class="reveal"><strong>Long image lists</strong><span>Product lists are long and show many images.</span></li><li class="reveal"><strong>Vouchers across services</strong><span>A voucher touches the promo, order and payment services. A failed payment must not lose the voucher.</span></li><li class="reveal"><strong>Partner data that does not match</strong><span>JNE status codes and area codes do not match the Flik data.</span></li><li class="reveal"><strong>Requests at the same time</strong><span>Two requests can run the same billing step at the same time.</span></li><li class="reveal"><strong>Work across the stack</strong><span>Features such as referral need the app, the Go backend and a dashboard to change together.</span></li></ul>
-      </div>
-    </section>
-
-    <section class="section" id="architecture" aria-labelledby="architecture-title">
-      <div class="wrap">
-        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
-          <h2 id="architecture-title">Architecture</h2>
-          <p>The Flutter app talks to the Go backend. The backend keeps data in PostgreSQL and MongoDB, with a Redis cache. This is a general view, not the real service map.</p>
-        </div>
-        <figure class="diagram-panel reveal">
-          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-arch-title fk-arch-desc" style="min-width:860px"><title id="fk-arch-title">General architecture of the FLIK Shopper App</title><desc id="fk-arch-desc">The Flutter app with BLoC calls the Go backend for merchants, products, payment, shipping, vouchers and checkout. The backend uses PostgreSQL, MongoDB and a Redis cache, and connect to a third-party shipping provider.</desc><defs><marker id="fk-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><text x="24" y="34" fill="#c24a14" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">MOBILE</text><text x="324" y="34" fill="#4d5d74" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">BACKEND (CONTEXT)</text><path class="wire" pathLength="1" d="M 224 124 L 296 124" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-arrow-accent)"/><path class="wire" pathLength="1" d="M 530 124 L 556 124 L 556 68 L 616 68" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-arrow)"/><path class="wire" pathLength="1" d="M 556 124 L 616 124" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-arrow)"/><path class="wire" pathLength="1" d="M 556 124 L 556 180 L 616 180" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-arrow)"/><path class="wire wire-dash" pathLength="1" d="M 556 180 L 556 240 L 616 240" fill="none" stroke="#4d5d74" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fk-arrow)"/><rect x="24" y="88" width="200" height="72" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="124.0" y="122.0" fill="#012d5e" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Flutter app</text><text x="124.0" y="139.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">BLoC · iOS + Android</text><rect x="300" y="80" width="230" height="88" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="415" y="112" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Go</text><text x="415" y="134" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">merchant, products, payment,</text><text x="415" y="150" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">shipping, voucher, checkout, etc</text><rect x="620" y="44" width="216" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="728.0" y="66.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">PostgreSQL</text><text x="728.0" y="83.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">relational data</text><rect x="620" y="100" width="216" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="728.0" y="122.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">MongoDB</text><text x="728.0" y="139.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">document data</text><rect x="620" y="156" width="216" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="728.0" y="178.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Redis</text><text x="728.0" y="195.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">cache</text><rect x="620" y="212" width="216" height="56" rx="8" fill="#ffffff" stroke="#8a99ad" stroke-width="1.2" stroke-dasharray="5,4"/><text x="728.0" y="238.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">3rd party shipping provider</text><text x="728.0" y="255.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">rates, cancel, status webhook</text></svg></div>
-          <figcaption>General view. Service names and endpoints are not shown. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
-        </figure>
-        <div class="arch">
-          <div class="reveal">
-            <h3 class="sub">Inside the app</h3>
-            <p class="arch-text">The app has a main app module and a core module with Clean Architecture. I split the core module out of the main app. I also started a design system module with Atomic Design. That module is not in the live app yet. State uses BLoC in three scopes: global, page and section.</p>
-          </div>
-          <figure class="diagram-panel reveal">
-            <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-bloc-title fk-bloc-desc" style="min-width:880px"><title id="fk-bloc-title">Clean Architecture and BLoC scopes</title><desc id="fk-bloc-desc">The presentation layer has global BLoCs such as auth and profile, one BLoC for each page, and on busy pages such as Home one BLoC for each section. The presentation layer calls the domain layer, and the domain layer calls the data layer.</desc><defs><marker id="fk-bloc-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-bloc-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><rect x="20" y="20" width="840" height="196" rx="10" fill="#eef3fa"/><text x="36" y="42" fill="#012d5e" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">PRESENTATION</text><text x="40" y="72" fill="#4d5d74" font-size="9" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.12em">GLOBAL</text><text x="300" y="72" fill="#4d5d74" font-size="9" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.12em">PAGE</text><text x="560" y="72" fill="#4d5d74" font-size="9" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.12em">SECTION</text><path class="wire" pathLength="1" d="M 500 110 L 530 110 L 530 102 L 556 102" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-bloc-arrow-accent)"/><path class="wire" pathLength="1" d="M 530 110 L 530 146 L 556 146" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-bloc-arrow-accent)"/><path class="wire" pathLength="1" d="M 530 146 L 530 190 L 556 190" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-bloc-arrow-accent)"/><path class="wire" pathLength="1" d="M 440 216 L 440 252" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-bloc-arrow)"/><path class="wire" pathLength="1" d="M 440 302 L 440 328" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-bloc-arrow)"/><rect x="40" y="84" width="220" height="44" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="150.0" y="104.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Auth BLoC</text><text x="150.0" y="120.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">whole app</text><rect x="40" y="140" width="220" height="44" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="150.0" y="160.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Profile BLoC</text><text x="150.0" y="176.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">whole app</text><rect x="300" y="84" width="200" height="52" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="400.0" y="108.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Home BLoC</text><text x="400.0" y="124.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">one page</text><rect x="300" y="148" width="200" height="44" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="400.0" y="168.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Other page BLoCs</text><text x="400.0" y="184.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">one per page</text><rect x="560" y="84" width="280" height="36" rx="6" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="700.0" y="107.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Section BLoC 1</text><rect x="560" y="128" width="280" height="36" rx="6" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="700.0" y="151.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Section BLoC 2</text><rect x="560" y="172" width="280" height="36" rx="6" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="700.0" y="195.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Section BLoC 3</text><rect x="240" y="256" width="400" height="46" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="440.0" y="277.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Domain</text><text x="440.0" y="293.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">business rules</text><rect x="240" y="332" width="400" height="46" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="440.0" y="353.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Data</text><text x="440.0" y="369.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">API and local data</text></svg></div>
-            <figcaption>General view of the structure. Names are examples. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
-          </figure>
-        </div>
-        <h3 class="sub reveal">Mobile foundations</h3>
-        <dl class="found reveal"><div><dt>Navigation</dt><dd><code>auto_route</code>, with deep links. For example, a pop-up banner can open the vouchers.</dd></div><div><dt>Dependency injection</dt><dd><code>get_it</code> with <code>injectable</code>.</dd></div><div><dt>Networking</dt><dd>Dio with interceptors for the access token and token refresh. Errors map to a <code>Failure</code>, and the domain layer returns <code>Either</code>.</dd></div><div><dt>Local data</dt><dd>A local cache with Hive or SharedPreferences, and an image cache.</dd></div><div><dt>Analytics</dt><dd>Page, button and order funnel events in Amplitude and Google Analytics. I also moved the app to the official Amplitude and Facebook SDKs.</dd></div><div><dt>Other work</dt><dd>Push notifications with FCM, feature flags with Firebase Remote Config, and localization in English and Indonesian with the team.</dd></div></dl>
-        <div class="stack reveal">
-          <h3>Stack</h3>
-          <ul aria-label="Technology"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>auto_route</li><li>get_it</li><li>injectable</li><li>Dio</li><li>Hive</li><li>Firebase</li><li>Go</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>Nuxt</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
-      <div class="wrap">
-        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
-          <h2 id="decisions-title">Engineering decisions</h2>
-        </div>
-        <h3 class="sub reveal">Mobile engineering decisions</h3>
-        <div class="pairs"><article class="pair reveal"><h4>Modules and Atomic Design</h4><div class="pair-body"><div class="p"><b>Problem</b>The app has many screens that share UI parts and logic.</div><div class="d"><b>Decision</b>I split the core module out of the main app. I started a separate design system module with Atomic Design: tokens, atoms and molecules. It is not released yet.</div></div></article><article class="pair reveal"><h4>Three BLoC scopes</h4><div class="pair-body"><div class="p"><b>Problem</b>Some state is for the whole app. Other state is for one page, or for one part of a page.</div><div class="d"><b>Decision</b>Global BLoCs keep shared state, for example auth and profile. Each page has its own BLoC. In the Home revamp I built one BLoC for each section.</div></div></article><article class="pair reveal"><h4>Clean Architecture</h4><div class="pair-body"><div class="p"><b>Problem</b>UI code, business rules and API calls can mix in one place.</div><div class="d"><b>Decision</b>The presentation, domain and data layers stay apart. BLoCs are in the presentation layer.</div></div></article><article class="pair reveal"><h4>List performance</h4><div class="pair-body"><div class="p"><b>Problem</b>Shopping lists are long and show many product images.</div><div class="d"><b>Decision</b>Home, cart, categories and the address list moved to <code>CustomScrollView</code> with slivers. Images use a cache, and lists load page by page.</div></div></article></div>
-        <h3 class="sub reveal">Decisions on vouchers and shipping</h3>
-        <figure class="diagram-panel reveal">
-          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-vch-title fk-vch-desc" style="min-width:880px"><title id="fk-vch-title">Voucher flow with rollback</title><desc id="fk-vch-desc">The shopper applies a voucher in the app. The backend validates it and redeems it on the order. If the payment fails or the order is cancelled, the payment service asks the promo service to give the voucher back. A task queue retries a failed call, and a second rollback changes nothing.</desc><defs><marker id="fk-vch-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-vch-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><path class="wire" pathLength="1" d="M 160 70 L 196 70" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vch-arrow)"/><path class="wire" pathLength="1" d="M 340 70 L 376 70" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vch-arrow)"/><path class="wire" pathLength="1" d="M 520 70 L 560 70" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vch-arrow)"/><path class="wire" pathLength="1" d="M 680 70 L 716 70" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vch-arrow)"/><path class="wire" pathLength="1" d="M 620 110 L 620 168" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-vch-arrow-accent)"/><rect x="683.7" y="52" width="28.6" height="13" rx="2" fill="#f5f8fc"/><text x="698" y="62" fill="#4d5d74" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text><rect x="623" y="134" width="78.2" height="13" rx="2" fill="#f5f8fc"/><text x="628" y="144" fill="#c24a14" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="start" letter-spacing="0.06em">NO / CANCEL</text><rect x="20" y="40" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="90.0" y="68.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Apply voucher</text><text x="90.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">voucher page</text><rect x="200" y="40" width="140" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="270.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Validate</text><text x="270.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">backend API</text><rect x="380" y="40" width="140" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="450.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Redeem</text><text x="450.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">on the order</text><polygon points="620,30 680,70 620,110 560,70" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="620" y="71" fill="#0b1f3a" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Paid?</text><text x="620" y="85" fill="#4d5d74" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">not cancelled</text><rect x="720" y="40" width="140" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="790.0" y="75.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Order goes on</text><path class="wire wire-dash" pathLength="1" d="M 750 196 L 724 196" fill="none" stroke="#4d5d74" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fk-vch-arrow)"/><rect x="560" y="172" width="160" height="48" rx="8" fill="#fdeee6" stroke="#c24a14" stroke-width="1.2"/><text x="640.0" y="194.0" fill="#c24a14" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Rollback</text><text x="640.0" y="210.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">compensating action</text><rect x="750" y="172" width="110" height="48" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="805.0" y="194.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Retry</text><text x="805.0" y="210.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">task queue</text></svg></div>
-          <figcaption>Simplified flow. It is not the real code. Other engineers built the rollback trigger and the retry. I built the redeem step, the bulk update with the audit log, and the rule that hides rolled-back vouchers. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
-        </figure>
-        <div class="pairs pairs-gap"><article class="pair reveal"><h4>Voucher rollback</h4><div class="pair-body"><div class="p"><b>Problem</b>A shopper uses a voucher on an order. Then the payment fails, or the order is cancelled.</div><div class="d"><b>Decision</b>The rollback is a compensating action. The payment service asks the promo service to give the voucher back, and a task queue retries a failed call. A second rollback changes nothing.</div></div></article><article class="pair reveal"><h4>Voucher states</h4><div class="pair-body"><div class="p"><b>Problem</b>A voucher changes state many times, and many requests can touch it.</div><div class="d"><b>Decision</b>Clear states: available, claimed, applied, redeemed and rolled back. Each change writes an audit log. A unique index stops double use, and a bulk redeem uses a version counter.</div></div></article><article class="pair reveal"><h4>JNE status mapping</h4><div class="pair-body"><div class="p"><b>Problem</b>JNE sends many tracking event codes. Flik needs a small set of order states.</div><div class="d"><b>Decision</b>Map each event code to an internal state, in progress or final. The webhook sorts the event history by time and uses the latest event.</div></div></article><article class="pair reveal"><h4>Shipping area mapping</h4><div class="pair-body"><div class="p"><b>Problem</b>JNE uses its own area codes. Flik stores addresses by province, city and district.</div><div class="d"><b>Decision</b>An import tool maps the JNE codes to our area data, with name normalization and a list of areas that do not match. The rate lookup goes from postal code to district to JNE code, with a fuzzy match (PostgreSQL trigram) as a fallback.</div></div></article></div>
-      </div>
-    </section>
-
-    <section class="section" id="implementation" aria-labelledby="implementation-title">
-      <div class="wrap">
-        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
-          <h2 id="implementation-title">Implementation</h2>
-          <p>The shopper journey and the areas of the app that I worked on.</p>
-        </div>
-        <figure class="diagram-panel reveal journey">
-          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-jrn-title fk-jrn-desc" style="min-width:880px"><title id="fk-jrn-title">Shopper journey in the app</title><desc id="fk-jrn-desc">Home, then cart, then a checkout link from the cart, then pay now with a virtual account or QR, then order status and tracking, then rewards.</desc><defs><marker id="fk-jrn-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-jrn-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><path class="wire" pathLength="1" d="M 140 70.0 L 162 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-jrn-arrow)"/><path class="wire" pathLength="1" d="M 286 70.0 L 308 70.0" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-jrn-arrow-accent)"/><path class="wire" pathLength="1" d="M 432 70.0 L 454 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-jrn-arrow)"/><path class="wire" pathLength="1" d="M 578 70.0 L 600 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-jrn-arrow)"/><path class="wire" pathLength="1" d="M 724 70.0 L 746 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-jrn-arrow)"/><rect x="20" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="80.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Home</text><text x="80.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">partner merchants</text><rect x="166" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="226.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Cart</text><text x="226.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">items, notes</text><rect x="312" y="40" width="120" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="372.0" y="68.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Checkout link</text><text x="372.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">shared from cart</text><rect x="458" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="518.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Pay now</text><text x="518.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">VA or QR</text><rect x="604" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="664.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Orders</text><text x="664.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">status, tracking</text><rect x="750" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="810.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Rewards</text><text x="810.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">balance, vouchers</text><text x="20" y="130" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.12em">FLUTTER · iOS + ANDROID</text></svg></div>
-          <figcaption>The shopper journey. All screens are public in the App Store. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
-        </figure>
-        <ul class="areas areas-gap reveal" aria-label="Shopper App areas that I worked on"><li><strong>Home</strong><span>A Home revamp with one BLoC for each section.</span></li><li><strong>Cart</strong><span>Items, quantities and notes. The cart opens the checkout link.</span></li><li><strong>Pay now</strong><span>Payment with a virtual account or QR.</span></li><li><strong>Orders</strong><span>Revamps of the order list, order detail and tracking.</span></li><li><strong>Rewards</strong><span>The rewards balance and vouchers.</span></li><li><strong>Referral</strong><span>The referral program, from the app to the backend and the admin dashboard.</span></li><li><strong>Notifications</strong><span>The notification list, and push handlers for reward expiry.</span></li><li><strong>Profile</strong><span>Profile and addresses.</span></li></ul>
-        <div class="v-notes reveal">
-          <p>I built voucher APIs on the backend and the first voucher pages in the app.</p>
-          <p>JNE scope: rates, cancellation, a status webhook and area mapping. I used the same mapping pattern for other couriers.</p>
-          <p>Area coverage tooling for Malaysia was part of the same courier work.</p>
-        </div>
-        <div class="beyond reveal">
-          <h3 class="sub">Beyond the Shopper App</h3>
-          <p>This work at Flik is not part of the Shopper App.</p>
-        </div>
-        <article class="mca reveal" aria-labelledby="mca-title">
-          <h3 id="mca-title">Merchant financing service (2026)</h3>
-          <p>In 2026 I led a new merchant financing service for Merchant Cash Advance. I wrote the RFC and the specification first. The service has an onboarding wizard, an order management system (OMS) integration, and an AI agent that maps document schemas. I developed it with Claude Code and OpenCode.</p>
-        </article>
-        <p class="tools-note reveal">Also shipped on the web dashboards (Nuxt): wallet history export and withdrawal OTP for merchants, weekly product curation for the internal team, and the referral reward configuration for admins through a BFF layer.</p>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
-      <div class="wrap">
-        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">08</p>
-          <h2 id="testing-title">Testing and reliability</h2>
-          <p>Codemagic builds the app. The develop branch goes to testers through Firebase App Distribution. Store releases are prepared from the main branch. GitHub Actions runs lint and tests.</p>
-        </div>
-        <figure class="diagram-panel reveal">
-          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-ci-title fk-ci-desc" style="min-width:880px"><title id="fk-ci-title">Build and release flow with Codemagic</title><desc id="fk-ci-desc">A push to develop goes through Codemagic to Firebase App Distribution for testers. Store releases for Google Play and the App Store are prepared from main. GitHub Actions runs lint and tests.</desc><defs><marker id="fk-ci-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-ci-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><path class="wire" pathLength="1" d="M 180 50 L 236 50" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-ci-arrow)"/><path class="wire" pathLength="1" d="M 420 50 L 496 50" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-ci-arrow)"/><path class="wire wire-dash" pathLength="1" d="M 180 120 L 236 120" fill="none" stroke="#4d5d74" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fk-ci-arrow)"/><path class="wire" pathLength="1" d="M 180 180 L 236 180" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-ci-arrow)"/><rect x="20" y="26" width="160" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="100.0" y="48.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">develop</text><text x="100.0" y="64.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">branch</text><rect x="240" y="26" width="180" height="48" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="330.0" y="48.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Codemagic</text><text x="330.0" y="64.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">build</text><rect x="500" y="26" width="200" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="600.0" y="48.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Firebase App</text><text x="600.0" y="64.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">Distribution · testers</text><rect x="20" y="96" width="160" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="100.0" y="118.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">main</text><text x="100.0" y="134.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">branch</text><rect x="240" y="96" width="260" height="48" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="370.0" y="118.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Store release</text><text x="370.0" y="134.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">Google Play, App Store</text><rect x="20" y="156" width="160" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="100.0" y="178.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Pull request</text><text x="100.0" y="194.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">code change</text><rect x="240" y="156" width="180" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="330.0" y="178.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">GitHub Actions</text><text x="330.0" y="194.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">lint + tests</text></svg></div>
-          <figcaption>General view of the release flow. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
-        </figure>
-        <ul class="quality"><li class="reveal"><strong>Production defects</strong><p>I handled production defects with structured logs, automated tests and monitoring.</p></li><li class="reveal"><strong>Race condition fix</strong><p>Two requests could run the same periodic billing step at the same time. A Redis distributed lock and an atomic conditional update in MongoDB stop this.</p></li><li class="reveal"><strong>Tests</strong><p>Unit tests for BLoCs, for example the cart BLoC. GitHub Actions runs lint and tests.</p></li></ul>
-      </div>
-    </section>
-
-    <section class="section" id="results" aria-labelledby="results-title">
-      <div class="wrap">
-        <div class="results reveal">
-          <p class="sec-num" aria-hidden="true">09</p>
-          <h2 id="results-title">Impact and results</h2>
-          <p>The app is live in the App Store today. The features on this page are in production.</p>
-          <p>Engineering results that I can describe: vouchers that a failed payment gives back, courier status and area mapping that I reused for other couriers, and a race condition that a lock and an atomic update removed.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
-      <div class="wrap">
-        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Lessons learned</h2></div>
-        <ol class="lessons"><li class="reveal"><strong>Split BLoCs by section on busy pages.</strong><p>One BLoC for each Home section kept the busy Home page easy to change.</p></li><li class="reveal"><strong>Map partner data before you build on it.</strong><p>JNE event codes and area codes did not match Flik data. A mapping and a list of unmatched areas showed the gaps early.</p></li><li class="reveal"><strong>Make a rollback safe to run twice.</strong><p>A rollback can fail and run again. A compensating action that is idempotent, with a retry, keeps voucher data correct across services.</p></li><li class="reveal"><strong>Work across the stack.</strong><p>I worked on the Flutter app, the Go backend (vouchers, referral rewards and the merchant financing service), the JNE integration, analytics events and the Nuxt dashboards. I learned to design the screen and the API together.</p></li></ol>
-      </div>
-    </section>
-
-    <section class="closing" aria-labelledby="closing-title">
-      <div class="wrap">
-        <div class="reveal">
-          <h2 id="closing-title">See the app</h2>
-          <p>FLIK is available in the App Store in Indonesia.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://apps.apple.com/id/app/flik-shop-and-get-rewards/id6467357556" rel="noopener">View in the App Store</a>
-          <a class="btn btn-ghost" href="/#projects">All work</a>
-        </div>
+        <h2 id="idx-title" class="idx-h">Choose a case study</h2>
+        <a class="idx-feature" href="/work/flik/shopper-app/">
+          <picture><source type="image/avif" srcset="/images/flik-1024.avif 1024w, /images/flik-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 640px"><source type="image/webp" srcset="/images/flik-1024.webp 1024w, /images/flik-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 640px"><img src="/images/flik-1024.webp" width="1024" height="516" alt="FLIK app screens: home feed, orders, checkout and profile." decoding="async"></picture>
+          <div class="idx-feature-body"><p class="idx-badge">Start here</p><strong>FLIK Shopper App</strong><span>A Flutter app for iOS and Android: Clean Architecture, BLoC in three scopes, a Home revamp, vouchers, rewards, orders and analytics. Also covers the backend and web work around the app.</span><em>Read the case study &rarr;</em></div>
+        </a>
+        <div class="idx-cards"><a class="idx-card" href="/work/flik/jne-integration/"><strong>JNE shipping and area mapping</strong><span>I built the direct link between the Flik shipping service and JNE, a national courier in Indonesia. It covers rates, orders, cancellation and tracking.</span><em>Read the case study &rarr;</em></a><a class="idx-card" href="/work/flik/bulk-purchase/"><strong>Bulk purchase: period limits and safe counting</strong><span>In the Flik bulk purchase program, Flik collects an amount from completed merchant orders, up to a limit. I built the period limits, the rollover and the safe counting that keep the totals right.</span><em>Read the case study &rarr;</em></a><a class="idx-card" href="/work/flik/voucher/"><strong>Vouchers: claim, apply, redeem and roll back</strong><span>A shopper can claim a voucher in the FLIK app and use it on an order. I built the voucher APIs for the app, the redeem step and the first voucher pages.</span><em>Read the case study &rarr;</em></a></div>
+        <p class="nda" style="margin-top:28px">I write only at the level of features and patterns. I do not show code, internal names, ticket numbers or business numbers.</p>
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
     <div class="wrap">
       <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>

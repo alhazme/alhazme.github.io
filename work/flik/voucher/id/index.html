@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voucher FLIK: claim, apply, redeem, dan rollback | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Bagaimana Moch Fariz Al Hazmi membangun API voucher untuk shopper, langkah redeem, dan halaman voucher pertama pada aplikasi belanja FLIK, dengan Go, MongoDB, dan Flutter.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/flik/voucher/id/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/flik/voucher/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/flik/voucher/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/flik/voucher/">
+  <meta name="theme-color" content="#012d5e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/flik/voucher/id/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Voucher FLIK: claim, apply, redeem, dan rollback">
+  <meta property="og:description" content="Voucher FLIK di aplikasi Flutter dan backend Go: claim, apply, redeem, dan rollback, dengan audit log untuk setiap perubahan.">
+  <meta property="og:image" content="https://alhaz.me/images/flik-1600.webp">
+  <meta property="og:image:alt" content="FLIK app screens: home feed, orders, checkout and profile.">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Voucher FLIK: claim, apply, redeem, dan rollback">
+  <meta name="twitter:description" content="Voucher FLIK di aplikasi Flutter dan backend Go: claim, apply, redeem, dan rollback, dengan audit log untuk setiap perubahan.">
+  <meta name="twitter:image" content="https://alhaz.me/images/flik-1600.webp">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/flik/voucher/id/#article",
+      "headline": "Voucher FLIK: claim, apply, redeem, dan rollback",
+      "description": "Bagaimana Moch Fariz Al Hazmi membangun API voucher untuk shopper, langkah redeem, dan halaman voucher pertama pada aplikasi belanja FLIK, dengan Go, MongoDB, dan Flutter.",
+      "url": "https://alhaz.me/work/flik/voucher/id/",
+      "inLanguage": "id",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/images/flik-1600.webp",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case study FLIK",
+          "item": "https://alhaz.me/work/flik/id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Voucher",
+          "item": "https://alhaz.me/work/flik/voucher/id/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="/work/assets/flik.css">
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Bagian case study">
+        <a class="opt" href="#overview">Gambaran</a><a class="opt" href="#architecture">Arsitektur</a><a class="opt" href="#decisions">Keputusan</a><a class="opt" href="#testing">Testing</a>
+        <a class="btn btn-quiet btn-sm" href="/work/flik/id/">Semua case study FLIK</a>
+        <a class="lang-link" href="/work/flik/voucher/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-solo" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Pembahasan mendalam FLIK</p>
+          <h1 id="hero-title"><span class="wordmark"><span class="wm-f">F</span>LIK</span> Voucher: claim, apply, redeem, dan rollback</h1>
+          <p class="lede">Seorang shopper dapat meng-claim voucher di aplikasi FLIK dan memakainya pada sebuah order. Saya membangun API voucher untuk aplikasi, langkah redeem, dan halaman voucher pertama.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Baca case study</a>
+            <a class="btn btn-ghost" href="/work/flik/id/">Semua case study FLIK</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Facts">
+      <div class="wrap">
+        <dl><div><dt>Peran</dt><dd>Mobile Engineer, dengan pekerjaan backend Go</dd></div><div><dt>Periode</dt><dd>2024 dan Oktober sampai Desember 2025</dd></div><div><dt>Stack</dt><dd>Flutter, Go, dan MongoDB</dd></div><div><dt>Status</dt><dd>Bagian dari aplikasi yang live</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Gambaran proyek</h2></div>
+          <div class="prose reveal"><p>FLIK memberi shopper voucher dari Flik dan dari merchant. Sebuah voucher menyentuh aplikasi, promo service, order service, dan payment service.</p><p>Pada 2024 saya membangun halaman voucher pertama di aplikasi Flutter. Pada akhir 2025 saya membangun API voucher untuk aplikasi di backend Go, dan saya mengubah model diskon bersama.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Masalah bisnis</h2></div>
+          <div class="prose reveal"><p>Seorang shopper harus melihat voucher yang tepat, meng-claim satu voucher, dan memakainya satu kali. Jika pembayaran gagal atau order dibatalkan, shopper harus mendapatkan vouchernya kembali.</p><p>State voucher berada di promo service, tetapi hasil pembayaran berasal dari service lain. Sebuah voucher dapat hilang, atau terpakai dua kali, bila service-service tidak sepakat.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="role-title">Peran dan tanggung jawab saya</h2>
+          <p>Tabel berikut menunjukkan apa yang saya bangun dan apa yang dibangun engineer lain.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Tingkat</th><th scope="col">Pekerjaan</th></tr></thead>
+            <tbody><tr><th scope="row">Dibangun</th><td>API untuk aplikasi: list, detail, count, claim, dan scan count. Panggilan validate, revalidate, dan redeem untuk aplikasi. Langkah redeem untuk voucher yang sudah di-claim. Aturan yang menyembunyikan voucher yang di-rollback. Perubahan manage voucher, diskon digital goods, perbaikan diskon pengiriman, dan model diskon bersama.</td></tr><tr><th scope="row">Bersama</th><td>Promo engine dibangun oleh engineer lain. Engineer lain membangun trigger rollback di payment service beserta retry-nya. Sebagian besar layar voucher saat ini di aplikasi juga dibangun oleh orang lain. Saya membangun halaman pertama dan integrasi API-nya.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools yang saya pakai</h3>
+          <ul aria-label="Tools yang saya pakai"><li>Flutter</li><li>BLoC</li><li>Go</li><li>MongoDB</li><li>GitHub</li><li>Jira</li><li>Postman</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Tantangan teknis</h2>
+          <p>Masalah-masalah ini membentuk arsitektur dan keputusan di bawah.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Voucher melintasi service</strong><span>Promo, order, dan payment service masing-masing mengetahui sebagian dari ceritanya.</span></li><li class="reveal"><strong>Claim sebelum dipakai</strong><span>Shopper dapat meng-claim voucher lebih dulu dan memakainya nanti. Service harus memakai catatan yang sudah di-claim.</span></li><li class="reveal"><strong>Dipakai satu kali</strong><span>Voucher yang sama tidak boleh dipakai dua kali untuk order yang sama.</span></li><li class="reveal"><strong>Banyak shopper dalam satu request</strong><span>Satu request redeem dapat memuat lebih dari satu shopper.</span></li><li class="reveal"><strong>Pembayaran yang gagal</strong><span>Voucher harus kembali ketika pembayaran gagal atau order dibatalkan.</span></li><li class="reveal"><strong>Daftar yang bersih di aplikasi</strong><span>Aplikasi tidak boleh menampilkan voucher yang di-rollback sebagai tersedia.</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Arsitektur</h2>
+          <p>Sebuah voucher melewati lima state. Setiap perubahan menulis satu audit entry. Ini gambaran umum, bukan kode yang sebenarnya.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-vlc-title fk-vlc-desc" style="min-width:880px"><title id="fk-vlc-title">Siklus hidup voucher</title><desc id="fk-vlc-desc">A voucher is available, then claimed, then applied to an order, then redeemed. If the payment fails or the order is cancelled, an applied or redeemed voucher moves to rolled back, and the app list hides it.</desc><defs><marker id="fk-vlc-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-vlc-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><rect x="20" y="38" width="160" height="60" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="100.0" y="65.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Available</text><text x="100.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">in the list</text><rect x="230" y="38" width="160" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="310.0" y="65.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Claimed</text><text x="310.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">shopper keeps it</text><rect x="440" y="38" width="160" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="520.0" y="65.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Applied</text><text x="520.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">on a cart or order</text><rect x="650" y="38" width="160" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="730.0" y="65.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Redeemed</text><text x="730.0" y="82.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">order is paid</text><path class="wire" pathLength="1" d="M 180 68.0 L 226 68.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vlc-arrow)"/><path class="wire" pathLength="1" d="M 390 68.0 L 436 68.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vlc-arrow)"/><path class="wire" pathLength="1" d="M 600 68.0 L 646 68.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vlc-arrow)"/><rect x="430" y="150" width="250" height="60" rx="8" fill="#fdeee6" stroke="#c24a14" stroke-width="1.2"/><text x="555.0" y="177.0" fill="#c24a14" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Rolled back</text><text x="555.0" y="194.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">compensating action</text><path class="wire" pathLength="1" d="M 510 98 L 535 148" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-vlc-arrow-accent)"/><path class="wire" pathLength="1" d="M 730 98 L 670 148" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-vlc-arrow-accent)"/><rect x="518.4" y="122" width="187.2" height="13" rx="2" fill="#f5f8fc"/><text x="612" y="132" fill="#c24a14" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">PAYMENT FAILS OR ORDER CANCELLED</text><rect x="740" y="150" width="130" height="60" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="805.0" y="177.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Hidden</text><text x="805.0" y="194.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">from the app list</text><path class="wire wire-dash" pathLength="1" d="M 680 180 L 736 180" fill="none" stroke="#4d5d74" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fk-vlc-arrow)"/></svg></div>
+          <figcaption>Gambaran umum state. <span class="scroll-hint">Geser untuk melihat diagram penuh.</span></figcaption>
+        </figure>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-vrw-title fk-vrw-desc" style="min-width:880px"><title id="fk-vrw-title">Jalur penulisan redeem</title><desc id="fk-vrw-desc">A redeem request can hold several shoppers. The service finds the claimed usage records, updates them in one unordered bulk write, adds one to a version counter, appends an audit entry, and reports the result for each item.</desc><defs><marker id="fk-vrw-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-vrw-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><rect x="20" y="40" width="140" height="60" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="90.0" y="67.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Redeem request</text><text x="90.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">one or many shoppers</text><rect x="190" y="40" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="260.0" y="67.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Find claimed</text><text x="260.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">status is claimed</text><rect x="360" y="40" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="430.0" y="67.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Bulk update</text><text x="430.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">unordered</text><rect x="530" y="40" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="600.0" y="67.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Version + audit</text><text x="600.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">one entry per change</text><rect x="700" y="40" width="140" height="60" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="770.0" y="67.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Result</text><text x="770.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">for each item</text><path class="wire" pathLength="1" d="M 160 70.0 L 186 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vrw-arrow)"/><path class="wire" pathLength="1" d="M 330 70.0 L 356 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vrw-arrow)"/><path class="wire" pathLength="1" d="M 500 70.0 L 526 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vrw-arrow)"/><path class="wire" pathLength="1" d="M 670 70.0 L 696 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vrw-arrow)"/></svg></div>
+          <figcaption>Gambaran umum. Nama dan field tidak ditampilkan. <span class="scroll-hint">Geser untuk melihat diagram penuh.</span></figcaption>
+        </figure>
+        
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Teknologi"><li>Flutter</li><li>BLoC</li><li>Go</li><li>MongoDB</li><li>Shared library</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="decisions-title">Keputusan engineering</h2>
+        </div>
+        <div class="pairs"><article class="pair reveal"><h4>Redeem voucher yang sudah di-claim</h4><div class="pair-body"><div class="p"><b>Masalah</b>Voucher yang di-claim sudah memiliki catatan. Catatan baru untuk redeem akan menghasilkan dua catatan.</div><div class="d"><b>Keputusan</b>Langkah redeem memperbarui catatan yang di-claim. Langkah ini menulis identifier order dan transaksi pada catatan itu. Beberapa shopper dalam satu request ditangani dalam satu bulk write.</div></div></article><article class="pair reveal"><h4>Version dan audit log</h4><div class="pair-body"><div class="p"><b>Masalah</b>Dua penulisan pada satu catatan dapat saling menimpa, dan tim perlu mengetahui apa yang berubah.</div><div class="d"><b>Keputusan</b>Setiap update menambah satu pada version counter dan menambahkan satu audit entry. Bulk write dijalankan tanpa urutan, dan kegagalan sebagian dicatat untuk setiap item.</div></div></article><article class="pair reveal"><h4>Aman untuk diulang</h4><div class="pair-body"><div class="p"><b>Masalah</b>Sebuah redeem dapat datang dua kali.</div><div class="d"><b>Keputusan</b>Sebuah unique partial index mencegah catatan usage kedua untuk voucher dan order yang sama. Duplikat pada redeem dianggap berhasil, sehingga retry tidak merusak apa pun.</div></div></article><article class="pair reveal"><h4>Rollback sebagai compensating action</h4><div class="pair-body"><div class="p"><b>Masalah</b>Sebuah voucher menyentuh lebih dari satu service, sehingga satu database transaction tidak dapat mencakupnya.</div><div class="d"><b>Keputusan</b>Payment service meminta promo service mengembalikan voucher, dan sebuah task queue mengulang panggilan yang gagal. Rollback aman dijalankan dua kali. Engineer lain membangun trigger dan retry-nya. Saya membangun aturan yang menyembunyikan voucher yang di-rollback dari daftar di aplikasi.</div></div></article></div>
+      </div>
+    </section>
+
+    <section class="section" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="implementation-title">Implementasi</h2>
+          <p>Pekerjaan menurut urutan waktu.</p>
+        </div>
+        <ul class="areas reveal" aria-label="Pekerjaan menurut urutan waktu"><li><strong>2024: halaman pertama</strong><span>Halaman voucher pertama di aplikasi Flutter, integrasi API, dan perbaikan berikutnya.</span></li><li><strong>Oktober 2025: manage voucher</strong><span>Perubahan pada model diskon bersama dan pengelolaan voucher, misalnya voucher yang dapat di-claim, teks cara memakai voucher, dan syarat dan ketentuan.</span></li><li><strong>Oktober sampai November 2025: API aplikasi</strong><span>List, detail, count, dan claim untuk aplikasi. Panggilan validate, revalidate, redeem, dan rollback. Teks cara memakai untuk setiap lokasi merchant.</span></li><li><strong>November 2025: jenis voucher lain</strong><span>Diskon untuk digital goods, dan perbaikan diskon pengiriman.</span></li><li><strong>November 2025: daftar yang bersih</strong><span>Aturan yang menjaga voucher yang di-rollback tetap di luar daftar tersedia.</span></li><li><strong>Desember 2025</strong><span>Endpoint claim dan scan count.</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="testing-title">Testing dan reliabilitas</h2>
+          <p>Commit voucher disertai unit test untuk service dan untuk logika usage.</p>
+        </div>
+        <ul class="quality"><li class="reveal"><strong>Unit test</strong><p>Test untuk voucher service dan untuk logika usage datang bersama setiap perubahan.</p></li><li class="reveal"><strong>Audit log</strong><p>Setiap perubahan pada catatan usage memiliki audit entry. Ini membantu tim menjelaskan apa yang terjadi pada sebuah voucher.</p></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <p class="sec-num" aria-hidden="true">09</p>
+          <h2 id="results-title">Dampak dan hasil</h2>
+          <p>Hasil engineering yang dapat saya jelaskan: voucher yang di-claim di-redeem pada catatan yang sama, retry tidak merusak data, dan voucher yang di-rollback tidak tampil sebagai tersedia.</p><p>Saya tidak mempublikasikan angka voucher atau penjualan untuk pekerjaan ini.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Pelajaran yang saya ambil</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Perbarui catatan yang sudah ada.</strong><p>Voucher yang di-claim sudah memiliki catatan. Memperbaruinya menjaga satu catatan untuk satu voucher.</p></li><li class="reveal"><strong>Tulis audit entry pada setiap perubahan.</strong><p>Ketika uang atau reward terlibat, tim akan bertanya apa yang berubah. Audit entry menjawabnya.</p></li><li class="reveal"><strong>Rencanakan panggilan kedua.</strong><p>Sebuah panggilan dapat datang dua kali. Redeem yang menganggap duplikat sebagai berhasil, dan rollback yang tidak melakukan apa pun pada panggilan kedua, menjaga data tetap benar.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">Lebih lanjut tentang pekerjaan ini</h2>
+          <p>Lihat gambaran FLIK, atau pembahasan mendalam lainnya.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/work/flik/id/">Semua case study FLIK</a>
+          <a class="btn btn-ghost" href="/#projects">Semua karya</a>
+        </div>
+      </div>
+    </section>
+    <section class="section cs-more" aria-label="Lebih lanjut tentang pekerjaan ini"><div class="wrap"><div class="cs-links"><a class="cs-link" href="/work/flik/jne-integration/id/"><strong>Shipping JNE dan area mapping</strong><span>Saya membangun koneksi langsung antara shipping service Flik dan JNE, kurir nasional di Indonesia. Cakupannya rates, order, pembatalan, dan tracking.</span></a><a class="cs-link" href="/work/flik/bulk-purchase/id/"><strong>Bulk purchase: period limit dan penghitungan aman</strong><span>Dalam program bulk purchase Flik, Flik mengumpulkan sejumlah nilai dari order merchant yang selesai, sampai batas tertentu. Saya membangun period limit, rollover, dan penghitungan aman yang menjaga total tetap benar.</span></a></div></div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/flik/voucher/" lang="en" hreflang="en">English</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
