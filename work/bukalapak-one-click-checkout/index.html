@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bukalapak One-Click Checkout, engineering case study | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi built One-Click Checkout in the Bukalapak iOS app: one sheet of composite parts, voucher and insurance rules, an e-wallet payment and a cancel window.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/bukalapak-one-click-checkout/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/bukalapak-one-click-checkout/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/bukalapak-one-click-checkout/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/bukalapak-one-click-checkout/">
+  <meta name="theme-color" content="#24202b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/bukalapak-one-click-checkout/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Bukalapak One-Click Checkout, iOS engineering case study">
+  <meta property="og:description" content="How Moch Fariz Al Hazmi built One-Click Checkout in the Bukalapak iOS app: one sheet of composite parts, voucher and insurance rules, an e-wallet payment and a cancel window.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/bukalapak/checkout-hero.webp">
+  <meta property="og:image:alt" content="Three One-Click Checkout screens from the design: the sheet, the sheet while it processes, and the success page. Logos and names are blurred.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bukalapak One-Click Checkout, iOS engineering case study">
+  <meta name="twitter:description" content="How Moch Fariz Al Hazmi built One-Click Checkout in the Bukalapak iOS app: one sheet of composite parts, voucher and insurance rules, an e-wallet payment and a cancel window.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/bukalapak/checkout-hero.webp">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/bukalapak-one-click-checkout/#article",
+      "headline": "Bukalapak One-Click Checkout, iOS engineering case study",
+      "description": "How Moch Fariz Al Hazmi built One-Click Checkout in the Bukalapak iOS app: one sheet of composite parts, voucher and insurance rules, an e-wallet payment and a cancel window.",
+      "url": "https://alhaz.me/work/bukalapak-one-click-checkout/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/bukalapak/checkout-hero.webp",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bukalapak One-Click Checkout case study",
+          "item": "https://alhaz.me/work/bukalapak-one-click-checkout/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/bukalapak/checkout-hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/work/assets/bukalapak.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi, back to the portfolio">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study sections">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Decisions</a><a class="opt" href="#testing">Testing</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
+        <a class="lang-link" href="/work/bukalapak-one-click-checkout/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · Bukalapak</p>
+          <h1 id="hero-title"><span class="wordmark">Bukalapak</span> One-Click Checkout</h1>
+          <p class="lede">Pay from the product page in one sheet. I built the sheet parts and the e-wallet payment path.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/#projects">All work</a>
+          </div>
+        </div>
+        <figure class="hero-media"><img src="/work/assets/img/bukalapak/checkout-hero.webp" width="1900" height="1114" alt="Three One-Click Checkout screens from the design: the sheet, the sheet while it processes, and the success page. Logos and names are blurred." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Project facts">
+      <div class="wrap">
+        <dl>
+          <div><dt>Role</dt><dd>iOS Engineer</dd></div><div><dt>Period</dt><dd>July to September 2020</dd></div><div><dt>Platform</dt><dd>Bukalapak iOS app, Swift</dd></div><div><dt>Status</dt><dd>Built and merged in 2020</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>One-Click Checkout (Bayar 1-Klik) lets a buyer pay from the product page. The buyer does not go to the cart or to the full checkout.</p><p>One sheet shows the address, the courier, the payment method, a note for the seller and the total. The buyer taps pay, and the app does the rest.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Business problem</h2></div>
+          <div class="prose reveal"><p>The normal checkout has many steps. For a simple purchase, this is slow.</p><p>The sheet must stay simple, but the business rules stay the same: insurance, vouchers, notes and payment.</p><p>Only some buyers can use it. The app checks the e-wallet account and the balance first.</p><p>I cannot share business numbers from Bukalapak.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>I worked in the checkout team. Product designers made the designs. This table shows what I built.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Built</th><td>The payment method sheet, cancel checkout, mandatory courier insurance, the e-wallet payment and the return to the product page.</td></tr><tr><th scope="row">Built</th><td>The voucher code on the invoice, a loader while the voucher applies again after a courier change, and the first-use hint.</td></tr><tr><th scope="row">Built</th><td>The move of the quick-buy invoice detail from API v2 to API v4, in January 2020.</td></tr><tr><th scope="row">Contributed</th><td>Unit tests for the parts of the sheet, from October to December 2020.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools in the repository</h3>
+          <ul aria-label="Tools in the repository"><li>Xcode</li><li>Swift</li><li>GitHub</li><li>Jira</li><li>Figma</li><li>SwiftLint</li><li>Stickler</li></ul>
+        </div>
+        <p class="tools-note reveal">This list comes from the repository and the design files. In 2020 the team used GitHub pull requests.</p>
+      </div>
+    </section>
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Technical challenges</h2>
+          <p>These problems shaped the sheet.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Many rules in a small sheet</strong><span>Address, courier, insurance, voucher, note and payment fit in one sheet.</span></li><li class="reveal"><strong>Parts that depend on each other</strong><span>A new courier changes the voucher, and the voucher changes the total.</span></li><li class="reveal"><strong>Mandatory insurance</strong><span>Some sellers require courier insurance. The buyer cannot turn it off.</span></li><li class="reveal"><strong>Payment starts fast</strong><span>The payment starts after one tap. The buyer still needs a way to cancel.</span></li><li class="reveal"><strong>Return from the e-wallet</strong><span>After the e-wallet payment, the buyer returns to the product page.</span></li><li class="reveal"><strong>Not for all buyers</strong><span>The app shows the button only when the account and the balance are ready.</span></li></ul>
+      </div>
+    </section>
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>The sheet holds the shared state. Each row is a composite part with its own state and actions. This is a general view.</p>
+        </div>
+        <figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bc-sheet-title bc-sheet-desc" style="min-width:900px"><title id="bc-sheet-title">Parts of the One-Click Checkout sheet</title><desc id="bc-sheet-desc">The sheet holds the shared state. It has eight parts: address, courier with insurance, seller note, voucher, transaction, price summary, payment method and pay button. A courier change makes the voucher run again, and the voucher changes the summary. The pay button creates the invoice, and the e-wallet completes the payment.</desc><defs><marker id="bc-sheet-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="bc-sheet-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3243b"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><text x="20" y="30" fill="#b3243b" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">COMPOSITE PARTS (MVI)</text><path class="wire" pathLength="1" d="M 170 182 L 200 182 L 200 36 L 226 36" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 170 182 L 200 182 L 200 77 L 226 77" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 170 182 L 200 182 L 200 118 L 226 118" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 170 182 L 200 182 L 200 159 L 226 159" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 170 182 L 200 182 L 200 200 L 226 200" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 170 182 L 200 182 L 200 241 L 226 241" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 170 182 L 200 182 L 200 282 L 226 282" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 170 182 L 200 182 L 200 323 L 226 323" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 420 77 L 452 77 L 452 159 L 424 159" fill="none" stroke="#b3243b" stroke-width="1.6" marker-end="url(#bc-sheet-ar-a)"/><path class="wire" pathLength="1" d="M 420 159 L 440 159 L 440 241 L 424 241" fill="none" stroke="#b3243b" stroke-width="1.6" marker-end="url(#bc-sheet-ar-a)"/><path class="wire" pathLength="1" d="M 420 323 L 560 323" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 714 323 L 744 323" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><path class="wire wire-dash" pathLength="1" d="M 639 296 L 639 258" fill="none" stroke="#5b5560" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#bc-sheet-ar)"/><path class="wire" pathLength="1" d="M 814 296 L 814 258" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-sheet-ar)"/><rect x="20" y="150" width="150" height="64" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="95.0" y="180.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Checkout sheet</text><text x="95.0" y="196.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">shared state</text><rect x="230" y="20" width="190" height="33" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="325.0" y="41.5" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Address</text><rect x="230" y="61" width="190" height="33" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="325.0" y="82.5" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Courier + insurance</text><rect x="230" y="102" width="190" height="33" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="325.0" y="123.5" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Seller note</text><rect x="230" y="143" width="190" height="33" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="325.0" y="164.5" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Voucher</text><rect x="230" y="184" width="190" height="33" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="325.0" y="205.5" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Transaction</text><rect x="230" y="225" width="190" height="33" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="325.0" y="246.5" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Price summary</text><rect x="230" y="266" width="190" height="33" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="325.0" y="287.5" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Payment method</text><rect x="230" y="307" width="190" height="33" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="325.0" y="328.5" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Pay button</text><rect x="466.0" y="110" width="52.8" height="13" rx="2" fill="#f7f4f2"/><text x="470" y="120" fill="#b3243b" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="start" letter-spacing="0.06em">RE-APPLY</text><rect x="466.0" y="190" width="58.4" height="13" rx="2" fill="#f7f4f2"/><text x="470" y="200" fill="#b3243b" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="start" letter-spacing="0.06em">NEW TOTAL</text><rect x="564" y="296" width="150" height="54" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="639.0" y="321.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Create invoice</text><text x="639.0" y="337.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">with voucher code</text><rect x="748" y="296" width="132" height="54" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="814.0" y="321.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">E-wallet</text><text x="814.0" y="337.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">pay, return</text><rect x="564" y="200" width="150" height="54" rx="8" fill="#fbe9ea" stroke="#b3243b" stroke-width="1.2"/><text x="639.0" y="225.0" fill="#b3243b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Cancel window</text><text x="639.0" y="241.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">progress bar</text><rect x="748" y="200" width="132" height="54" rx="8" fill="#f7f4f2" stroke="#d6cec8" stroke-width="1.2"/><text x="814.0" y="225.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Success page</text><text x="814.0" y="241.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">back to product</text></svg></div><figcaption>General view of the sheet. Class names are not shown. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure>
+        <div class="arch">
+          <div class="reveal">
+            <h3 class="sub">Inside a part</h3>
+            <p class="arch-text">Each part uses the in-house MVI framework. A part has a state, actions, an actions provider protocol and a view. The sheet listens to the parts and updates the shared state. For example, a courier change starts the voucher again.</p>
+          </div>
+        </div>
+        <dl class="found reveal" style="margin-top:24px"><div><dt>Architecture</dt><dd>In-house MVI framework, with composite parts for each row.</dd></div><div><dt>Networking</dt><dd>The API v4 client. I moved the quick-buy invoice detail from v2 to v4.</dd></div><div><dt>Dependency injection</dt><dd>An actions provider protocol for each part, so tests can use mocks.</dd></div><div><dt>UI</dt><dd>Molecule views for each row, from the in-house design system.</dd></div></dl>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Technology"><li>Swift</li><li>In-house MVI</li><li>Composite parts</li><li>Promises</li><li>API v4</li><li>XCTest</li><li>Nimble</li><li>Mockit</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="decisions-title">Engineering decisions</h2>
+        </div>
+        <div class="pairs"><article class="pair reveal"><h4>One part for each row</h4><div class="pair-body"><div class="p"><b>Problem</b>The sheet has many rows with their own rules.</div><div class="d"><b>Decision</b>Each row is a composite part with a state and actions. The sheet only joins the parts.</div></div></article><article class="pair reveal"><h4>Apply the voucher again</h4><div class="pair-body"><div class="p"><b>Problem</b>A new courier can change the voucher amount.</div><div class="d"><b>Decision</b>After a courier change, the voucher applies again. A loader shows, and the pay buttons wait.</div></div></article><article class="pair reveal"><h4>Insurance the buyer cannot turn off</h4><div class="pair-body"><div class="p"><b>Problem</b>Some sellers require courier insurance.</div><div class="d"><b>Decision</b>The insurance check box stays on and disabled. An info icon opens a sheet with the terms.</div></div></article><article class="pair reveal"><h4>A cancel window</h4><div class="pair-body"><div class="p"><b>Problem</b>The payment starts after one tap.</div><div class="d"><b>Decision</b>A progress bar shows while the payment runs. The buyer can tap cancel and confirm in a dialog.</div></div></article><article class="pair reveal"><h4>Return to the product page</h4><div class="pair-body"><div class="p"><b>Problem</b>After the e-wallet payment, the buyer is outside the product page.</div><div class="d"><b>Decision</b>The success redirect opens the product page again, with the result.</div></div></article></div>
+        <h3 class="sub reveal">When the button shows</h3><figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bc-elig-title bc-elig-desc" style="min-width:900px"><title id="bc-elig-title">When the app shows One-Click Checkout</title><desc id="bc-elig-desc">From the design flow. The app checks if the buyer has a linked e-wallet and an earlier transaction. If the e-wallet balance is enough, the sheet uses the e-wallet. If not, and the buyer has a saved card, the sheet uses the card with 3D Secure. If neither is true, the button does not show.</desc><defs><marker id="bc-elig-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="bc-elig-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3243b"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><path class="wire" pathLength="1" d="M 160 150 L 200 150" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-elig-ar)"/><path class="wire" pathLength="1" d="M 340 150 L 390 150" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-elig-ar)"/><path class="wire" pathLength="1" d="M 530 150 L 580 150 L 580 70 L 616 70" fill="none" stroke="#b3243b" stroke-width="1.6" marker-end="url(#bc-elig-ar-a)"/><path class="wire" pathLength="1" d="M 460 190 L 460 230 L 496 230" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-elig-ar)"/><path class="wire" pathLength="1" d="M 632 230 L 680 230 L 680 150 L 716 150" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-elig-ar)"/><path class="wire" pathLength="1" d="M 566 264 L 566 280 L 716 280" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-elig-ar)"/><path class="wire wire-dash" pathLength="1" d="M 270 190 L 270 230 L 120 230 L 120 184" fill="none" stroke="#5b5560" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#bc-elig-ar)"/><rect x="20" y="120" width="140" height="60" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="90.0" y="148.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product page</text><text x="90.0" y="164.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">buy button</text><polygon points="270,110 340,150 270,190 200,150" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="270" y="150" fill="#1d1a21" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Linked e-wallet</text><text x="270" y="165" fill="#5b5560" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">and past order</text><rect x="352.6" y="132" width="24.8" height="13" rx="2" fill="#f7f4f2"/><text x="365" y="142" fill="#5b5560" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text><polygon points="460,110 530,150 460,190 390,150" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="460" y="150" fill="#1d1a21" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Balance</text><text x="460" y="165" fill="#5b5560" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">enough?</text><rect x="547.6" y="52" width="24.8" height="13" rx="2" fill="#f7f4f2"/><text x="560" y="62" fill="#b3243b" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text><rect x="620" y="40" width="260" height="60" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="750.0" y="68.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Sheet with e-wallet</text><text x="750.0" y="84.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">the path I built</text><rect x="450.4" y="204" width="19.2" height="13" rx="2" fill="#f7f4f2"/><text x="460" y="214" fill="#5b5560" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text><polygon points="566,196 632,230 566,264 500,230" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="566" y="235" fill="#1d1a21" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Saved card?</text><rect x="720" y="124" width="160" height="52" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="800.0" y="148.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Sheet with card</text><text x="800.0" y="164.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">3D Secure</text><rect x="720" y="258" width="160" height="36" rx="8" fill="#f7f4f2" stroke="#d6cec8" stroke-width="1.2"/><text x="800.0" y="281.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Button hidden</text><rect x="140.0" y="212" width="120.0" height="13" rx="2" fill="#f7f4f2"/><text x="200" y="222" fill="#5b5560" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FIRST USE: SHOW HINT</text></svg></div><figcaption>From the design flow. This page shows the e-wallet path that I built. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure><h3 class="sub reveal">Payment and cancel</h3><figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bc-pay-title bc-pay-desc" style="min-width:900px"><title id="bc-pay-title">Payment with a cancel window</title><desc id="bc-pay-desc">The buyer taps pay. The sheet starts the payment and shows a progress bar. The buyer can tap cancel and confirm. If the payment succeeds, the success page shows. If it fails, the sheet shows an error and the buyer can try again.</desc><defs><marker id="bc-pay-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="bc-pay-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b3243b"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><path class="wire" pathLength="1" d="M 150 90 L 186 90" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-pay-ar)"/><path class="wire wire-dash" pathLength="1" d="M 270 120 L 270 150" fill="none" stroke="#5b5560" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#bc-pay-ar)"/><path class="wire" pathLength="1" d="M 350 90 L 386 90" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-pay-ar)"/><path class="wire" pathLength="1" d="M 522 90 L 566 90" fill="none" stroke="#b3243b" stroke-width="1.6" marker-end="url(#bc-pay-ar-a)"/><path class="wire" pathLength="1" d="M 720 90 L 756 90" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-pay-ar)"/><path class="wire" pathLength="1" d="M 456 126 L 456 170 L 570 170" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#bc-pay-ar)"/><rect x="20" y="60" width="130" height="60" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="85.0" y="88.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Tap pay</text><text x="85.0" y="104.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">sheet</text><rect x="190" y="60" width="160" height="60" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="270.0" y="88.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Processing</text><text x="270.0" y="104.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">progress bar</text><rect x="190" y="150" width="160" height="40" rx="8" fill="#fbe9ea" stroke="#b3243b" stroke-width="1.2"/><text x="270.0" y="175.0" fill="#b3243b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Cancel? confirm</text><polygon points="456,54 522,90 456,126 390,90" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="456" y="95" fill="#1d1a21" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Paid?</text><rect x="531.6" y="72" width="24.8" height="13" rx="2" fill="#f7f4f2"/><text x="544" y="82" fill="#b3243b" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text><rect x="570" y="60" width="150" height="60" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="645.0" y="88.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Success page</text><text x="645.0" y="104.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">invoice number</text><rect x="760" y="60" width="120" height="60" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="820.0" y="88.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product page</text><text x="820.0" y="104.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">return</text><rect x="446.4" y="140" width="19.2" height="13" rx="2" fill="#f7f4f2"/><text x="456" y="150" fill="#5b5560" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text><rect x="574" y="150" width="146" height="40" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="647.0" y="175.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Error, try again</text></svg></div><figcaption>Simplified flow from the design. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption></figure>
+      </div>
+    </section>
+    <section class="section" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>The design flows from Figma, and the parts that I built.</p>
+        </div>
+        <figure class="shot reveal"><div class="shot-scroll"><a href="/work/assets/img/bukalapak/checkout-flow.webp"><img src="/work/assets/img/bukalapak/checkout-flow.webp" width="2800" height="1247" alt="Design flow of One-Click Checkout: product page, checks, sheet, processing, cancel dialog, success and the card path." loading="lazy" decoding="async"></a></div><figcaption>The full design flow. Select the image to open it at full size. Screens come from the Figma files of the team. I blurred logos, brand names and personal data. The data in the screens is sample data.</figcaption></figure><ul class="areas areas-gap reveal" aria-label="Parts that I built"><li><strong>Payment method sheet</strong><span>Phase 1 of the sheet with the e-wallet as the payment method.</span></li><li><strong>Cancel checkout</strong><span>Cancel during processing, with a confirm dialog.</span></li><li><strong>Mandatory insurance</strong><span>A courier insurance that stays on when the seller requires it, with an info sheet.</span></li><li><strong>E-wallet payment</strong><span>Complete the transaction with the e-wallet, then return to the product page.</span></li><li><strong>Voucher on the invoice</strong><span>Send the voucher code with the invoice. Apply it again after a courier change.</span></li><li><strong>Coachmark</strong><span>A first-use hint on the product page.</span></li></ul><div style="margin-top:32px"></div><figure class="shot reveal"><div class="shot-scroll"><a href="/work/assets/img/bukalapak/checkout-insurance.webp"><img src="/work/assets/img/bukalapak/checkout-insurance.webp" width="2400" height="1606" alt="Design flow for a courier with insurance that the buyer cannot turn off, with an info sheet and the terms page." loading="lazy" decoding="async"></a></div><figcaption>Flow for mandatory courier insurance. Screens come from the Figma files of the team. I blurred logos, brand names and personal data. The data in the screens is sample data.</figcaption></figure>
+      </div>
+    </section>
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="testing-title">Testing and reliability</h2>
+          <p>The sheet parts have unit tests. Lint checks run on each pull request.</p>
+        </div>
+        
+        <ul class="quality"><li class="reveal"><strong>Unit tests</strong><p>Specs for the sheet parts: courier, insurance sheet, seller note and section header.</p></li><li class="reveal"><strong>Scale</strong><p>In the Checkout module, I added or changed 117 test files from 2020 to 2022.</p></li><li class="reveal"><strong>Lint checks</strong><p>SwiftLint and Stickler on each pull request.</p></li></ul>
+      </div>
+    </section>
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <p class="sec-num" aria-hidden="true">09</p>
+          <h2 id="results-title">Impact and results</h2>
+          <p>I built and merged the sheet parts and the e-wallet path from July to September 2020.</p><p>I used the same composite pattern later in the transaction detail page.</p><p>I cannot share business numbers from Bukalapak.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Lessons learned</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Show the links between parts.</strong><p>A courier change affects the voucher and the total. When the code shows this link, the rules are easier to test.</p></li><li class="reveal"><strong>Give the buyer a way out.</strong><p>A fast payment still needs a clear cancel step.</p></li><li class="reveal"><strong>Write tests with the feature.</strong><p>I added many tests after this feature. Now I write the tests with the feature.</p></li></ol>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing-col">
+        <div class="reveal">
+          <h2 id="closing-title">More from Bukalapak</h2>
+          <p>Two more case studies from my work on the Bukalapak iOS app.</p>
+        </div>
+        <div class="more-work"><a href="/work/bukalapak-transaction-detail/"><strong>Transaction Detail Revamp</strong><span>Sections, a payment factory and an A/B release, 2021 to 2022.</span></a><a href="/work/bukalapak-product-review/"><strong>Product Review</strong><span>Seller replies, reviews on the product page and a new camera, 2021.</span></a></div>
+        <div class="actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/bukalapak-one-click-checkout/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
