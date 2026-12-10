@@ -7,17 +7,17 @@
   <meta name="description" content="How Moch Fariz Al Hazmi built the shopper-facing voucher APIs, the redeem step and the first voucher pages for the FLIK shopping app, with Go, MongoDB and Flutter.">
   <meta name="author" content="Moch Fariz Al Hazmi">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://alhaz.me/work/flik/voucher-lifecycle/">
-  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/flik/voucher-lifecycle/">
-  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/flik/voucher-lifecycle/id/">
-  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/flik/voucher-lifecycle/">
+  <link rel="canonical" href="https://alhaz.me/work/flik/voucher/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/flik/voucher/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/flik/voucher/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/flik/voucher/">
   <meta name="theme-color" content="#012d5e">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://alhaz.me/work/flik/voucher-lifecycle/">
+  <meta property="og:url" content="https://alhaz.me/work/flik/voucher/">
   <meta property="og:site_name" content="Alhazme">
   <meta property="og:title" content="FLIK vouchers: claim, apply, redeem and roll back">
   <meta property="og:description" content="FLIK vouchers across the Flutter app and Go backend: claim, apply, redeem and roll back, with an audit log for each change.">
@@ -37,10 +37,10 @@
   "@graph": [
     {
       "@type": "Article",
-      "@id": "https://alhaz.me/work/flik/voucher-lifecycle/#article",
+      "@id": "https://alhaz.me/work/flik/voucher/#article",
       "headline": "FLIK vouchers: claim, apply, redeem and roll back",
       "description": "How Moch Fariz Al Hazmi built the shopper-facing voucher APIs, the redeem step and the first voucher pages for the FLIK shopping app, with Go, MongoDB and Flutter.",
-      "url": "https://alhaz.me/work/flik/voucher-lifecycle/",
+      "url": "https://alhaz.me/work/flik/voucher/",
       "inLanguage": "en",
       "datePublished": "2026-12-10",
       "dateModified": "2026-12-10",
@@ -74,7 +74,7 @@
           "@type": "ListItem",
           "position": 3,
           "name": "Vouchers",
-          "item": "https://alhaz.me/work/flik/voucher-lifecycle/"
+          "item": "https://alhaz.me/work/flik/voucher/"
         }
       ]
     }
@@ -95,8 +95,8 @@
       </a>
       <nav class="site-nav" aria-label="Case study sections">
         <a class="opt" href="#overview">Overview</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Decisions</a><a class="opt" href="#testing">Testing</a>
-        <a class="btn btn-quiet btn-sm" href="/work/flik/">FLIK overview</a>
-        <a class="lang-link" href="/work/flik/voucher-lifecycle/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+        <a class="btn btn-quiet btn-sm" href="/work/flik/">All FLIK case studies</a>
+        <a class="lang-link" href="/work/flik/voucher/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
       </nav>
     </div>
   </header>
@@ -106,11 +106,11 @@
       <div class="wrap">
         <div class="hero-copy">
           <p class="kicker">FLIK deep dive</p>
-          <h1 id="hero-title"><span class="wordmark">FLIK</span> Vouchers: claim, apply, redeem and roll back</h1>
+          <h1 id="hero-title"><span class="wordmark"><span class="wm-f">F</span>LIK</span> Vouchers: claim, apply, redeem and roll back</h1>
           <p class="lede">A shopper can claim a voucher in the FLIK app and use it on an order. I built the voucher APIs for the app, the redeem step and the first voucher pages.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#overview">Read the case study</a>
-            <a class="btn btn-ghost" href="/work/flik/">FLIK overview</a>
+            <a class="btn btn-ghost" href="/work/flik/">All FLIK case studies</a>
           </div>
         </div>
       </div>
@@ -244,18 +244,18 @@
           <p>See the FLIK overview, or the other deep dives.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="/work/flik/">FLIK overview</a>
+          <a class="btn btn-primary" href="/work/flik/">All FLIK case studies</a>
           <a class="btn btn-ghost" href="/#projects">All work</a>
         </div>
       </div>
     </section>
-    <section class="section cs-more" aria-label="More about this work"><div class="wrap"><div class="cs-links"><a class="cs-link" href="/work/flik/jne-shipping/"><strong>JNE shipping and area mapping</strong><span>I built the direct link between the Flik shipping service and JNE, a national courier in Indonesia. It covers rates, orders, cancellation and tracking.</span></a><a class="cs-link" href="/work/flik/bulk-purchase-recollection/"><strong>Bulk purchase: period limits and safe counting</strong><span>In the Flik bulk purchase program, Flik collects an amount from completed merchant orders, up to a limit. I built the period limits, the rollover and the safe counting that keep the totals right.</span></a></div></div></section>
+    <section class="section cs-more" aria-label="More about this work"><div class="wrap"><div class="cs-links"><a class="cs-link" href="/work/flik/jne-integration/"><strong>JNE shipping and area mapping</strong><span>I built the direct link between the Flik shipping service and JNE, a national courier in Indonesia. It covers rates, orders, cancellation and tracking.</span></a><a class="cs-link" href="/work/flik/bulk-purchase/"><strong>Bulk purchase: period limits and safe counting</strong><span>In the Flik bulk purchase program, Flik collects an amount from completed merchant orders, up to a limit. I built the period limits, the rollover and the safe counting that keep the totals right.</span></a></div></div></section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
-      <span><a href="/work/flik/voucher-lifecycle/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+      <span><a href="/work/flik/voucher/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
     </div>
   </footer>
 </body>

@@ -17,41 +17,51 @@
   </url>
   <url>
     <loc>https://alhaz.me/work/flik/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://alhaz.me/work/flik/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/shopper-app/</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/flik/jne-shipping/</loc>
+    <loc>https://alhaz.me/work/flik/shopper-app/id/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/flik/jne-integration/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/flik/jne-shipping/id/</loc>
+    <loc>https://alhaz.me/work/flik/jne-integration/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/flik/bulk-purchase-recollection/</loc>
+    <loc>https://alhaz.me/work/flik/bulk-purchase/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/flik/bulk-purchase-recollection/id/</loc>
+    <loc>https://alhaz.me/work/flik/bulk-purchase/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/flik/voucher-lifecycle/</loc>
+    <loc>https://alhaz.me/work/flik/voucher/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/flik/voucher-lifecycle/id/</loc>
+    <loc>https://alhaz.me/work/flik/voucher/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>

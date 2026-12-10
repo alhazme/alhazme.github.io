@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLIK: Shop and Get Rewards, mobile engineering case study (Bahasa Indonesia) | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Bagaimana Moch Fariz Al Hazmi membangun fitur Flutter untuk aplikasi belanja FLIK, dan pekerjaan backend Go di baliknya: voucher, program referral dan integrasi langsung pengiriman JNE.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/flik/shopper-app/id/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/flik/shopper-app/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/flik/shopper-app/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/flik/shopper-app/">
+  <meta name="theme-color" content="#012d5e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/flik/shopper-app/id/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="FLIK: Shop and Get Rewards, mobile engineering case study">
+  <meta property="og:description" content="Pekerjaan Flutter dan BLoC di aplikasi belanja yang live di Indonesia, serta backend Go: lifecycle dan rollback voucher, mapping status dan area JNE, dan service merchant financing baru.">
+  <meta property="og:image" content="https://alhaz.me/images/flik-1600.webp">
+  <meta property="og:image:alt" content="Layar aplikasi FLIK: home feed, orders, checkout dan profil.">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FLIK: Shop and Get Rewards, mobile engineering case study">
+  <meta name="twitter:description" content="Pekerjaan Flutter dan BLoC di aplikasi belanja yang live di Indonesia, serta backend Go: lifecycle dan rollback voucher, mapping status dan area JNE, dan service merchant financing baru.">
+  <meta name="twitter:image" content="https://alhaz.me/images/flik-1600.webp">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/flik/shopper-app/id/#article",
+      "headline": "FLIK: Shop and Get Rewards, mobile engineering case study",
+      "description": "Bagaimana Moch Fariz Al Hazmi membangun fitur Flutter untuk aplikasi belanja FLIK, dan pekerjaan backend Go di baliknya: voucher, program referral dan integrasi langsung pengiriman JNE.",
+      "url": "https://alhaz.me/work/flik/shopper-app/id/",
+      "inLanguage": "id",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "image": "https://alhaz.me/images/flik-1600.webp",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      },
+      "about": {
+        "@id": "https://alhaz.me/work/flik/shopper-app/id/#app"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://alhaz.me/work/flik/shopper-app/id/#app",
+      "name": "FLIK: Shop and Get Rewards",
+      "applicationCategory": "ShoppingApplication",
+      "operatingSystem": "iOS, Android",
+      "url": "https://apps.apple.com/id/app/flik-shop-and-get-rewards/id6467357556"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case study FLIK",
+          "item": "https://alhaz.me/work/flik/id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Shopper App",
+          "item": "https://alhaz.me/work/flik/shopper-app/id/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/images/flik-1600.webp" imagesrcset="/images/flik-1024.webp 1024w, /images/flik-1600.webp 1600w, /images/flik-2400.webp 2400w" imagesizes="(max-width: 1120px) calc(100vw - 40px), 1120px" fetchpriority="high">
+  <link rel="stylesheet" href="/work/assets/flik.css">
+</head>
+<body>
+  <a class="skip" href="#main">Langsung ke isi</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi, kembali ke portfolio">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Bagian case study">
+        <a class="opt" href="#overview">Ringkasan</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Keputusan</a><a class="opt" href="#testing">Testing</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">Semua karya</a>
+        <a class="lang-link" href="/work/flik/shopper-app/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study</p>
+          <h1 id="hero-title"><span class="wordmark"><span class="wm-f">F</span>LIK</span> Shop and Get Rewards</h1>
+          <p class="lede">Aplikasi belanja untuk Indonesia. Saya membangun fitur mobile untuk pembeli, dari cart sampai rewards.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Baca case study</a>
+            <a class="btn btn-ghost" href="https://apps.apple.com/id/app/flik-shop-and-get-rewards/id6467357556" rel="noopener">Lihat di App Store</a>
+          </div>
+        </div>
+        <figure class="hero-media"><picture><source type="image/avif" srcset="/images/flik-1024.avif 1024w, /images/flik-1600.avif 1600w, /images/flik-2400.avif 2400w" sizes="(max-width: 1120px) calc(100vw - 40px), 1120px"><source type="image/webp" srcset="/images/flik-1024.webp 1024w, /images/flik-1600.webp 1600w, /images/flik-2400.webp 2400w" sizes="(max-width: 1120px) calc(100vw - 40px), 1120px"><img src="/images/flik-1600.webp" width="2400" height="1209" alt="Layar aplikasi FLIK: home feed, orders, checkout dan profil." fetchpriority="high" decoding="async"></picture></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Fakta proyek">
+      <div class="wrap">
+        <dl>
+          <div><dt>Peran</dt><dd>Mobile Engineer</dd></div>
+          <div><dt>Periode</dt><dd>Agustus 2023 sampai April 2026</dd></div>
+          <div><dt>Platform</dt><dd>Aplikasi Flutter untuk iOS dan Android</dd></div>
+          <div><dt>Status</dt><dd>Live di App Store</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Ringkasan proyek</h2></div>
+          <div class="prose reveal"><p>FLIK: Shop and Get Rewards adalah aplikasi belanja untuk Indonesia, di iOS dan Android. Pembeli belanja dari banyak merchant partner di satu tempat. Pembeli juga mengumpulkan rewards dan memakai voucher.</p><p>Ada tiga kelompok pengguna. Pembeli memakai aplikasi. Merchant partner dan tim internal memakai web dashboard.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Masalah bisnis</h2></div>
+          <div class="prose reveal"><p>Flik Shopper App adalah aplikasi katalog. Tujuannya memberi merchant yang bekerja sama dengan Flik satu sales channel tambahan, yaitu Flik sendiri.</p><p>Merchant ini sudah punya toko online sendiri di Shopify atau WooCommerce, tetapi mereka terkendala pembayaran dan pengiriman di Indonesia. Karena itu Flik membuat plugin Shopify dan WooCommerce, dengan sistem bagi hasil per transaksi.</p><p>Setelah itu, Shopper App menambahkan voucher belanja tambahan yang hanya bisa dipakai melalui Shopper App.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="role-title">Peran dan tanggung jawab saya</h2>
+          <p>Saya bergabung sebagai Mobile Engineer. Sebagian besar pekerjaan saya ada di Shopper App. Beberapa fitur juga butuh pekerjaan backend dengan Go, jadi saya mengerjakan keduanya. Tabel ini menunjukkan bagian yang saya pegang dan bagian yang saya kerjakan bersama tim.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Pekerjaan</th></tr></thead>
+            <tbody><tr><th scope="row">Owned</th><td>Integrasi langsung dengan Go ke JNE, perusahaan kurir di Indonesia: rates, pembatalan, status webhook, serta mapping status dan area. Saya juga ikut mengerjakan order creation bersama tim.</td></tr><tr><th scope="row">Led</th><td>Service merchant financing baru pada 2026, dengan pendekatan spec first.</td></tr><tr><th scope="row">Built</th><td>Fitur Shopper App: revamp Home, cart, pay now, orders dan tracking, rewards, notifications, profile dan program referral. Pekerjaan voucher di backend dan halaman voucher pertama di aplikasi.</td></tr><tr><th scope="row">Contributed</th><td>Integrasi kurir lain, upgrade Flutter, Xcode dan Android SDK, feature flags, dan design system module yang belum dirilis.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools yang saya gunakan</h3>
+          <ul aria-label="Tools yang saya gunakan"><li>VS Code</li><li>Crashlytics</li><li>Codemagic</li><li>Sourcetree</li><li>GitHub</li><li>Jira</li><li>Postman</li><li>Amazon S3</li><li>Firebase App Distribution</li><li>Amplitude</li><li>Facebook Event Tracker</li><li>Google Analytics</li><li>Claude Code</li><li>OpenCode</li></ul>
+        </div>
+        <p class="tools-note reveal">Saya memakai Claude Code dan OpenCode hanya untuk pekerjaan backend Flik, bukan untuk aplikasi mobile.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Tantangan teknis</h2>
+          <p>Masalah ini membentuk architecture dan keputusan di bawah.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Halaman Home yang ramai</strong><span>Home punya banyak section, dan setiap section punya datanya sendiri.</span></li><li class="reveal"><strong>List gambar yang panjang</strong><span>List produk panjang dan menampilkan banyak gambar.</span></li><li class="reveal"><strong>Voucher di banyak service</strong><span>Voucher melibatkan promo, order dan payment service. Pembayaran yang gagal tidak boleh menghilangkan voucher.</span></li><li class="reveal"><strong>Data partner yang tidak cocok</strong><span>Kode status dan kode area JNE tidak cocok dengan data Flik.</span></li><li class="reveal"><strong>Request pada waktu yang sama</strong><span>Dua request bisa menjalankan langkah penagihan yang sama pada waktu yang sama.</span></li><li class="reveal"><strong>Bekerja di seluruh stack</strong><span>Fitur seperti referral butuh perubahan di aplikasi, backend Go dan dashboard secara bersamaan.</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>Aplikasi Flutter berkomunikasi dengan backend Go. Backend menyimpan data di PostgreSQL dan MongoDB, dengan cache Redis. Ini gambaran umum, bukan peta service yang sebenarnya.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-arch-title fk-arch-desc" style="min-width:860px"><title id="fk-arch-title">Architecture umum FLIK Shopper App</title><desc id="fk-arch-desc">Aplikasi Flutter dengan BLoC memanggil backend Go untuk merchant, produk, pembayaran, pengiriman, voucher dan checkout. Backend memakai PostgreSQL, MongoDB dan cache Redis, serta terhubung ke shipping provider pihak ketiga.</desc><defs><marker id="fk-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><text x="24" y="34" fill="#c24a14" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">MOBILE</text><text x="324" y="34" fill="#4d5d74" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">BACKEND (CONTEXT)</text><path class="wire" pathLength="1" d="M 224 124 L 296 124" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-arrow-accent)"/><path class="wire" pathLength="1" d="M 530 124 L 556 124 L 556 68 L 616 68" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-arrow)"/><path class="wire" pathLength="1" d="M 556 124 L 616 124" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-arrow)"/><path class="wire" pathLength="1" d="M 556 124 L 556 180 L 616 180" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-arrow)"/><path class="wire wire-dash" pathLength="1" d="M 556 180 L 556 240 L 616 240" fill="none" stroke="#4d5d74" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fk-arrow)"/><rect x="24" y="88" width="200" height="72" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="124.0" y="122.0" fill="#012d5e" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Flutter app</text><text x="124.0" y="139.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">BLoC · iOS + Android</text><rect x="300" y="80" width="230" height="88" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="415" y="112" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Go</text><text x="415" y="134" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">merchant, products, payment,</text><text x="415" y="150" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">shipping, voucher, checkout, etc</text><rect x="620" y="44" width="216" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="728.0" y="66.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">PostgreSQL</text><text x="728.0" y="83.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">relational data</text><rect x="620" y="100" width="216" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="728.0" y="122.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">MongoDB</text><text x="728.0" y="139.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">document data</text><rect x="620" y="156" width="216" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="728.0" y="178.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Redis</text><text x="728.0" y="195.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">cache</text><rect x="620" y="212" width="216" height="56" rx="8" fill="#ffffff" stroke="#8a99ad" stroke-width="1.2" stroke-dasharray="5,4"/><text x="728.0" y="238.0" fill="#0b1f3a" font-size="14" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">3rd party shipping provider</text><text x="728.0" y="255.0" fill="#4d5d74" font-size="10" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">rates, cancel, status webhook</text></svg></div>
+          <figcaption>Gambaran umum. Nama service dan endpoint tidak ditampilkan. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption>
+        </figure>
+        <div class="arch">
+          <div class="reveal">
+            <h3 class="sub">Di dalam aplikasi</h3>
+            <p class="arch-text">Aplikasi punya main app module dan core module dengan Clean Architecture. Saya memisahkan core module dari main app. Saya juga memulai design system module dengan Atomic Design. Module ini belum ada di aplikasi live. State memakai BLoC dalam tiga scope: global, page dan section.</p>
+          </div>
+          <figure class="diagram-panel reveal">
+            <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-bloc-title fk-bloc-desc" style="min-width:880px"><title id="fk-bloc-title">Clean Architecture dan scope BLoC</title><desc id="fk-bloc-desc">Presentation layer berisi BLoC global seperti auth dan profile, satu BLoC untuk setiap halaman, dan pada halaman yang ramai seperti Home satu BLoC untuk setiap section. Presentation layer memanggil domain layer, dan domain layer memanggil data layer.</desc><defs><marker id="fk-bloc-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-bloc-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><rect x="20" y="20" width="840" height="196" rx="10" fill="#eef3fa"/><text x="36" y="42" fill="#012d5e" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">PRESENTATION</text><text x="40" y="72" fill="#4d5d74" font-size="9" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.12em">GLOBAL</text><text x="300" y="72" fill="#4d5d74" font-size="9" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.12em">PAGE</text><text x="560" y="72" fill="#4d5d74" font-size="9" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.12em">SECTION</text><path class="wire" pathLength="1" d="M 500 110 L 530 110 L 530 102 L 556 102" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-bloc-arrow-accent)"/><path class="wire" pathLength="1" d="M 530 110 L 530 146 L 556 146" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-bloc-arrow-accent)"/><path class="wire" pathLength="1" d="M 530 146 L 530 190 L 556 190" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-bloc-arrow-accent)"/><path class="wire" pathLength="1" d="M 440 216 L 440 252" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-bloc-arrow)"/><path class="wire" pathLength="1" d="M 440 302 L 440 328" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-bloc-arrow)"/><rect x="40" y="84" width="220" height="44" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="150.0" y="104.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Auth BLoC</text><text x="150.0" y="120.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">whole app</text><rect x="40" y="140" width="220" height="44" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="150.0" y="160.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Profile BLoC</text><text x="150.0" y="176.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">whole app</text><rect x="300" y="84" width="200" height="52" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="400.0" y="108.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Home BLoC</text><text x="400.0" y="124.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">one page</text><rect x="300" y="148" width="200" height="44" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="400.0" y="168.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Other page BLoCs</text><text x="400.0" y="184.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">one per page</text><rect x="560" y="84" width="280" height="36" rx="6" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="700.0" y="107.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Section BLoC 1</text><rect x="560" y="128" width="280" height="36" rx="6" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="700.0" y="151.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Section BLoC 2</text><rect x="560" y="172" width="280" height="36" rx="6" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="700.0" y="195.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Section BLoC 3</text><rect x="240" y="256" width="400" height="46" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="440.0" y="277.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Domain</text><text x="440.0" y="293.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">business rules</text><rect x="240" y="332" width="400" height="46" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="440.0" y="353.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Data</text><text x="440.0" y="369.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">API and local data</text></svg></div>
+            <figcaption>Gambaran umum struktur. Nama hanya contoh. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption>
+          </figure>
+        </div>
+        <h3 class="sub reveal">Fondasi mobile</h3>
+        <dl class="found reveal"><div><dt>Navigation</dt><dd><code>auto_route</code>, dengan deep links. Contohnya, pop-up banner bisa membuka halaman voucher.</dd></div><div><dt>Dependency injection</dt><dd><code>get_it</code> dengan <code>injectable</code>.</dd></div><div><dt>Networking</dt><dd>Dio dengan interceptor untuk access token dan token refresh. Error di-mapping ke <code>Failure</code>, dan domain layer mengembalikan <code>Either</code>.</dd></div><div><dt>Local data</dt><dd>Local cache dengan Hive atau SharedPreferences, dan image cache.</dd></div><div><dt>Analytics</dt><dd>Event halaman, tombol dan order funnel di Amplitude dan Google Analytics. Saya juga memindahkan aplikasi ke SDK resmi Amplitude dan Facebook.</dd></div><div><dt>Pekerjaan lain</dt><dd>Push notifications dengan FCM, feature flags dengan Firebase Remote Config, dan localization bahasa Inggris dan Indonesia bersama tim.</dd></div></dl>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Teknologi"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>auto_route</li><li>get_it</li><li>injectable</li><li>Dio</li><li>Hive</li><li>Firebase</li><li>Go</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>Nuxt</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="decisions-title">Keputusan engineering</h2>
+        </div>
+        <h3 class="sub reveal">Keputusan mobile engineering</h3>
+        <div class="pairs"><article class="pair reveal"><h4>Module dan Atomic Design</h4><div class="pair-body"><div class="p"><b>Masalah</b>Aplikasi punya banyak layar yang memakai bagian UI dan logic yang sama.</div><div class="d"><b>Keputusan</b>Saya memisahkan core module dari main app. Saya memulai design system module terpisah dengan Atomic Design: tokens, atoms dan molecules. Module ini belum dirilis.</div></div></article><article class="pair reveal"><h4>Tiga scope BLoC</h4><div class="pair-body"><div class="p"><b>Masalah</b>Sebagian state berlaku untuk seluruh aplikasi. State lain hanya untuk satu halaman, atau satu bagian halaman.</div><div class="d"><b>Keputusan</b>BLoC global menyimpan state bersama, misalnya auth dan profile. Setiap halaman punya BLoC sendiri. Pada revamp Home saya membangun satu BLoC untuk setiap section.</div></div></article><article class="pair reveal"><h4>Clean Architecture</h4><div class="pair-body"><div class="p"><b>Masalah</b>Kode UI, business rules dan API calls bisa tercampur di satu tempat.</div><div class="d"><b>Keputusan</b>Presentation, domain dan data layer tetap terpisah. BLoC ada di presentation layer.</div></div></article><article class="pair reveal"><h4>List performance</h4><div class="pair-body"><div class="p"><b>Masalah</b>List belanja panjang dan menampilkan banyak gambar produk.</div><div class="d"><b>Keputusan</b>Home, cart, kategori dan daftar alamat dipindah ke <code>CustomScrollView</code> dengan slivers. Gambar memakai cache, dan list dimuat per halaman.</div></div></article></div>
+        <h3 class="sub reveal">Keputusan untuk voucher dan pengiriman</h3>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-vch-title fk-vch-desc" style="min-width:880px"><title id="fk-vch-title">Flow voucher dengan rollback</title><desc id="fk-vch-desc">Pembeli memakai voucher di aplikasi. Backend memvalidasi dan me-redeem voucher pada pesanan. Jika pembayaran gagal atau pesanan dibatalkan, payment service meminta promo service mengembalikan voucher. Task queue mengulang panggilan yang gagal, dan rollback kedua tidak mengubah apa pun.</desc><defs><marker id="fk-vch-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-vch-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><path class="wire" pathLength="1" d="M 160 70 L 196 70" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vch-arrow)"/><path class="wire" pathLength="1" d="M 340 70 L 376 70" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vch-arrow)"/><path class="wire" pathLength="1" d="M 520 70 L 560 70" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vch-arrow)"/><path class="wire" pathLength="1" d="M 680 70 L 716 70" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-vch-arrow)"/><path class="wire" pathLength="1" d="M 620 110 L 620 168" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-vch-arrow-accent)"/><rect x="686.8" y="52" width="22.4" height="13" rx="2" fill="#f5f8fc"/><text x="698" y="62" fill="#4d5d74" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">YA</text><rect x="623" y="134" width="90.60000000000001" height="13" rx="2" fill="#f5f8fc"/><text x="628" y="144" fill="#c24a14" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="start" letter-spacing="0.06em">TIDAK / BATAL</text><rect x="20" y="40" width="140" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="90.0" y="68.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Apply voucher</text><text x="90.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">halaman voucher</text><rect x="200" y="40" width="140" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="270.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Validate</text><text x="270.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">backend API</text><rect x="380" y="40" width="140" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="450.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Redeem</text><text x="450.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">pada pesanan</text><polygon points="620,30 680,70 620,110 560,70" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="620" y="71" fill="#0b1f3a" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Paid?</text><text x="620" y="85" fill="#4d5d74" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">tidak batal</text><rect x="720" y="40" width="140" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="790.0" y="75.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Order lanjut</text><path class="wire wire-dash" pathLength="1" d="M 750 196 L 724 196" fill="none" stroke="#4d5d74" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fk-vch-arrow)"/><rect x="560" y="172" width="160" height="48" rx="8" fill="#fdeee6" stroke="#c24a14" stroke-width="1.2"/><text x="640.0" y="194.0" fill="#c24a14" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Rollback</text><text x="640.0" y="210.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">compensating action</text><rect x="750" y="172" width="110" height="48" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="805.0" y="194.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Retry</text><text x="805.0" y="210.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">task queue</text></svg></div>
+          <figcaption>Flow yang disederhanakan. Ini bukan kode aslinya. Engineer lain membangun trigger rollback dan retry. Saya membangun langkah redeem, bulk update dengan audit log, dan aturan yang menyembunyikan voucher yang sudah di-rollback. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption>
+        </figure>
+        <div class="pairs pairs-gap"><article class="pair reveal"><h4>Voucher rollback</h4><div class="pair-body"><div class="p"><b>Masalah</b>Pembeli memakai voucher pada pesanan. Lalu pembayaran gagal, atau pesanan dibatalkan.</div><div class="d"><b>Keputusan</b>Rollback adalah compensating action. Payment service meminta promo service mengembalikan voucher, dan task queue mengulang panggilan yang gagal. Rollback kedua tidak mengubah apa pun.</div></div></article><article class="pair reveal"><h4>State voucher</h4><div class="pair-body"><div class="p"><b>Masalah</b>Status voucher berubah berkali-kali, dan banyak request bisa menyentuhnya.</div><div class="d"><b>Keputusan</b>State yang jelas: available, claimed, applied, redeemed dan rolled back. Setiap perubahan menulis audit log. Unique index mencegah pemakaian ganda, dan bulk redeem memakai version counter.</div></div></article><article class="pair reveal"><h4>Mapping status JNE</h4><div class="pair-body"><div class="p"><b>Masalah</b>JNE mengirim banyak kode event tracking. Flik hanya butuh sedikit status pesanan.</div><div class="d"><b>Keputusan</b>Setiap kode event di-mapping ke status internal, in progress atau final. Webhook mengurutkan riwayat event berdasarkan waktu dan memakai event terbaru.</div></div></article><article class="pair reveal"><h4>Mapping area pengiriman</h4><div class="pair-body"><div class="p"><b>Masalah</b>JNE memakai kode area sendiri. Flik menyimpan alamat berdasarkan provinsi, kota dan kecamatan.</div><div class="d"><b>Keputusan</b>Import tool memetakan kode JNE ke data area kami, dengan normalisasi nama dan daftar area yang tidak cocok. Rate lookup berjalan dari kode pos ke kecamatan ke kode JNE, dengan fuzzy match (PostgreSQL trigram) sebagai fallback.</div></div></article></div>
+      </div>
+    </section>
+
+    <section class="section" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="implementation-title">Implementasi</h2>
+          <p>Perjalanan pembeli dan bagian aplikasi yang saya kerjakan.</p>
+        </div>
+        <figure class="diagram-panel reveal journey">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-jrn-title fk-jrn-desc" style="min-width:880px"><title id="fk-jrn-title">Perjalanan pembeli di aplikasi</title><desc id="fk-jrn-desc">Home, lalu cart, lalu checkout link dari cart, lalu pay now dengan virtual account atau QR, lalu status pesanan dan tracking, lalu rewards.</desc><defs><marker id="fk-jrn-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-jrn-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><path class="wire" pathLength="1" d="M 140 70.0 L 162 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-jrn-arrow)"/><path class="wire" pathLength="1" d="M 286 70.0 L 308 70.0" fill="none" stroke="#c24a14" stroke-width="1.6" marker-end="url(#fk-jrn-arrow-accent)"/><path class="wire" pathLength="1" d="M 432 70.0 L 454 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-jrn-arrow)"/><path class="wire" pathLength="1" d="M 578 70.0 L 600 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-jrn-arrow)"/><path class="wire" pathLength="1" d="M 724 70.0 L 746 70.0" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-jrn-arrow)"/><rect x="20" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="80.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Home</text><text x="80.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">merchant partner</text><rect x="166" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="226.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Cart</text><text x="226.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">item, catatan</text><rect x="312" y="40" width="120" height="60" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="372.0" y="68.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Checkout link</text><text x="372.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">dibagikan dari cart</text><rect x="458" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="518.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Pay now</text><text x="518.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">VA atau QR</text><rect x="604" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="664.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Orders</text><text x="664.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">status, tracking</text><rect x="750" y="40" width="120" height="60" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="810.0" y="68.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Rewards</text><text x="810.0" y="84.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">saldo, voucher</text><text x="20" y="130" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.12em">FLUTTER · iOS + ANDROID</text></svg></div>
+          <figcaption>Perjalanan pembeli. Semua layar ini publik di App Store. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption>
+        </figure>
+        <ul class="areas areas-gap reveal" aria-label="Bagian Shopper App yang saya kerjakan"><li><strong>Home</strong><span>Revamp Home dengan satu BLoC untuk setiap section.</span></li><li><strong>Cart</strong><span>Item, jumlah dan catatan. Cart membuka checkout link.</span></li><li><strong>Pay now</strong><span>Pembayaran dengan virtual account atau QR.</span></li><li><strong>Orders</strong><span>Revamp order list, order detail dan tracking.</span></li><li><strong>Rewards</strong><span>Saldo rewards dan voucher.</span></li><li><strong>Referral</strong><span>Program referral, dari aplikasi sampai backend dan admin dashboard.</span></li><li><strong>Notifications</strong><span>Daftar notifikasi, dan push handler untuk rewards yang akan kedaluwarsa.</span></li><li><strong>Profile</strong><span>Profil dan alamat.</span></li></ul>
+        <div class="v-notes reveal">
+          <p>Saya membangun voucher API di backend dan halaman voucher pertama di aplikasi.</p>
+          <p>Cakupan JNE: rates, pembatalan, status webhook dan mapping area. Saya memakai pola mapping yang sama untuk kurir lain.</p>
+          <p>Tooling area coverage untuk Malaysia adalah bagian dari pekerjaan kurir yang sama.</p>
+        </div>
+        <div class="beyond reveal">
+          <h3 class="sub">Di luar Shopper App</h3>
+          <p>Pekerjaan saya di Flik ini bukan bagian dari Shopper App.</p>
+        </div>
+        <article class="mca reveal" aria-labelledby="mca-title">
+          <h3 id="mca-title">Service merchant financing (2026)</h3>
+          <p>Pada 2026 saya memimpin service merchant financing baru untuk Merchant Cash Advance. Saya menulis RFC dan spesifikasi terlebih dahulu. Service ini punya onboarding wizard, integrasi order management system (OMS), dan AI agent yang memetakan skema dokumen. Saya mengembangkannya dengan Claude Code dan OpenCode.</p>
+        </article>
+        <p class="tools-note reveal">Juga saya kerjakan di web dashboard (Nuxt): export riwayat wallet dan OTP penarikan dana untuk merchant, kurasi produk mingguan untuk tim internal, dan konfigurasi referral reward untuk admin melalui BFF layer.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="testing-title">Testing dan reliability</h2>
+          <p>Codemagic mem-build aplikasi. Branch develop dikirim ke tester lewat Firebase App Distribution. Rilis ke store disiapkan dari branch main. GitHub Actions menjalankan lint dan test.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 880 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fk-ci-title fk-ci-desc" style="min-width:880px"><title id="fk-ci-title">Flow build dan release dengan Codemagic</title><desc id="fk-ci-desc">Push ke develop melewati Codemagic ke Firebase App Distribution untuk tester. Rilis Google Play dan App Store disiapkan dari main. GitHub Actions menjalankan lint dan test.</desc><defs><marker id="fk-ci-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d5d74"/></marker><marker id="fk-ci-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c24a14"/></marker></defs><rect width="100%" height="100%" fill="#f5f8fc"/><path class="wire" pathLength="1" d="M 180 50 L 236 50" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-ci-arrow)"/><path class="wire" pathLength="1" d="M 420 50 L 496 50" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-ci-arrow)"/><path class="wire wire-dash" pathLength="1" d="M 180 120 L 236 120" fill="none" stroke="#4d5d74" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#fk-ci-arrow)"/><path class="wire" pathLength="1" d="M 180 180 L 236 180" fill="none" stroke="#4d5d74" stroke-width="1.2" marker-end="url(#fk-ci-arrow)"/><rect x="20" y="26" width="160" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="100.0" y="48.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">develop</text><text x="100.0" y="64.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">branch</text><rect x="240" y="26" width="180" height="48" rx="8" fill="#e6edf6" stroke="#012d5e" stroke-width="1.2"/><text x="330.0" y="48.0" fill="#012d5e" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Codemagic</text><text x="330.0" y="64.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">build</text><rect x="500" y="26" width="200" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="600.0" y="48.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Firebase App</text><text x="600.0" y="64.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">Distribution · testers</text><rect x="20" y="96" width="160" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="100.0" y="118.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">main</text><text x="100.0" y="134.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">branch</text><rect x="240" y="96" width="260" height="48" rx="8" fill="#f5f8fc" stroke="#b9c4d3" stroke-width="1.2"/><text x="370.0" y="118.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Store release</text><text x="370.0" y="134.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">Google Play, App Store</text><rect x="20" y="156" width="160" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="100.0" y="178.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Pull request</text><text x="100.0" y="194.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">code change</text><rect x="240" y="156" width="180" height="48" rx="8" fill="#ffffff" stroke="#b9c4d3" stroke-width="1.2"/><text x="330.0" y="178.0" fill="#0b1f3a" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">GitHub Actions</text><text x="330.0" y="194.0" fill="#4d5d74" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">lint + tests</text></svg></div>
+          <figcaption>Gambaran umum flow release. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption>
+        </figure>
+        <ul class="quality"><li class="reveal"><strong>Defect di production</strong><p>Saya menangani defect di production dengan structured logs, automated tests dan monitoring.</p></li><li class="reveal"><strong>Perbaikan race condition</strong><p>Dua request bisa menjalankan langkah penagihan berkala yang sama pada waktu yang sama. Redis distributed lock dan atomic conditional update di MongoDB mencegah hal ini.</p></li><li class="reveal"><strong>Test</strong><p>Unit test untuk BLoC, misalnya cart BLoC. GitHub Actions menjalankan lint dan test.</p></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <p class="sec-num" aria-hidden="true">09</p>
+          <h2 id="results-title">Dampak dan hasil</h2>
+          <p>Aplikasi ini live di App Store sampai sekarang. Fitur di halaman ini berjalan di production.</p>
+          <p>Hasil engineering yang bisa saya jelaskan: voucher yang dikembalikan saat pembayaran gagal, mapping status dan area kurir yang saya pakai lagi untuk kurir lain, dan race condition yang hilang berkat lock dan atomic update.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Pelajaran</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Pisahkan BLoC per section di halaman yang ramai.</strong><p>Satu BLoC untuk setiap section Home membuat halaman Home yang ramai tetap mudah diubah.</p></li><li class="reveal"><strong>Petakan data partner sebelum membangun di atasnya.</strong><p>Kode event dan kode area JNE tidak cocok dengan data Flik. Mapping dan daftar area yang tidak cocok menunjukkan celahnya sejak awal.</p></li><li class="reveal"><strong>Buat rollback aman dijalankan dua kali.</strong><p>Rollback bisa gagal lalu berjalan lagi. Compensating action yang idempotent, dengan retry, menjaga data voucher tetap benar di antara service.</p></li><li class="reveal"><strong>Bekerja di seluruh stack.</strong><p>Saya mengerjakan aplikasi Flutter, backend Go (voucher, referral rewards dan service merchant financing), integrasi JNE, analytics events dan dashboard Nuxt. Saya belajar merancang layar dan API bersama-sama.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="section" id="deep-dives" aria-labelledby="deep-dives-title">
+      <div class="wrap">
+        <div class="section-head reveal"><h2 id="deep-dives-title">Case study FLIK lainnya</h2><p>Tiga pembahasan mendalam tentang pekerjaan backend di balik aplikasi.</p></div>
+        <div class="cs-links"><a class="cs-link reveal" href="/work/flik/jne-integration/id/"><strong>Shipping JNE dan area mapping</strong><span>Saya membangun koneksi langsung antara shipping service Flik dan JNE, kurir nasional di Indonesia. Cakupannya rates, order, pembatalan, dan tracking.</span></a><a class="cs-link reveal" href="/work/flik/bulk-purchase/id/"><strong>Bulk purchase: period limit dan penghitungan aman</strong><span>Dalam program bulk purchase Flik, Flik mengumpulkan sejumlah nilai dari order merchant yang selesai, sampai batas tertentu. Saya membangun period limit, rollover, dan penghitungan aman yang menjaga total tetap benar.</span></a><a class="cs-link reveal" href="/work/flik/voucher/id/"><strong>Voucher: claim, apply, redeem, dan rollback</strong><span>Seorang shopper dapat meng-claim voucher di aplikasi FLIK dan memakainya pada sebuah order. Saya membangun API voucher untuk aplikasi, langkah redeem, dan halaman voucher pertama.</span></a></div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">Lihat aplikasinya</h2>
+          <p>FLIK tersedia di App Store Indonesia.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/id/app/flik-shop-and-get-rewards/id6467357556" rel="noopener">Lihat di App Store</a>
+          <a class="btn btn-ghost" href="/#projects">Semua karya</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/flik/shopper-app/" lang="en" hreflang="en">English</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
