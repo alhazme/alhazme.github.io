@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mLIS: iPad app for Lab Staff, iOS case study | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi built mLIS in 2016, an iPad app for laboratory staff: patient registration, doctor and test selection with discounts, result handover and a revenue report.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/mlis/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/mlis/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/mlis/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/mlis/">
+  <meta name="theme-color" content="#1d2a47">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/mlis/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="mLIS: iPad app for Lab Staff, iOS case study">
+  <meta property="og:description" content="An iPad app that lab staff use at the counter: register patients, pick doctors and tests with discounts, hand over results. Swift, MVP and Realm.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/mlis/og.jpg">
+  <meta property="og:image:alt" content="The mLIS iPad app in a white iPad frame: a patient list on the left and the patient data on the right.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="mLIS: iPad app for Lab Staff, iOS case study">
+  <meta name="twitter:description" content="An iPad app that lab staff use at the counter: register patients, pick doctors and tests with discounts, hand over results. Swift, MVP and Realm.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/mlis/og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/mlis/#article",
+      "headline": "mLIS: iPad app for Lab Staff, iOS case study",
+      "description": "How Moch Fariz Al Hazmi built mLIS in 2016, an iPad app for laboratory staff: patient registration, doctor and test selection with discounts, result handover and a revenue report.",
+      "url": "https://alhaz.me/work/mlis/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/mlis/og.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Alhazme",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://alhaz.me/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "mLIS",
+          "item": "https://alhaz.me/work/mlis/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/mlis/service-patient-list.webp">
+  <link rel="stylesheet" href="/work/assets/flik.css">
+  <link rel="stylesheet" href="/work/assets/legacy.css">
+</head>
+<body class="theme-mlis">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study · 2016">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#role">Role</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#implementation">Implementation</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
+        <a class="lang-link" href="/work/mlis/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · 2016</p>
+          <h1 id="hero-title"><span class="wordmark">mLIS</span> iPad app for Lab Staff</h1>
+          <p class="lede">An iPad app that the staff of a clinical laboratory use at the counter. They register patients, choose doctors and tests, and hand over results. I was the iOS engineer.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/#projects">All work</a>
+          </div>
+        </div>
+        <figure class="hero-media hero-ipad"><img src="/work/assets/img/mlis/service-patient-list.webp" width="1400" height="1070" alt="The mLIS iPad app in a white iPad frame: a patient list on the left and the patient data on the right." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Case study · 2016">
+      <div class="wrap">
+        <dl>
+          <div><dt>Role</dt><dd>iOS Engineer</dd></div><div><dt>Period</dt><dd>September to December 2016</dd></div><div><dt>Platform</dt><dd>iPad, iOS 8.4 and later</dd></div><div><dt>Status</dt><dd>Used internally by lab staff</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>mLIS is a mobile lab information system for iPad. The staff of a clinical laboratory use it to register patients, choose the doctor and the contractor, pick tests, and see the total price with discounts. They also follow the status of a patient, hand over the results, and read a revenue report.</p><p>I built the app at Montazze Studio. A partner of the studio brought the project to Montazze. The project manager, who is also the UI/UX designer, made the designs. I built them in Swift.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">02</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>I was the iOS engineer. This table shows what I owned and who did the other parts.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Owned</th><td>The iPad app from the first commit to the working build. All 63 commits in the repository are mine.</td></tr><tr><th scope="row">Wrote</th><td>The data contract with the backend: the list of queries for each screen, and the JSON requests, for example the request that picks doctors, a contractor and commissions.</td></tr><tr><th scope="row">Built</th><td>Registration, doctor and contractor management, test selection with discounts, patient status, result handover, the revenue report, and a price simulator.</td></tr><tr><th scope="row">Worked with</th><td>A backend team that made the API. A project manager and UI/UX designer who made the designs.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools I used</h3>
+          <ul aria-label="Tools I used"><li>Xcode</li><li>Swift 2</li><li>CocoaPods</li><li>Git</li><li>Bitbucket</li><li>Sketch (to read the designs)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>The iPad app talks to a lab server. Staff type the server address in the app and the app tests it before login. Realm keeps master data on the iPad. This is a general view, not the real service map.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ml-arch-t ml-arch-d" style="min-width:860px"><title id="ml-arch-t">mLIS architecture</title><desc id="ml-arch-d">View controllers call presenters. Presenters call API controllers, which call the lab server. Realm keeps master data on the iPad.</desc><defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--ink-2)"/></marker><marker id="ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--orange-ink)"/></marker></defs><rect width="100%" height="100%" fill="var(--tint)"/><text x="24" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--orange-ink)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">IPAD APP</text><text x="724" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">LAB</text><path class="wire" pathLength="1" d="M 204 120 L 246 120" fill="none" stroke="var(--orange-ink)" stroke-width="1.6" marker-end="url(#ar-a)"/><path class="wire" pathLength="1" d="M 446 120 L 496 120" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 676 120 L 722 120" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire wire-dash" pathLength="1" d="M 346 168 L 346 206" fill="none" stroke="var(--ink-2)" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="24" y="80" width="180" height="80" rx="8" fill="var(--blue-tint)" stroke="var(--navy)" stroke-width="1.4"/><text x="114.0" y="116.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">View controllers</text><text x="114.0" y="134.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">screens · storyboard</text><rect x="250" y="70" width="196" height="100" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="348.0" y="107.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Presenters</text><text x="348.0" y="125.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">15</text><text x="348.0" y="141.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">success / failed callbacks</text><rect x="500" y="80" width="176" height="80" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="588.0" y="107.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">API controllers</text><text x="588.0" y="125.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">15 · /api/v1</text><text x="588.0" y="141.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Alamofire · SwiftyJSON</text><rect x="726" y="80" width="110" height="80" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="781.0" y="125.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Lab server</text><rect x="250" y="210" width="196" height="56" rx="8" fill="#ffffff" stroke="var(--ink-2)" stroke-width="1.4" stroke-dasharray="5,4"/><text x="348.0" y="234.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Realm</text><text x="348.0" y="252.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">10 master data lists</text></svg></div>
+          <figcaption>General view. Service names and endpoints are not shown. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
+        </figure>
+        <h3 class="sub reveal">Inside the app</h3>
+        <p class="arch-text reveal">The app uses MVP. A view controller shows the screen and sends user actions to a presenter. The presenter calls an API controller, reads the JSON and answers the view through a protocol with success and failed callbacks. There are 15 presenters, 15 API controllers and 21 models.</p>
+        <div style="margin-top:28px"><dl class="found reveal"><div><dt>Server setting</dt><dd>Staff enter the server address in the app. The app calls a test endpoint, then shows the login.</dd></div><div><dt>Master data</dt><dd>Realm keeps 10 lists on the iPad: cities, countries, education, test groups, jobs, promises, religions, specializations, statuses and titles. They sync when the menu opens. A button syncs them by hand.</dd></div><div><dt>Price and discount</dt><dd>The app calculates the price before and after discount for each test, then the subtotal, the discount and the grand total.</dd></div><div><dt>Photos</dt><dd>A patient photo uploads with a multipart request.</dd></div><div><dt>Reports</dt><dd>The revenue report loads in a web view. The app checks the date range first.</dd></div><div><dt>Session</dt><dd>A preferences store keeps the login state, the server address and the user ID.</dd></div></dl></div>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Stack"><li>Swift 2</li><li>Xcode</li><li>CocoaPods</li><li>Realm</li><li>Alamofire</li><li>SwiftyJSON</li><li>SDWebImage</li><li>SCLAlertView</li><li>SKPhotoBrowser</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>The registration flow, and the screens of the app.</p>
+        </div>
+        <h3 class="sub reveal">Registration flow</h3>
+        <ol class="how"><li class="reveal"><strong>Find or create a patient</strong><p>Staff search the patient list or create a new patient with a photo.</p></li><li class="reveal"><strong>Choose doctors and a contractor</strong><p>Staff pick the doctors and the contractor, and set the commission for each doctor.</p></li><li class="reveal"><strong>Choose tests</strong><p>Staff pick tests by group. The app shows the price, the discount and the total.</p></li><li class="reveal"><strong>Register</strong><p>The app sends the request and shows a lab number.</p></li><li class="reveal"><strong>Follow the status</strong><p>Staff see the status of each patient and the last three checkups.</p></li><li class="reveal"><strong>Hand over the results</strong><p>Staff mark the result as handed over. The revenue report shows the total for a date range.</p></li></ol>
+        <h3 class="sub reveal">Screens</h3>
+        <ul class="shots shots-ipad"><li class="reveal"><figure><img src="/work/assets/img/mlis/service-patient-list.webp" width="1400" height="1070" alt="Patient list and patient data" loading="lazy" decoding="async"><figcaption>Patient list and data</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/mlis/service-choose-doctor-contractor.webp" width="1000" height="764" alt="Doctor and contractor selection" loading="lazy" decoding="async"><figcaption>Doctor and contractor</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/mlis/price-simulation.webp" width="1000" height="764" alt="Price simulator" loading="lazy" decoding="async"><figcaption>Price simulator</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/mlis/patient-status.webp" width="1000" height="764" alt="Patient status table" loading="lazy" decoding="async"><figcaption>Patient status</figcaption></figure></li></ul>
+        <p class="tools-note reveal">These screens come from the design files, not from screenshots of the shipped app. All patient data is sample data.</p>
+        <ul class="areas areas-gap reveal"><li><strong>Registration</strong><span>A patient list with search, and the patient data. Create, update and delete.</span></li><li><strong>Doctors and contractors</strong><span>Lists and forms. Select doctors and a contractor for a visit.</span></li><li><strong>Tests and discounts</strong><span>Tests by group, request list, discount and total price.</span></li><li><strong>Patient status</strong><span>Status by lab number, and the last three checkups.</span></li><li><strong>Result handover</strong><span>A list of results and an update when staff hand them over.</span></li><li><strong>Revenue report</strong><span>A report for a date range, with a check on the dates.</span></li><li><strong>Price simulator</strong><span>A price check before the registration.</span></li><li><strong>Server and login</strong><span>Server address, a connection test, and login.</span></li></ul>
+        <div class="v-notes reveal"><p>One page, three tables: the examination page shows the doctor list, the test list and the requested tests at the same time. Each table has its own data source and its own selection.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p><h2 id="lessons-title">Lessons learned</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Write the data contract with the backend.</strong><p>I wrote the list of queries and the JSON requests for the screens. This taught me to design the screen and the data together.</p></li><li class="reveal"><strong>Learn Auto Layout on a large screen.</strong><p>The iPad has big screens and many parts on one page. Auto Layout lets one layout fit the content of a large screen.</p></li><li class="reveal"><strong>Build the design pixel by pixel.</strong><p>I followed the Sketch designs closely, then fixed small gaps and fonts on the iPad.</p></li><li class="reveal"><strong>Keep master data on the device.</strong><p>Realm keeps the lists that staff need every day on the iPad, and a button syncs them by hand.</p></li><li class="reveal"><strong>One page can manage many tables.</strong><p>A page with three table views needs clear data sources and a clear selection state for each one.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">More work</h2>
+          <p>This is early work from 2016. See the newer case studies on the portfolio.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/mlis/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

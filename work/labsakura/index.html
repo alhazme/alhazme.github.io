@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Sakura: patient app for a Clinical Laboratory, iOS case study | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi built the Lab Sakura iPhone app in 2016: home service booking, payment confirmation, lab results with PDF, doctor consultation and push notifications.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/labsakura/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/labsakura/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/labsakura/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/labsakura/">
+  <meta name="theme-color" content="#2b1f24">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/labsakura/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Lab Sakura: patient app for a Clinical Laboratory, iOS case study">
+  <meta property="og:description" content="An iPhone app for patients of a clinical laboratory in Indonesia: book a home visit, pay, and read lab results. Swift, Realm and push notifications.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/labsakura/og.jpg">
+  <meta property="og:image:alt" content="Three iPhone screens of the Lab Sakura app: home visit schedule, payment confirmation and lab results list.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lab Sakura: patient app for a Clinical Laboratory, iOS case study">
+  <meta name="twitter:description" content="An iPhone app for patients of a clinical laboratory in Indonesia: book a home visit, pay, and read lab results. Swift, Realm and push notifications.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/labsakura/og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/labsakura/#article",
+      "headline": "Lab Sakura: patient app for a Clinical Laboratory, iOS case study",
+      "description": "How Moch Fariz Al Hazmi built the Lab Sakura iPhone app in 2016: home service booking, payment confirmation, lab results with PDF, doctor consultation and push notifications.",
+      "url": "https://alhaz.me/work/labsakura/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/labsakura/og.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Alhazme",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://alhaz.me/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lab Sakura",
+          "item": "https://alhaz.me/work/labsakura/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/labsakura/hero-phones.webp">
+  <link rel="stylesheet" href="/work/assets/flik.css">
+  <link rel="stylesheet" href="/work/assets/legacy.css">
+</head>
+<body class="theme-labsakura">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study · 2016">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#role">Role</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#implementation">Implementation</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
+        <a class="lang-link" href="/work/labsakura/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · 2016</p>
+          <h1 id="hero-title"><span class="wordmark">Lab Sakura</span> Patient app for a Clinical Laboratory</h1>
+          <p class="lede">An iPhone app for patients of a clinical laboratory in Indonesia. Patients book a home visit, pay, and read their lab results. I was the iOS engineer.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/#projects">All work</a>
+          </div>
+        </div>
+        <figure class="hero-media hero-phones"><img src="/work/assets/img/labsakura/hero-phones.webp" width="1800" height="1163" alt="Three iPhone screens of the Lab Sakura app: home visit schedule, payment confirmation and lab results list." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Case study · 2016">
+      <div class="wrap">
+        <dl>
+          <div><dt>Role</dt><dd>iOS Engineer</dd></div><div><dt>Period</dt><dd>April to December 2016</dd></div><div><dt>Platform</dt><dd>iPhone, iOS 8.4 and later</dd></div><div><dt>Status</dt><dd>Released on the App Store in 2016</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>Lab Sakura is an iPhone app for the patients of Laboratorium Klinik Sakura, a clinical laboratory in Indonesia. A patient can see the test catalog and prices, book a home visit to give a sample, and confirm a payment. The patient can also read lab results, ask a doctor a question, and find a branch on a map.</p><p>I built the app at Montazze Studio. A partner of the studio brought the project to Montazze. The project manager, who is also the UI/UX designer, made the designs. I built them in Swift.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">02</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>I was the iOS engineer. This table shows what I owned and who did the other parts.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Owned</th><td>The iPhone app from the first commit to the store release. All 142 commits in the iOS repository are mine.</td></tr><tr><th scope="row">Built</th><td>Home Service booking, payment confirmation, lab results with PDF, doctor consultation with photos, branch locations with a map, news and discounts, a BMI calculator, and push notifications.</td></tr><tr><th scope="row">Worked with</th><td>A backend team that made the API. A project manager and UI/UX designer who made the designs. Another developer built the Android app.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools I used</h3>
+          <ul aria-label="Tools I used"><li>Xcode</li><li>Swift 2</li><li>CocoaPods</li><li>Git</li><li>Bitbucket</li><li>Sketch (to read the designs)</li><li>Fabric Crashlytics</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>The app talks to the lab backend and to the lab website. It keeps some data on the device with Realm. This is a general view, not the real service map.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ls-arch-t ls-arch-d" style="min-width:860px"><title id="ls-arch-t">Lab Sakura architecture</title><desc id="ls-arch-d">The iPhone app has storyboard screens, Realm for local data and a session store. It calls the lab backend and the lab website through API controllers.</desc><defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--ink-2)"/></marker><marker id="ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--orange-ink)"/></marker></defs><rect width="100%" height="100%" fill="var(--tint)"/><text x="24" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--orange-ink)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">MOBILE</text><text x="324" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">SERVICES</text><path class="wire" pathLength="1" d="M 254 150 L 296 150" fill="none" stroke="var(--orange-ink)" stroke-width="1.6" marker-end="url(#ar-a)"/><path class="wire" pathLength="1" d="M 500 150 L 556 150 L 556 98 L 616 98" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 556 150 L 556 198 L 616 198" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><rect x="24" y="96" width="230" height="108" rx="8" fill="var(--blue-tint)" stroke="var(--navy)" stroke-width="1.4"/><text x="139.0" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">iPhone app</text><text x="139.0" y="155.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">MVC · storyboards</text><text x="139.0" y="171.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Realm · PAPreferences</text><rect x="300" y="106" width="200" height="88" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="400.0" y="137.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">API controllers</text><text x="400.0" y="155.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">14, one per domain</text><text x="400.0" y="171.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Alamofire · SwiftyJSON</text><rect x="620" y="68" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728.0" y="94.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Lab backend API</text><text x="728.0" y="112.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">orders, results, consultations</text><rect x="620" y="168" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728.0" y="194.0" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Lab website</text><text x="728.0" y="212.0" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">news and discounts</text></svg></div>
+          <figcaption>General view. Service names and endpoints are not shown. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
+        </figure>
+        <h3 class="sub reveal">Inside the app</h3>
+        <p class="arch-text reveal">The app uses MVC with storyboards. Each domain has its own API controller, for example news, consultation, results and payment confirmation. Realm models keep orders, payment confirmations and lists on the device. A session store keeps the login state.</p>
+        <div style="margin-top:28px"><dl class="found reveal"><div><dt>Networking</dt><dd>Alamofire 3 and SwiftyJSON. One API controller for each domain. The app checks the connection and shows an alert when the server is not reachable.</dd></div><div><dt>Local data</dt><dd>Realm models, for example the Home Service order with its status: pending, on confirm, confirmed and finish.</dd></div><div><dt>Push notifications</dt><dd>The app sends the device token to the backend after login. It handles three push types: announcement, consultation answer and examination result.</dd></div><div><dt>Maps</dt><dd>Google Maps for the branch list and the map view, with a search.</dd></div><div><dt>Navigation</dt><dd>A drawer menu and a storyboard for each area of the app.</dd></div><div><dt>Crash reports</dt><dd>Fabric Crashlytics.</dd></div></dl></div>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Stack"><li>Swift 2</li><li>Xcode</li><li>CocoaPods</li><li>Realm</li><li>Alamofire</li><li>SwiftyJSON</li><li>Google Maps</li><li>SDWebImage</li><li>Crashlytics</li><li>APNs</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>The Home Service flow, and the screens of the app.</p>
+        </div>
+        <h3 class="sub reveal">Home Service flow</h3>
+        <ol class="how"><li class="reveal"><strong>Choose tests</strong><p>The patient searches the test catalog and picks the items. Prices load from the backend.</p></li><li class="reveal"><strong>Date and branch</strong><p>The patient picks a branch, a date and a time for the home visit.</p></li><li class="reveal"><strong>Patient data and payment</strong><p>The patient checks the personal data and picks a payment method. A promo code can lower the total.</p></li><li class="reveal"><strong>Confirm the order</strong><p>The app shows the order number. For a bank transfer, the total has a unique number.</p></li><li class="reveal"><strong>Confirm the payment</strong><p>The patient sends the bank, the amount and the time of the transfer.</p></li><li class="reveal"><strong>Read the results</strong><p>A push notification tells the patient when a result is ready. The result opens as a page and as a PDF.</p></li></ol>
+        <h3 class="sub reveal">Screens</h3>
+        <ul class="shots shots-phone"><li class="reveal"><figure><img src="/work/assets/img/labsakura/home-service-step1-checkup-time.webp" width="520" height="967" alt="Home visit schedule" loading="lazy" decoding="async"><figcaption>Home visit schedule</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/labsakura/home-service-step3-personal-info.webp" width="520" height="967" alt="Patient data" loading="lazy" decoding="async"><figcaption>Patient data</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/labsakura/payment-confirmation.webp" width="520" height="967" alt="Payment confirmation" loading="lazy" decoding="async"><figcaption>Payment confirmation</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/labsakura/report-list.webp" width="520" height="967" alt="Lab results list" loading="lazy" decoding="async"><figcaption>Lab results</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/labsakura/consultation-list.webp" width="520" height="967" alt="Consultation list" loading="lazy" decoding="async"><figcaption>Doctor consultation</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/labsakura/office-nearby.webp" width="520" height="967" alt="Branch list" loading="lazy" decoding="async"><figcaption>Branch locations</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/labsakura/calculate-bmi-result.webp" width="520" height="967" alt="BMI result" loading="lazy" decoding="async"><figcaption>BMI calculator</figcaption></figure></li></ul>
+        <p class="tools-note reveal">These screens come from the design files, not from screenshots of the shipped app. All patient data is sample data.</p>
+        <ul class="areas areas-gap reveal"><li><strong>Home Service</strong><span>Booking of a home visit with a promo code, a payment method and an order number.</span></li><li><strong>Payment confirmation</strong><span>A form for the bank, the amount and the time. The patient sees the list and the status.</span></li><li><strong>Lab results</strong><span>A list with search. The detail opens as HTML and as a PDF with a token.</span></li><li><strong>Consultation</strong><span>A question to a doctor with many photos. Push notification when the doctor answers.</span></li><li><strong>Branches</strong><span>A list, a search and a map of the lab branches.</span></li><li><strong>News and discounts</strong><span>Lists and details from the lab website, with a share button.</span></li><li><strong>BMI calculator</strong><span>Height and weight give a result and a table of values.</span></li><li><strong>Push notifications</strong><span>Handled when the app opens, runs in the foreground, or runs in the background.</span></li></ul>
+        <div class="v-notes reveal"><p>Lists load page by page with infinite scroll. Dates show in Indonesian. Shared extensions for dates, strings, colors and labels keep the screens consistent.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p><h2 id="lessons-title">Lessons learned</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Agree on the data contract with the backend early.</strong><p>The app and the API change together. A clear request and response for each screen keeps both sides in step.</p></li><li class="reveal"><strong>Learn Auto Layout early.</strong><p>The same screen must fit many iPhone sizes. I fixed font sizes for the iPhone 6 and 6 Plus after the first builds.</p></li><li class="reveal"><strong>Build the design pixel by pixel.</strong><p>I built each screen from the Sketch design. In later commits I fixed fonts, borders and images until the screen matched the design.</p></li><li class="reveal"><strong>Keep a local copy of the data.</strong><p>Realm kept lists and orders on the device. The app also shows a clear alert when the server is not reachable.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">More work</h2>
+          <p>This is early work from 2016. See the newer case studies on the portfolio.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/labsakura/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
