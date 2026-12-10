@@ -1879,8 +1879,7 @@
         <a class="project-link reveal" style="--d:4" href="/work/langkah/">Read the case study <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="project-img langkah-media parallax">
-        <video class="langkah-video rise-in" width="1440" height="1028" autoplay muted loop playsinline preload="metadata" poster="videos/langkah-poster.jpg" aria-label="Langkah: First Then app demonstration">
-          <source src="videos/langkah-1440.mp4" type="video/mp4">
+        <video class="langkah-video rise-in" width="1440" height="1028" autoplay muted loop playsinline preload="none" poster="videos/langkah-poster.jpg" data-src-large="videos/langkah-1440.mp4" data-src-small="videos/langkah-720.mp4" aria-label="Langkah: First Then app demonstration">
           <a href="videos/langkah-1440.mp4">Watch the Langkah app demonstration</a>
         </video>
       </div>
@@ -2245,6 +2244,30 @@
 
     </div>
   </footer>
+
+  <script>
+    /* Load the Langkah demo video only when it is near the viewport; use the smaller file on narrow screens. */
+    (function () {
+      var v = document.querySelector('video[data-src-large]');
+      if (!v) return;
+      var loaded = false;
+      function load() {
+        if (loaded) return; loaded = true;
+        var small = window.matchMedia('(max-width: 768px)').matches;
+        var s = document.createElement('source');
+        s.src = small ? v.getAttribute('data-src-small') : v.getAttribute('data-src-large');
+        s.type = 'video/mp4';
+        v.appendChild(s); v.load();
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (e) {
+          if (e[0].isIntersecting) { io.disconnect(); load(); }
+        }, { rootMargin: '400px 0px' });
+        io.observe(v);
+      } else { load(); }
+    })();
+  </script>
 
   <script>
     (function() {
