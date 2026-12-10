@@ -317,3 +317,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .more-work span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--on-navy-2); }
 .closing .wrap.closing-col { display: block; }
 @media (max-width: 860px) { .sections-map { grid-template-columns: 1fr; } .sections-map .shot { position: static; max-height: 70vh; } }
+
+/* Index page */
+.idx-h { margin: 0 0 24px; font-size: clamp(24px, 3vw, 32px); }
+.idx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.idx-card { display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; color: var(--navy); text-decoration: none; transition: transform 200ms ease, border-color 200ms ease; }
+.idx-card:hover { transform: translateY(-2px); border-color: var(--orange); color: var(--navy); }
+.idx-card img { width: 100%; height: auto; border-radius: 10px; background: var(--tint); }
+.idx-card strong { font-size: 19px; margin-top: 6px; }
+.idx-card span { color: var(--muted, #5b5560); font-size: 15px; line-height: 1.5; }
+.idx-card em { margin-top: auto; padding-top: 10px; font-style: normal; font-weight: 700; color: var(--orange-ink); }
+@media (max-width: 860px) { .idx-cards { grid-template-columns: 1fr; } }

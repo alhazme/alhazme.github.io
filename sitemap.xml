@@ -44,32 +44,44 @@
     <loc>https://alhaz.me/work/mlis/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/mlis/og.jpg</image:loc></image:image>
-    <loc>https://alhaz.me/work/bukalapak-transaction-detail/</loc>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/trx-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-transaction-detail/id/</loc>
+    <loc>https://alhaz.me/work/bukalapak/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/trx-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-one-click-checkout/</loc>
+    <loc>https://alhaz.me/work/bukalapak/transaction-detail-revamp/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/trx-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/transaction-detail-revamp/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/trx-og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/bukalapak/one-click-checkout/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/checkout-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-one-click-checkout/id/</loc>
+    <loc>https://alhaz.me/work/bukalapak/one-click-checkout/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/checkout-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-product-review/</loc>
+    <loc>https://alhaz.me/work/bukalapak/product-reviewer/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/review-og.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://alhaz.me/work/bukalapak-product-review/id/</loc>
+    <loc>https://alhaz.me/work/bukalapak/product-reviewer/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/bukalapak/review-og.jpg</image:loc></image:image>
   </url>
