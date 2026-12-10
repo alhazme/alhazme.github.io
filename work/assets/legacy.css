@@ -42,3 +42,9 @@ body.theme-mlis .btn-primary { background: #f05a59; color: #fff; }
 body.theme-mlis .btn-primary:hover { background: #e24a49; color: #fff; }
 body.theme-labsakura .btn-primary { background: #0077ff; color: #fff; }
 body.theme-labsakura .btn-primary:hover { background: #0066d9; color: #fff; }
+
+/* iPad galleries: show all screens in a grid on wide screens so no image is cut by the scroll edge */
+@media (min-width: 900px) {
+  .shots-ipad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .shots-ipad li { width: auto; }
+}
