@@ -295,3 +295,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .beyond .sub { margin: 0; }
 .beyond p { margin-top: 8px; color: var(--ink-2); }
 .mca + .tools-note { margin-top: 16px; }
+
+/* FLIK deep dives */
+.hero-solo { padding-bottom: clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--line); }
+.arch-note { margin-top: clamp(28px, 4vw, 44px); max-width: 70ch; }
+.arch-note .sub { margin-top: 0; }
+.cs-more { padding-top: clamp(32px, 5vw, 56px); padding-bottom: clamp(40px, 6vw, 72px); }
+.cs-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.cs-link { display: block; padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-panel); text-decoration: none; color: var(--ink-2); transition: border-color .15s, transform .15s; }
+.cs-link strong { display: block; color: var(--navy); font-size: 1.08rem; font-weight: 750; margin-bottom: 6px; }
+.cs-link span { display: block; font-size: 15px; }
+.cs-link:hover { border-color: var(--navy); transform: translateY(-1px); }
+.cs-link::after { content: "\2192"; display: inline-block; margin-top: 10px; color: var(--orange-ink); font-weight: 750; }
+.cs-intro { margin-bottom: 20px; }
+.diagram-panel + .diagram-panel { margin-top: 20px; }
