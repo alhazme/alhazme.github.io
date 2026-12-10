@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bukalapak Product Review, engineering case study (Bahasa Indonesia) | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Cara Moch Fariz Al Hazmi membangun balasan seller, ulasan di halaman produk, dan kamera yang diuji A/B di aplikasi iOS Bukalapak, lintas batas modul.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/bukalapak-product-review/id/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/bukalapak-product-review/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/bukalapak-product-review/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/bukalapak-product-review/">
+  <meta name="theme-color" content="#24202b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/bukalapak-product-review/id/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Bukalapak Product Review, iOS engineering case study">
+  <meta property="og:description" content="Cara Moch Fariz Al Hazmi membangun balasan seller, ulasan di halaman produk, dan kamera yang diuji A/B di aplikasi iOS Bukalapak, lintas batas modul.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/bukalapak/review-og.jpg">
+  <meta property="og:image:alt" content="Tiga layar ulasan dari desain dalam frame iPhone: konfirmasi terima barang dengan rating seller, kamera, dan form ulasan. Logo, foto, dan nama diburamkan.">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bukalapak Product Review, iOS engineering case study">
+  <meta name="twitter:description" content="Cara Moch Fariz Al Hazmi membangun balasan seller, ulasan di halaman produk, dan kamera yang diuji A/B di aplikasi iOS Bukalapak, lintas batas modul.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/bukalapak/review-og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/bukalapak-product-review/id/#article",
+      "headline": "Bukalapak Product Review, iOS engineering case study",
+      "description": "Cara Moch Fariz Al Hazmi membangun balasan seller, ulasan di halaman produk, dan kamera yang diuji A/B di aplikasi iOS Bukalapak, lintas batas modul.",
+      "url": "https://alhaz.me/work/bukalapak-product-review/id/",
+      "inLanguage": "id",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/bukalapak/review-og.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://alhaz.me/#person",
+        "name": "Moch Fariz Al Hazmi",
+        "url": "https://alhaz.me/"
+      },
+      "isPartOf": {
+        "@id": "https://alhaz.me/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://alhaz.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bukalapak Product Review case study",
+          "item": "https://alhaz.me/work/bukalapak-product-review/id/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/bukalapak/review-og.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="/work/assets/bukalapak.css">
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi, kembali ke portofolio">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Bagian case study">
+        <a class="opt" href="#overview">Ringkasan</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#decisions">Keputusan</a><a class="opt" href="#testing">Testing</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">Semua karya</a>
+        <a class="lang-link" href="/work/bukalapak-product-review/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · Bukalapak</p>
+          <h1 id="hero-title"><span class="wordmark">Bukalapak</span> Product Review</h1>
+          <p class="lede">Ulasan membantu pembeli memilih. Saya membangun balasan seller, ulasan di halaman produk, dan kamera baru untuk foto ulasan.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Baca case study</a>
+            <a class="btn btn-ghost" href="/#projects">Semua karya</a>
+          </div>
+        </div>
+        <figure class="hero-media"><img src="/work/assets/img/bukalapak/review-phones.webp" width="2400" height="1254" alt="Tiga layar ulasan dari desain dalam frame iPhone: konfirmasi terima barang dengan rating seller, kamera, dan form ulasan. Logo, foto, dan nama diburamkan." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Fakta proyek">
+      <div class="wrap">
+        <dl>
+          <div><dt>Peran</dt><dd>iOS Engineer</dd></div><div><dt>Periode</dt><dd>Januari sampai September 2021</dd></div><div><dt>Platform</dt><dd>Aplikasi iOS Bukalapak, Swift</dd></div><div><dt>Status</dt><dd>A/B test kamera selesai, toggle dihapus</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Ringkasan proyek</h2></div>
+          <div class="prose reveal"><p>Pembeli membaca ulasan sebelum membeli. Setelah barang sampai, pembeli memberi rating untuk seller dan ulasan untuk produk.</p><p>Pada 2021 saya bekerja di tim product review aplikasi iOS. Saya mengerjakan tiga area: balasan seller, ulasan di halaman produk, dan foto di form ulasan.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">02</p><h2 id="problem-title">Masalah bisnis</h2></div>
+          <div class="prose reveal"><p>Seller tidak dapat membalas ulasan di aplikasi. Pembeli tidak melihat sisi seller.</p><p>Halaman produk membutuhkan ulasan beserta balasannya. Namun halaman produk dan area ulasan berada di modul yang berbeda.</p><p>Tim ingin kamera yang lebih baik untuk foto ulasan, dan mengujinya terlebih dahulu dengan A/B test.</p><p>Saya tidak dapat membagikan angka bisnis dari Bukalapak.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="role-title">Peran dan tanggung jawab saya</h2>
+          <p>Saya bekerja di tim product review. Desain dibuat oleh product designer. Tabel ini menunjukkan apa yang saya bangun.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Pekerjaan</th></tr></thead>
+            <tbody><tr><th scope="row">Built</th><td>MVP balasan seller: baris ulasan baru, form balasan, edit dan hapus, serta petunjuk penggunaan pertama.</td></tr><tr><th scope="row">Built</th><td>Section ulasan untuk halaman produk, dari modul ulasan, dengan tracker.</td></tr><tr><th scope="row">Built</th><td>Kamera baru di form ulasan dan layar konfirmasi terima barang, melalui A/B test. Setelah keputusan diambil, saya menghapus toggle-nya.</td></tr><tr><th scope="row">Built</th><td>Load-time tracker untuk halaman produk, per section.</td></tr><tr><th scope="row">Contributed</th><td>Unit test untuk banyak komponen UI ulasan, dan perbaikan di halaman produk.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools di repository</h3>
+          <ul aria-label="Tools di repository"><li>Xcode</li><li>Swift</li><li>GitLab</li><li>Jira</li><li>Figma</li><li>SwiftLint</li><li>Danger</li></ul>
+        </div>
+        <p class="tools-note reveal">Daftar ini berasal dari repository dan file desain.</p>
+      </div>
+    </section>
+    <section class="section section-tint" id="challenges" aria-labelledby="challenges-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="challenges-title">Tantangan teknis</h2>
+          <p>Masalah berikut membentuk pekerjaan ini.</p>
+        </div>
+        <ul class="challenges"><li class="reveal"><strong>Batas modul</strong><span>Halaman produk tidak boleh bergantung pada isi modul ulasan.</span></li><li class="reveal"><strong>Banyak state baris</strong><span>Dengan atau tanpa balasan, nama anonim, like tersembunyi, dan nama seller yang panjang.</span></li><li class="reveal"><strong>Dua pengguna</strong><span>Seller menulis balasan. Pembeli membacanya.</span></li><li class="reveal"><strong>A/B test untuk kamera</strong><span>Pemilih foto lama dan kamera baru tetap ada di aplikasi selama test.</span></li><li class="reveal"><strong>Layar konfirmasi yang padat</strong><span>Satu layar berisi rating seller, rating produk, dan foto.</span></li><li class="reveal"><strong>Halaman produk yang lambat</strong><span>Tim perlu tahu section mana yang lambat dimuat.</span></li></ul>
+      </div>
+    </section>
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>Modul ulasan memiliki layar dan komponennya sendiri. Modul lain mendapatkan section ulasan melalui provider. Ini gambaran umum.</p>
+        </div>
+        <figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="br-mod-title br-mod-desc" style="min-width:900px"><title id="br-mod-title">Product review module and the product page</title><desc id="br-mod-desc">The product page asks a provider for the review section. The provider is in the product review module. The review module owns the review list, the review rows, the footer with or without a reply, the reply form and the review form. The review form uses an A/B experiment for the camera.</desc><defs><marker id="br-mod-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="br-mod-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><rect x="240" y="20" width="640" height="290" rx="10" fill="#f2eeeb"/><text x="256" y="42" fill="#24202b" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">PRODUCT REVIEW MODULE</text><path class="wire" pathLength="1" d="M 170 160 L 236 160" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-mod-ar-a)"/><path class="wire" pathLength="1" d="M 420 75 L 456 75" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 420 160 L 440 160 L 440 90 L 456 90" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 640 70 L 660 70 L 660 50 L 676 50" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 660 70 L 660 100 L 676 100" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 770 120 L 770 136" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-mod-ar-a)"/><path class="wire" pathLength="1" d="M 420 260 L 460 260" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-mod-ar)"/><path class="wire" pathLength="1" d="M 596 252 L 636 237" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-mod-ar-a)"/><path class="wire wire-dash" pathLength="1" d="M 596 268 L 636 281" fill="none" stroke="#5b5560" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#br-mod-ar)"/><rect x="20" y="130" width="150" height="60" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="95.0" y="158.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product page</text><text x="95.0" y="174.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">other module</text><rect x="176.6" y="142" width="52.8" height="13" rx="2" fill="#f7f4f2"/><text x="203" y="152" fill="#d71149" font-size="8.5" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">PROVIDER</text><rect x="260" y="130" width="160" height="60" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="340.0" y="158.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review section</text><text x="340.0" y="174.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">for product page</text><rect x="260" y="50" width="160" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="340.0" y="73.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review list</text><text x="340.0" y="89.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">seller and buyer</text><rect x="460" y="50" width="180" height="50" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="550.0" y="73.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review row</text><text x="550.0" y="89.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">stars, photos, name</text><rect x="680" y="30" width="180" height="40" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="770.0" y="55.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Footer with reply</text><rect x="680" y="80" width="180" height="40" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="770.0" y="105.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Footer without reply</text><rect x="680" y="140" width="180" height="54" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="770.0" y="165.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Reply form</text><text x="770.0" y="181.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">write, edit, delete</text><rect x="260" y="230" width="160" height="60" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="340.0" y="258.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review form</text><text x="340.0" y="274.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">stars, photos, text</text><polygon points="530,226 596,260 530,294 464,260" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="530" y="265" fill="#1d1a21" font-size="12.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Experiment</text><rect x="640" y="220" width="220" height="34" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="750.0" y="242.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">New camera, upload</text><rect x="640" y="264" width="220" height="34" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="750.0" y="286.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Old photo picker</text></svg></div><figcaption>Gambaran umum. Nama class tidak ditampilkan. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption></figure>
+        <div class="arch">
+          <div class="reveal">
+            <h3 class="sub">Di dalam modul</h3>
+            <p class="arch-text">Layar ulasan memakai framework MVI internal. Baris ulasan tersusun dari molecule view. Footer memiliki dua versi: dengan balasan dan tanpa balasan. Halaman produk meminta section ulasan dari fungsi provider, sehingga tidak memakai isi modul secara langsung.</p>
+          </div>
+        </div>
+        <dl class="found reveal" style="margin-top:24px"><div><dt>Architecture</dt><dd>Framework MVI internal dan molecule view.</dd></div><div><dt>Batas modul</dt><dd>Fungsi provider memberikan section ulasan ke halaman produk.</dd></div><div><dt>Eksperimen</dt><dd>Experiment manager memilih varian kamera.</dd></div><div><dt>Tracking</dt><dd>Event tracker untuk section ulasan dan banner, serta load-time tracker.</dd></div></dl>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Technology"><li>Swift</li><li>In-house MVI</li><li>Module providers</li><li>A/B platform</li><li>Remote config</li><li>XCTest</li><li>Nimble</li><li>Mockit</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="decisions" aria-labelledby="decisions-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">06</p>
+          <h2 id="decisions-title">Keputusan engineering</h2>
+        </div>
+        <div class="pairs"><article class="pair reveal"><h4>Section ulasan dari modul ulasan</h4><div class="pair-body"><div class="p"><b>Masalah</b>Halaman produk membutuhkan ulasan, tetapi berada di modul lain.</div><div class="d"><b>Keputusan</b>Modul ulasan memberikan section ulasan melalui fungsi provider. Halaman produk tidak memakai class ulasan secara langsung.</div></div></article><article class="pair reveal"><h4>Dua footer</h4><div class="pair-body"><div class="p"><b>Masalah</b>Ulasan dengan balasan dan tanpa balasan tampil berbeda.</div><div class="d"><b>Keputusan</b>Dua komponen footer, masing-masing dengan test sendiri. Baris ulasan memilih footer-nya.</div></div></article><article class="pair reveal"><h4>Kamera melalui A/B test</h4><div class="pair-body"><div class="p"><b>Masalah</b>Kamera baru dapat mengubah jumlah pembeli yang menambahkan foto.</div><div class="d"><b>Keputusan</b>Eksperimen memilih pemilih foto lama atau kamera baru. Setelah keputusan diambil, saya menghapus toggle pada September 2021.</div></div></article><article class="pair reveal"><h4>Waktu muat per section</h4><div class="pair-body"><div class="p"><b>Masalah</b>Tim tidak tahu bagian mana dari halaman produk yang lambat.</div><div class="d"><b>Keputusan</b>Setiap fetch memanggil callback saat selesai. Tracker mengirim satu event saat section siap, dan satu event saat seluruh layar siap.</div></div></article></div>
+        <h3 class="sub reveal">Waktu muat halaman produk</h3><figure class="diagram-panel reveal"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="br-load-title br-load-desc" style="min-width:900px"><title id="br-load-title">Load time per section on the product page</title><desc id="br-load-desc">Each fetch on the product page calls a callback when it finishes. A tracker marks a section as ready when its data is in. When all main sections are ready, it marks the full screen as ready. It sends each event one time.</desc><defs><marker id="br-load-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="br-load-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><text x="470" y="186" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">SECTIONS: NAVBAR, IMAGES, PRICE, NAME, RATING, BUTTON</text><path class="wire" pathLength="1" d="M 190 43 L 230 43 L 230 103 L 266 103" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-load-ar)"/><path class="wire" pathLength="1" d="M 190 103 L 230 103 L 230 103 L 266 103" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-load-ar)"/><path class="wire" pathLength="1" d="M 190 163 L 230 163 L 230 103 L 266 103" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-load-ar)"/><path class="wire" pathLength="1" d="M 430 104 L 466 104" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-load-ar-a)"/><path class="wire" pathLength="1" d="M 660 104 L 696 104" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-load-ar)"/><rect x="20" y="20" width="170" height="46" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="105.0" y="48.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product fetch</text><rect x="20" y="80" width="170" height="46" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="105.0" y="108.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Price, campaign fetch</text><rect x="20" y="140" width="170" height="46" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="105.0" y="168.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Review fetch</text><rect x="270" y="76" width="160" height="56" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="350.0" y="102.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">On finished</text><text x="350.0" y="118.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">callback</text><rect x="470" y="60" width="190" height="90" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="565.0" y="103.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Load-time tracker</text><text x="565.0" y="119.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">section ready, full screen</text><rect x="700" y="76" width="180" height="56" rx="8" fill="#ffffff" stroke="#9a9097" stroke-width="1.2" stroke-dasharray="5,4"/><text x="790.0" y="102.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Analytics</text><text x="790.0" y="118.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">sent one time</text></svg></div><figcaption>Gambaran sederhana. Nama section adalah contoh. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption></figure>
+      </div>
+    </section>
+    <section class="section" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">07</p>
+          <h2 id="implementation-title">Implementasi</h2>
+          <p>Flow balasan, dan bagian yang saya bangun.</p>
+        </div>
+        <figure class="diagram-panel reveal journey"><div class="diagram-scroll"><svg class="diagram" viewBox="0 0 900 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="br-reply-title br-reply-desc" style="min-width:900px"><title id="br-reply-title">Seller reply flow</title><desc id="br-reply-desc">A buyer writes a review. The seller opens the review list and writes a reply. The seller can edit or delete the reply. Buyers see the review and the reply on the product page.</desc><defs><marker id="br-reply-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b5560"/></marker><marker id="br-reply-ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d71149"/></marker></defs><rect width="100%" height="100%" fill="#f7f4f2"/><text x="20" y="150" fill="#5b5560" font-size="9.5" font-weight="700" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">REPLY MVP, FEBRUARY TO APRIL 2021</text><path class="wire" pathLength="1" d="M 176 82 L 192 82" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-reply-ar)"/><path class="wire" pathLength="1" d="M 352 82 L 368 82" fill="none" stroke="#d71149" stroke-width="1.6" marker-end="url(#br-reply-ar-a)"/><path class="wire" pathLength="1" d="M 528 82 L 544 82" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-reply-ar)"/><path class="wire" pathLength="1" d="M 704 82 L 720 82" fill="none" stroke="#5b5560" stroke-width="1.2" marker-end="url(#br-reply-ar)"/><rect x="20" y="50" width="156" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="98.0" y="80.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Buyer review</text><text x="98.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">after delivery</text><rect x="196" y="50" width="156" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="274.0" y="80.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Seller list</text><text x="274.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">reviews to answer</text><rect x="372" y="50" width="156" height="64" rx="8" fill="#f3e9ea" stroke="#24202b" stroke-width="1.2"/><text x="450.0" y="80.0" fill="#24202b" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Write reply</text><text x="450.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">first time: hint</text><rect x="548" y="50" width="156" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="626.0" y="80.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Edit or delete</text><text x="626.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">seller only</text><rect x="724" y="50" width="156" height="64" rx="8" fill="#ffffff" stroke="#d6cec8" stroke-width="1.2"/><text x="802.0" y="80.0" fill="#1d1a21" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Product page</text><text x="802.0" y="96.0" fill="#5b5560" font-size="9.5" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">review + reply</text></svg></div><figcaption>Flow balasan. Disederhanakan. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption></figure><div class="sections-map" style="margin-top:40px"><figure class="shot reveal"><img src="/work/assets/img/bukalapak/review-ktb-initial.webp" width="720" height="1434" alt="Layar konfirmasi terima barang dari desain: rating seller dengan jempol, dan ulasan produk di bawahnya." loading="lazy" decoding="async"><figcaption>Layar konfirmasi terima barang. Saya menambahkan kamera baru dan petunjuk penggunaan pertama di sini. Layar berasal dari file Figma tim. Saya memburamkan logo, nama brand, dan data pribadi. Data di layar adalah data contoh.</figcaption></figure><div class="reveal"><h3 class="sub" style="margin-top:0">Yang saya bangun</h3><ol class="sec-list"><li><div><strong>Baris ulasan</strong><span>Baris ulasan baru dengan bintang, foto, label anonim, dan status like tersembunyi.</span></div></li><li><div><strong>Balasan seller</strong><span>Form balasan, edit dan hapus, pesan error, serta petunjuk penggunaan pertama.</span></div></li><li><div><strong>Ulasan di halaman produk</strong><span>Section ulasan untuk halaman produk, dengan header dan tracker.</span></div></li><li><div><strong>Deep link</strong><span>Deep link ke halaman Ulasan Kamu.</span></div></li><li><div><strong>Kamera baru</strong><span>Kamera dan upload baru di form ulasan dan layar konfirmasi terima barang, melalui A/B test.</span></div></li><li><div><strong>Halaman produk</strong><span>Load-time tracker, kartu produk favorit, dan perbaikan voucher yang kuotanya habis.</span></div></li></ol></div></div>
+      </div>
+    </section>
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">08</p>
+          <h2 id="testing-title">Testing dan reliability</h2>
+          <p>Banyak tiket di tim ini khusus untuk menambah unit test pada komponen UI ulasan.</p>
+        </div>
+        
+        <ul class="quality"><li class="reveal"><strong>Unit test</strong><p>Spec untuk baris ulasan, footer, form balasan, dan screen actions.</p></li><li class="reveal"><strong>UI test</strong><p>UI test untuk komponen form ulasan.</p></li><li class="reveal"><strong>Skala</strong><p>Di modul Product Review, saya menambah atau mengubah 52 file test.</p></li><li class="reveal"><strong>Gerbang review</strong><p>SwiftLint, Danger, dan code review di setiap merge request.</p></li></ul>
+      </div>
+    </section>
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results reveal">
+          <p class="sec-num" aria-hidden="true">09</p>
+          <h2 id="results-title">Dampak dan hasil</h2>
+          <p>Balasan seller, section ulasan, dan kamera baru masuk ke kode aplikasi pada 2021.</p><p>Setelah A/B test kamera, saya menghapus toggle pada September 2021.</p><p>Halaman produk mendapatkan load-time tracker untuk setiap section.</p><p>Saya tidak dapat membagikan angka bisnis dari Bukalapak.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">10</p><h2 id="lessons-title">Pelajaran</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Jaga batas modul tetap jelas.</strong><p>Fungsi provider membuat halaman produk dapat menampilkan ulasan tanpa memakai isi modul ulasan.</p></li><li class="reveal"><strong>Uji satu state dalam satu komponen.</strong><p>Dua footer lebih mudah diuji daripada satu footer dengan banyak flag.</p></li><li class="reveal"><strong>Ukur per section.</strong><p>Waktu muat per section menunjukkan bagian halaman yang lambat.</p></li></ol>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing-col">
+        <div class="reveal">
+          <h2 id="closing-title">Case study Bukalapak lainnya</h2>
+          <p>Dua case study lain dari pekerjaan saya di aplikasi iOS Bukalapak.</p>
+        </div>
+        <div class="more-work"><a href="/work/bukalapak-transaction-detail/id/"><strong>Transaction Detail Revamp</strong><span>Section, payment factory, dan rilis A/B, 2021 sampai 2022.</span></a><a href="/work/bukalapak-one-click-checkout/id/"><strong>One-Click Checkout</strong><span>Bayar dari halaman produk dalam satu sheet, 2020.</span></a></div>
+        <div class="actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="/#projects">Semua karya</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/bukalapak-product-review/" lang="en" hreflang="en">English</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
