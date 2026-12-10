@@ -26,6 +26,26 @@
     <image:image><image:loc>https://alhaz.me/images/flik-1600.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://alhaz.me/work/labsakura/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/labsakura/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/labsakura/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/labsakura/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/mlis/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/mlis/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/mlis/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/mlis/og.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://alhaz.me/langkah/</loc>
     <lastmod>2026-10-12</lastmod>
   </url>
