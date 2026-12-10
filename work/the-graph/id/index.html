@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Graph: query builder pencarian Facebook untuk iPhone, studi kasus iOS | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Bagaimana Moch Fariz Al Hazmi membangun alur pencarian dan filter The Graph pada 2016: aplikasi iPhone native yang menyusun query pencarian Facebook dari formulir filter.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/the-graph/id/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/the-graph/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/the-graph/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/the-graph/">
+  <meta name="theme-color" content="#2d4373">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/the-graph/id/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="The Graph: query builder pencarian Facebook untuk iPhone, studi kasus iOS">
+  <meta property="og:description" content="Aplikasi iPhone native yang menyusun query pencarian Facebook dari filter. Swift 2, Realm, dan form generator berbasis JSON.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/the-graph/og.jpg">
+  <meta property="og:image:alt" content="Tiga layar iPhone aplikasi The Graph: pilihan pencarian, filter orang, dan riwayat pencarian.">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Graph: query builder pencarian Facebook untuk iPhone, studi kasus iOS">
+  <meta name="twitter:description" content="Aplikasi iPhone native yang menyusun query pencarian Facebook dari filter. Swift 2, Realm, dan form generator berbasis JSON.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/the-graph/og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/the-graph/id/#article",
+      "headline": "The Graph: query builder pencarian Facebook untuk iPhone, studi kasus iOS",
+      "description": "Bagaimana Moch Fariz Al Hazmi membangun alur pencarian dan filter The Graph pada 2016: aplikasi iPhone native yang menyusun query pencarian Facebook dari formulir filter.",
+      "url": "https://alhaz.me/work/the-graph/id/",
+      "inLanguage": "id",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/the-graph/og.jpg",
+      "author": { "@type": "Person", "@id": "https://alhaz.me/#person", "name": "Moch Fariz Al Hazmi", "url": "https://alhaz.me/" },
+      "isPartOf": { "@id": "https://alhaz.me/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Alhazme", "item": "https://alhaz.me/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://alhaz.me/#projects" },
+        { "@type": "ListItem", "position": 3, "name": "The Graph", "item": "https://alhaz.me/work/the-graph/id/" }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/the-graph/hero-phones.webp">
+  <link rel="stylesheet" href="/work/assets/flik.css">
+  <link rel="stylesheet" href="/work/assets/legacy.css">
+  <link rel="stylesheet" href="/work/assets/the-graph.css">
+</head>
+<body class="theme-the-graph">
+  <a class="skip" href="#main">Lompat ke konten</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Studi kasus · 2016">
+        <a class="opt" href="#overview">Ringkasan</a><a class="opt" href="#role">Peran</a><a class="opt" href="#architecture">Arsitektur</a><a class="opt" href="#implementation">Implementasi</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">Semua karya</a>
+        <a class="lang-link" href="/work/the-graph/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Studi kasus · 2016</p>
+          <h1 id="hero-title"><span class="wordmark">The Graph</span> Query builder pencarian Facebook untuk iPhone</h1>
+          <p class="lede">The Graph adalah aplikasi iPhone native untuk menyusun pencarian Facebook. Pengguna memilih apa yang dicari, mengatur filter lewat formulir, dan aplikasi menyusun pencariannya. Saya membangun alur pencarian dan filter, bersama iOS lead Dwi Putra.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Baca studi kasus</a>
+            <a class="btn btn-ghost" href="/#projects">Semua karya</a>
+          </div>
+        </div>
+        <figure class="hero-media hero-phones"><img src="/work/assets/img/the-graph/hero-phones.webp" width="1800" height="1160" alt="Tiga layar iPhone aplikasi The Graph: pilihan pencarian, filter orang, dan riwayat pencarian." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Studi kasus · 2016">
+      <div class="wrap">
+        <dl>
+          <div><dt>Peran</dt><dd>iOS Engineer, alur pencarian dan filter</dd></div><div><dt>Periode</dt><dd>Januari sampai Agustus 2016</dd></div><div><dt>Platform</dt><dd>iPhone, iOS 8 ke atas, Swift 2</dd></div><div><dt>Klien</dt><dd>Montazze</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Ringkasan proyek</h2></div>
+          <div class="prose reveal"><p>Pencarian Facebook dapat menemukan hal yang sangat spesifik, tetapi filternya sulit diingat. The Graph adalah query builder pencarian Facebook. Pengguna memilih kategori (orang, cerita, grup, halaman, tempat, aplikasi, atau acara), lalu mengisi formulir filter seperti usia, jenis kelamin, status hubungan, tempat, atau topik. Aplikasi menyusun query dan menampilkan hasilnya.</p><p>Aplikasi juga menyimpan riwayat pencarian beserta arsipnya, menampilkan timeline Facebook untuk akun yang terhubung, dan mendukung lebih dari satu akun Facebook. Aplikasi ini dibuat untuk klien Montazze dan dipublikasikan pada 2016 sebagai versi 1.0.1. Saya belum memeriksa apakah masih ada di store. Versi Android dibuat oleh Choirul Muhtadin.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">02</p>
+          <h2 id="role-title">Peran dan tanggung jawab saya</h2>
+          <p>Saya membangun alur pencarian dan filter pada aplikasi iPhone. Tabel ini menunjukkan bagian yang saya pegang dan siapa yang mengerjakan bagian lain.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Tingkat</th><th scope="col">Pekerjaan</th></tr></thead>
+            <tbody><tr><th scope="row">Dimiliki</th><td>Bagian pencarian dan filter pada aplikasi. Saya membuat 234 dari 457 commit non-merge di branch utama (sekitar setengahnya), antara Januari dan Agustus 2016.</td></tr><tr><th scope="row">Dibangun</th><td>Layar filter, form generator bersama yang menggambar baris filter, daftar untuk memilih nilai, dan layar hasil pencarian. File yang paling banyak saya ubah adalah SearchStoriesViewController, FormGenerator, SearchDeepListViewController, SearchResultViewController, SearchPeopleViewController, dan SearchFilterViewController.</td></tr><tr><th scope="row">Bekerja bersama</th><td>Dwi Putra, iOS lead, yang membuat 223 commit. Choirul Muhtadin membangun versi Android di repositori terpisah.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools yang saya gunakan</h3>
+          <ul aria-label="Tools yang saya gunakan"><li>Xcode 7</li><li>Swift 2</li><li>CocoaPods</li><li>Sketch (file desain)</li><li>Git</li><li>Bitbucket</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="architecture-title">Arsitektur</h2>
+          <p>Aplikasi ini adalah klien iPhone native. Opsi filter berupa data yang dikemas di dalam aplikasi. Ini gambaran umum, bukan peta layanan.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tg-t tg-d" style="min-width:860px"><title id="tg-t">Arsitektur The Graph</title><desc id="tg-d">Aplikasi iPhone menyimpan pencarian dan akun di database Realm, membaca opsi filter dari file JSON dan template HTML yang dikemas di aplikasi, menampilkan Facebook lewat web view dan Facebook SDK, dan memanggil API untuk akun aplikasi sendiri.</desc><defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--ink-2)"/></marker><marker id="ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--orange-ink)"/></marker></defs><rect width="100%" height="100%" fill="var(--tint)"/><text x="24" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--orange-ink)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">DI PERANGKAT</text><text x="324" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">DATA LOKAL</text><text x="620" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">DI LUAR APLIKASI</text><path class="wire" pathLength="1" d="M 254 160 L 296 160" fill="none" stroke="var(--orange-ink)" stroke-width="1.6" marker-end="url(#ar-a)"/><path class="wire" pathLength="1" d="M 500 160 L 556 160 L 556 74 L 616 74" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 500 160 L 616 160" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 500 160 L 556 160 L 556 246 L 616 246" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><rect x="24" y="106" width="230" height="108" rx="8" fill="var(--blue-tint)" stroke="var(--navy)" stroke-width="1.4"/><text x="139" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Aplikasi iPhone</text><text x="139" y="165" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">MVC · UIKit · storyboard</text><text x="139" y="181" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">controller per area</text><rect x="300" y="116" width="200" height="88" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="400" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Database Realm</text><text x="400" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">riwayat, akun, kategori</text><rect x="620" y="44" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">JSON + template HTML</text><text x="728" y="88" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">opsi filter, dikemas</text><rect x="620" y="130" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Facebook SDK + web view</text><text x="728" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">login, timeline, hasil</text><rect x="620" y="216" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">API akun aplikasi</text><text x="728" y="260" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Alamofire, login, profil</text></svg></div>
+          <figcaption>Gambaran umum aplikasi. Diagram mengikuti kode, dan API akun aplikasi adalah layanan login milik aplikasi sendiri. <span class="scroll-hint">Geser untuk melihat diagram penuh.</span></figcaption>
+        </figure>
+        <h3 class="sub reveal">Di dalam aplikasi</h3>
+        <p class="arch-text reveal">Aplikasi memakai MVC dengan UIKit. Controller dikelompokkan per area: Search (23 view controller), History, Settings, Timeline, Sign-in, dan Tour. Area Search memiliki satu controller untuk setiap kategori dan satu untuk setiap jenis filter, seperti usia, tempat, tanggal, topik, serta pilihan tunggal atau ganda.</p>
+        <div style="margin-top:28px"><dl class="found reveal"><div><dt>Form generator</dt><dd>FormGenerator adalah satu kelas yang membuat baris untuk setiap formulir filter: label, kolom teks, picker, date picker inline, dan kolom tag. Layar meminta baris darinya dan tidak membuat sendiri.</dd></div><div><dt>Data filter</dt><dd>14 file JSON menjelaskan opsi tiap kategori, seperti orang, cerita, grup, halaman, tempat, acara, dan aplikasi. Filter baru berarti perubahan data, bukan layar baru.</dd></div><div><dt>Data lokal</dt><dd>Model Realm menyimpan riwayat pencarian (SearchHistory), akun Facebook yang terhubung (FacebookAccount), kategori tersimpan, dan hasil untuk setiap jenis pencarian.</dd></div><div><dt>Facebook</dt><dd>Facebook SDK menangani koneksi. Halaman Facebook dibuka di web view dengan progress bar, dan layar timeline punya sidebar untuk berpindah antar akun.</dd></div><div><dt>Akun aplikasi</dt><dd>Lapisan API kecil dengan Alamofire menangani login akun aplikasi sendiri, pembaruan profil, dan reset kata sandi.</dd></div><div><dt>Monitoring</dt><dd>Fabric dan Crashlytics dipasang untuk laporan crash.</dd></div></dl></div>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Stack"><li>Swift 2</li><li>UIKit</li><li>Realm</li><li>Alamofire</li><li>SwiftyJSON</li><li>Facebook SDK</li><li>Fabric / Crashlytics</li><li>CocoaPods</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="implementation-title">Implementasi</h2>
+          <p>Cara sebuah pencarian disusun, dan layar utama aplikasi.</p>
+        </div>
+        <h3 class="sub reveal">Cara pencarian disusun</h3>
+        <ol class="how"><li class="reveal"><strong>Pilih kategori</strong><p>Pengguna memilih apa yang dicari: orang, cerita, grup, halaman, tempat, aplikasi, atau acara.</p></li><li class="reveal"><strong>Atur filter</strong><p>Formulir menampilkan filter untuk kategori itu. Nilai dipilih lewat daftar, picker, dan kolom tag, misalnya usia antara 17 dan 30, atau sebuah tempat.</p></li><li class="reveal"><strong>Tinjau query</strong><p>Aplikasi mengubah nilai yang dipilih menjadi query pencarian dan menjelaskannya dengan kata-kata biasa, misalnya "Single women who like Model and live in Malang, Indonesia".</p></li><li class="reveal"><strong>Lihat hasil</strong><p>Hasil dibuka di web view, dengan status memuat dan opsi pengurutan.</p></li><li class="reveal"><strong>Kembali lagi</strong><p>Setiap pencarian disimpan di riwayat. Pengguna dapat mengedit, mengarsipkan, atau menjalankannya lagi.</p></li></ol>
+        <h3 class="sub reveal">Layar</h3>
+        <ul class="shots shots-phone"><li class="reveal"><figure><img src="/work/assets/img/the-graph/search-categories.webp" width="520" height="1129" alt="Kategori pencarian: orang, cerita, grup, halaman, tempat, aplikasi, dan acara" loading="lazy" decoding="async"><figcaption>Pilihan pencarian</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/the-graph/people-filters.webp" width="520" height="1129" alt="Filter orang: usia, jenis kelamin, status hubungan, pandangan agama, dan nama" loading="lazy" decoding="async"><figcaption>Filter orang</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/the-graph/history.webp" width="520" height="1129" alt="Riwayat pencarian tersimpan yang dikelompokkan per kategori" loading="lazy" decoding="async"><figcaption>Riwayat</figcaption></figure></li></ul>
+        <p class="tools-note reveal">Layar ini berasal dari mockup portfolio aplikasi, dibuat dari file desain. Hanya data contoh yang ditampilkan.</p>
+        <ul class="areas areas-gap reveal"><li><strong>Kategori pencarian</strong><span>Tujuh jenis pencarian: orang, cerita, grup, halaman, tempat, aplikasi, dan acara.</span></li><li><strong>Filter</strong><span>Filter usia, tempat, tanggal, topik, dan pilihan, semuanya digambar form generator dari data JSON.</span></li><li><strong>Riwayat dan arsip</strong><span>Pencarian tersimpan dengan edit, arsip, dan hapus.</span></li><li><strong>Akun</strong><span>Login, akun aplikasi, dan akun Facebook yang dihubungkan pengguna.</span></li><li><strong>Tur</strong><span>Tur singkat yang memperkenalkan aplikasi.</span></li></ul>
+        <div class="v-notes reveal"><p>Catatan singkat tentang cakupan: repositori memiliki target test, tetapi hanya berisi file template Xcode. Tidak ada test yang sebenarnya. Saya tidak menemukan tautan store di repositori, jadi saya tidak mengklaim angka apa pun untuk aplikasi ini.</p></div>
+      </div>
+    </section>
+
+    <!-- Lessons are a draft written from the commit history and code. Fariz to review before treating as final. -->
+    <section class="section" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p><h2 id="lessons-title">Pelajaran yang didapat</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Gerakkan formulir dari data.</strong><p>Empat belas file JSON dan satu form generator membuat filter baru sebagian besar hanya perubahan data. Saya akan mempertahankan ide ini, dan menambah pemeriksaan bahwa setiap file JSON berhasil dimuat.</p></li><li class="reveal"><strong>Jaga view controller tetap kecil.</strong><p>Beberapa controller pencarian berukuran 20 KB atau lebih. Bagian bersama seperti daftar filter, pemilihan, dan hasil bisa dipindahkan keluar dari layar.</p></li><li class="reveal"><strong>Simpan pencarian sebagai data.</strong><p>Karena pencarian adalah sekumpulan nilai dan bukan hanya string, pencarian bisa diedit, diarsipkan, dan dijalankan lagi. Riwayat menjadi fitur, bukan sekadar log.</p></li><li class="reveal"><strong>Rencanakan untuk hal yang tidak dikendalikan.</strong><p>Aplikasi bergantung pada tampilan dan perilaku halaman Facebook. Saya akan memisahkan bagian itu di balik satu lapisan kecil, sehingga perubahan di sisi mereka hanya menyentuh satu tempat.</p></li><li class="reveal"><strong>Tulis test untuk query builder.</strong><p>Mengubah nilai menjadi query adalah logika murni dan mudah diuji. Proyek ini tidak punya test yang sebenarnya, dan saya akan mulai dari bagian itu.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">Karya lainnya</h2>
+          <p>Ini adalah karya awal dari tahun 2016. Lihat studi kasus yang lebih baru di portfolio.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#projects">Semua karya</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/the-graph/" lang="en" hreflang="en">English</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

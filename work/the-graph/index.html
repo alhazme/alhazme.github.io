@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Graph: a Facebook search query builder for iPhone, iOS case study | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi built the search and filter flows of The Graph in 2016: a native iPhone app that builds Facebook search queries from filter forms.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/the-graph/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/the-graph/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/the-graph/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/the-graph/">
+  <meta name="theme-color" content="#2d4373">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/the-graph/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="The Graph: a Facebook search query builder for iPhone, iOS case study">
+  <meta property="og:description" content="A native iPhone app that builds Facebook search queries from filters. Swift 2, Realm and a form generator driven by JSON.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/the-graph/og.jpg">
+  <meta property="og:image:alt" content="Three iPhone screens of The Graph app: what to search, people filters and search history.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Graph: a Facebook search query builder for iPhone, iOS case study">
+  <meta name="twitter:description" content="A native iPhone app that builds Facebook search queries from filters. Swift 2, Realm and a form generator driven by JSON.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/the-graph/og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/the-graph/#article",
+      "headline": "The Graph: a Facebook search query builder for iPhone, iOS case study",
+      "description": "How Moch Fariz Al Hazmi built the search and filter flows of The Graph in 2016: a native iPhone app that builds Facebook search queries from filter forms.",
+      "url": "https://alhaz.me/work/the-graph/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "image": "https://alhaz.me/work/assets/img/the-graph/og.jpg",
+      "author": { "@type": "Person", "@id": "https://alhaz.me/#person", "name": "Moch Fariz Al Hazmi", "url": "https://alhaz.me/" },
+      "isPartOf": { "@id": "https://alhaz.me/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Alhazme", "item": "https://alhaz.me/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://alhaz.me/#projects" },
+        { "@type": "ListItem", "position": 3, "name": "The Graph", "item": "https://alhaz.me/work/the-graph/" }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" as="image" href="/work/assets/img/the-graph/hero-phones.webp">
+  <link rel="stylesheet" href="/work/assets/flik.css">
+  <link rel="stylesheet" href="/work/assets/legacy.css">
+  <link rel="stylesheet" href="/work/assets/the-graph.css">
+</head>
+<body class="theme-the-graph">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study · 2016">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#role">Role</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#implementation">Implementation</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
+        <a class="lang-link" href="/work/the-graph/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · 2016</p>
+          <h1 id="hero-title"><span class="wordmark">The Graph</span> Facebook search query builder for iPhone</h1>
+          <p class="lede">The Graph is a native iPhone app for building Facebook searches. The user picks what to look for, sets the filters in a form, and the app builds the search. I built the search and filter flows, working with iOS lead Dwi Putra.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/#projects">All work</a>
+          </div>
+        </div>
+        <figure class="hero-media hero-phones"><img src="/work/assets/img/the-graph/hero-phones.webp" width="1800" height="1160" alt="Three iPhone screens of The Graph app: what to search, people filters and search history." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Case study · 2016">
+      <div class="wrap">
+        <dl>
+          <div><dt>Role</dt><dd>iOS Engineer, search and filter flows</dd></div><div><dt>Period</dt><dd>January to August 2016</dd></div><div><dt>Platform</dt><dd>iPhone, iOS 8 and later, Swift 2</dd></div><div><dt>Client</dt><dd>Montazze</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>Facebook search can find very specific things, but its filters are hard to remember. The Graph is a Facebook search query builder. The user chooses a category (people, stories, groups, pages, places, apps or events), then fills in a form of filters such as age, gender, relationship, place or topic. The app builds the query and shows the result.</p><p>The app also keeps a history of searches with an archive, shows a Facebook timeline for the connected accounts, and lets the user connect more than one Facebook account. It was built for the client Montazze and published in 2016 as version 1.0.1. I have not checked if it is still in the store. The Android version was built by Choirul Muhtadin.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">02</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>I built the search and filter flows of the iPhone app. This table shows what I owned and who did the other parts.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Owned</th><td>The search and filter part of the app. I made 234 of the 457 non-merge commits on the main branch (about half), between January and August 2016.</td></tr><tr><th scope="row">Built</th><td>The filter screens, the shared form generator that draws the filter rows, the lists for choosing values, and the search result screen. The files I changed most are SearchStoriesViewController, FormGenerator, SearchDeepListViewController, SearchResultViewController, SearchPeopleViewController and SearchFilterViewController.</td></tr><tr><th scope="row">Worked with</th><td>Dwi Putra, the iOS lead, who made 223 commits. Choirul Muhtadin built the Android version in a separate repository.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools I used</h3>
+          <ul aria-label="Tools I used"><li>Xcode 7</li><li>Swift 2</li><li>CocoaPods</li><li>Sketch (design files)</li><li>Git</li><li>Bitbucket</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>The app is a native iPhone client. The filter options are data that ship inside the app. This is a general view, not a service map.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tg-t tg-d" style="min-width:860px"><title id="tg-t">The Graph architecture</title><desc id="tg-d">The iPhone app keeps searches and accounts in a Realm database, reads filter options from bundled JSON files and HTML templates, shows Facebook through a web view and the Facebook SDK, and calls an API for the app's own account.</desc><defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--ink-2)"/></marker><marker id="ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--orange-ink)"/></marker></defs><rect width="100%" height="100%" fill="var(--tint)"/><text x="24" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--orange-ink)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">ON THE DEVICE</text><text x="324" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">LOCAL DATA</text><text x="620" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">OUTSIDE THE APP</text><path class="wire" pathLength="1" d="M 254 160 L 296 160" fill="none" stroke="var(--orange-ink)" stroke-width="1.6" marker-end="url(#ar-a)"/><path class="wire" pathLength="1" d="M 500 160 L 556 160 L 556 74 L 616 74" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 500 160 L 616 160" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 500 160 L 556 160 L 556 246 L 616 246" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><rect x="24" y="106" width="230" height="108" rx="8" fill="var(--blue-tint)" stroke="var(--navy)" stroke-width="1.4"/><text x="139" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">iPhone app</text><text x="139" y="165" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">MVC · UIKit · storyboards</text><text x="139" y="181" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">controllers by area</text><rect x="300" y="116" width="200" height="88" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="400" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Realm database</text><text x="400" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">history, accounts, categories</text><rect x="620" y="44" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">JSON + HTML templates</text><text x="728" y="88" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">filter options, bundled</text><rect x="620" y="130" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Facebook SDK + web view</text><text x="728" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">sign-in, timeline, results</text><rect x="620" y="216" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">App account API</text><text x="728" y="260" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Alamofire, sign-in, profile</text></svg></div>
+          <figcaption>General view of the app. The diagram follows the code, and the app account API is the app's own sign-in service. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
+        </figure>
+        <h3 class="sub reveal">Inside the app</h3>
+        <p class="arch-text reveal">The app uses MVC with UIKit. Controllers are grouped by area: Search (23 view controllers), History, Settings, Timeline, Sign-in and Tour. The Search area has one controller for each category and one for each kind of filter, such as age, place, date, topic and single or multiple choice.</p>
+        <div style="margin-top:28px"><dl class="found reveal"><div><dt>Form generator</dt><dd>FormGenerator is one class that creates the rows of every filter form: labels, text fields, pickers, inline date pickers and tag fields. Screens ask it for rows and do not build their own.</dd></div><div><dt>Filter data</dt><dd>14 JSON files describe the options for each category, such as people, stories, groups, pages, places, events and apps. A new filter is a change in data and not a new screen.</dd></div><div><dt>Local data</dt><dd>Realm models keep the search history (SearchHistory), the connected Facebook accounts (FacebookAccount), the saved categories and the results for each search type.</dd></div><div><dt>Facebook</dt><dd>The Facebook SDK handles the connection. Facebook pages open in a web view with a progress bar, and the timeline screen has a sidebar to switch between accounts.</dd></div><div><dt>App account</dt><dd>A small API layer with Alamofire handles the app's own sign-in, profile update and password reset.</dd></div><div><dt>Monitoring</dt><dd>Fabric and Crashlytics were set up for crash reports.</dd></div></dl></div>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Stack"><li>Swift 2</li><li>UIKit</li><li>Realm</li><li>Alamofire</li><li>SwiftyJSON</li><li>Facebook SDK</li><li>Fabric / Crashlytics</li><li>CocoaPods</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>How a search is built, and the main screens of the app.</p>
+        </div>
+        <h3 class="sub reveal">How a search is built</h3>
+        <ol class="how"><li class="reveal"><strong>Pick a category</strong><p>The user chooses what to search: people, stories, groups, pages, places, apps or events.</p></li><li class="reveal"><strong>Set the filters</strong><p>A form shows the filters of that category. Values are chosen in lists, pickers and tag fields, for example age between 17 and 30, or a place.</p></li><li class="reveal"><strong>Review the query</strong><p>The app turns the chosen values into a search query and describes it in plain words, for example "Single women who like Model and live in Malang, Indonesia".</p></li><li class="reveal"><strong>See the result</strong><p>The result opens in a web view, with a loading state and sort options.</p></li><li class="reveal"><strong>Come back to it</strong><p>Every search is saved in the history. The user can edit it, archive it or run it again.</p></li></ol>
+        <h3 class="sub reveal">Screens</h3>
+        <ul class="shots shots-phone"><li class="reveal"><figure><img src="/work/assets/img/the-graph/search-categories.webp" width="520" height="1129" alt="Search categories: people, stories, groups, pages, places, apps and events" loading="lazy" decoding="async"><figcaption>What to search</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/the-graph/people-filters.webp" width="520" height="1129" alt="People filters: age, gender, relationship, religious view and name" loading="lazy" decoding="async"><figcaption>People filters</figcaption></figure></li><li class="reveal"><figure><img src="/work/assets/img/the-graph/history.webp" width="520" height="1129" alt="Search history with saved searches grouped by category" loading="lazy" decoding="async"><figcaption>History</figcaption></figure></li></ul>
+        <p class="tools-note reveal">These screens come from the portfolio mockup of the app, made from the design files. They show sample data only.</p>
+        <ul class="areas areas-gap reveal"><li><strong>Search categories</strong><span>Seven kinds of search: people, stories, groups, pages, places, apps and events.</span></li><li><strong>Filters</strong><span>Age, place, date, topic and choice filters, all drawn by the form generator from JSON data.</span></li><li><strong>History and archive</strong><span>Saved searches with edit, archive and delete.</span></li><li><strong>Accounts</strong><span>Sign-in, the app account, and the Facebook accounts the user connected.</span></li><li><strong>Tour</strong><span>A short tour that introduces the app.</span></li></ul>
+        <div class="v-notes reveal"><p>A small note on scope: the repository has test targets, but only the Xcode template files. There are no real tests. I did not find a store link in the repository, so I do not claim any numbers for the app.</p></div>
+      </div>
+    </section>
+
+    <!-- Lessons are a draft written from the commit history and code. Fariz to review before treating as final. -->
+    <section class="section" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p><h2 id="lessons-title">Lessons learned</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Drive forms from data.</strong><p>Fourteen JSON files and one form generator meant that a new filter was mostly a data change. I would keep this idea, and add a check that every JSON file loads.</p></li><li class="reveal"><strong>Keep view controllers small.</strong><p>Several search controllers are 20 KB or more of Swift. Shared parts such as the filter list, the selection and the result could be moved out of the screens.</p></li><li class="reveal"><strong>Save searches as data.</strong><p>Because a search is a set of values and not only a string, it can be edited, archived and run again. History became a feature and not only a log.</p></li><li class="reveal"><strong>Plan for what you do not control.</strong><p>The app depends on how Facebook pages look and behave. I would isolate that part behind one small layer, so a change on their side touches one place.</p></li><li class="reveal"><strong>Write tests for the query builder.</strong><p>Turning values into a query is pure logic and is easy to test. This project has no real tests, and I would start with that part.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">More work</h2>
+          <p>This is early work from 2016. See the newer case studies on the portfolio.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/the-graph/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

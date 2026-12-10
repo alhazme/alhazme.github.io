@@ -216,5 +216,14 @@
     <loc>https://alhaz.me/work/chaterpress/id/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/chaterpress/og.jpg</image:loc></image:image>
+  </url> <url>
+    <loc>https://alhaz.me/work/the-graph/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/the-graph/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/the-graph/id/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/the-graph/og.jpg</image:loc></image:image>
   </url>
 </urlset>

@@ -1,0 +1,15 @@
+/*
+  alhaz.me case study: The Graph (2016 work).
+  Loaded after flik.css and legacy.css. Colours from the app: accent #5890FF, Facebook blue #3B5998, slate #4E5665.
+*/
+body.theme-the-graph {
+  --navy: #2d4373; --navy-2: #3b5998; --navy-deep: #1f2f52;
+  --orange: #5890ff; --orange-ink: #2f66d9;
+  --tint: #f3f6fc; --blue-tint: #e6edfb; --ink: #1d2433; --ink-2: #4e5665; --line: #dbe3f1;
+  --shadow: 0 1px 2px rgba(45, 67, 115, 0.06), 0 16px 40px rgba(45, 67, 115, 0.12);
+}
+body.theme-the-graph .hero::before { background: radial-gradient(closest-side, rgba(88, 144, 255, 0.12), transparent 70%); }
+/* Facebook blue keeps white text above AA contrast. */
+body.theme-the-graph .btn-primary { background: #3b5998; color: #fff; }
+body.theme-the-graph .btn-primary:hover { background: #2d4373; color: #fff; }
+.hero-media.hero-phones img { max-width: 960px; }
