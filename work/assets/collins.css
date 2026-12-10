@@ -24,3 +24,8 @@
 .shot-ph figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); }
 @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } }
+.shot { margin: clamp(24px, 4vw, 40px) 0 0; }
+.shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-panel); background: #fff; box-shadow: var(--shadow); }
+.shot figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.shots > figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.shots > figure:last-child:nth-child(odd) img { max-width: 560px; }
