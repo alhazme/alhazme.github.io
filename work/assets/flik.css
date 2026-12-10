@@ -313,7 +313,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Hub page */
 .idx-h { margin: 0 0 24px; font-size: clamp(24px, 3vw, 32px); }
-.idx-feature { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(20px, 3vw, 36px); background: #fff; border: 1.5px solid var(--navy); border-radius: 20px; color: var(--navy); text-decoration: none; transition: transform .2s, border-color .2s; }
+.idx-feature { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(20px, 3vw, 36px); background: #fff; border: 1px solid var(--line); border-radius: 20px; color: var(--navy); text-decoration: none; transition: transform .2s, border-color .2s; }
 .idx-feature:hover { transform: translateY(-2px); border-color: var(--orange); color: var(--navy); }
 .idx-feature strong { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.1; }
 .idx-desc { color: var(--ink-2); font-size: 1.1rem; max-width: 62ch; }
