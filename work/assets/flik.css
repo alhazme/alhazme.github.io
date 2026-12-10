@@ -229,7 +229,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
 .pair { border: 1px solid var(--line); border-radius: var(--radius-panel); background: #fff; overflow: hidden; display: flex; flex-direction: column; }
 .pair h4 { margin: 0; padding: 18px 22px 0; font-size: 1.08rem; color: var(--navy); }
-.pair-body { padding: 12px 22px 22px; display: grid; gap: 12px; flex: 1; }
+.pair-body { padding: 12px 22px 22px; display: grid; gap: 12px; flex: 1; align-content: start; }
 .pair-body b { display: block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
 .pair-body .p { color: var(--ink-2); font-size: 15.5px; }
 .pair-body .p b { color: var(--ink-2); }
