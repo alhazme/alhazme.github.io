@@ -10,8 +10,8 @@
   --navy: #24202b;
   --navy-2: #3a3442;
   --navy-deep: #16131a;
-  --orange: #c8323f;
-  --orange-ink: #b3243b;
+  --orange: #d71149;
+  --orange-ink: #d71149;
   --bg: #ffffff;
   --tint: #f7f4f2;
   --blue-tint: #f3e9ea;
@@ -90,7 +90,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: var(--orange); color: #fff; }
-.btn-primary:hover { background: #b02a36; color: #fff; transform: translateY(-1px); }
+.btn-primary:hover { background: #c30f42; color: #fff; transform: translateY(-1px); }
 .btn-ghost { background: transparent; color: var(--on-navy); border: 1.5px solid rgba(255, 255, 255, 0.45); }
 .btn-ghost:hover { color: var(--on-navy); border-color: #fff; transform: translateY(-1px); }
 .btn-quiet { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
@@ -102,7 +102,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero { background: #ffffff; color: var(--ink); padding: clamp(48px, 8vw, 96px) 0 0; overflow: hidden; position: relative; }
 .hero::before {
   content: ""; position: absolute; inset: auto -10% -40% auto; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px;
-  background: radial-gradient(closest-side, rgba(200, 50, 63, 0.07), transparent 70%); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(215, 17, 73, 0.07), transparent 70%); pointer-events: none;
 }
 .hero .wrap { position: relative; display: grid; gap: clamp(32px, 5vw, 56px); }
 .hero-copy { max-width: 760px; }
