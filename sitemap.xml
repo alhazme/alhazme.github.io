@@ -236,4 +236,14 @@
     <lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/sepulsa/og.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://alhaz.me/work/salesku/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/salesku/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/salesku/id/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/salesku/og.jpg</image:loc></image:image>
+  </url>
 </urlset>

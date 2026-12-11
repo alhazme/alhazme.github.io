@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salesku: field sales app for Android, Android case study | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="How Moch Fariz Al Hazmi added analytics and sales workflows to Salesku in 2018: an Android app for field sales to manage outlets, deposits, loans and visit notes.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/salesku/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/salesku/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/salesku/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/salesku/">
+  <meta name="theme-color" content="#a80e1f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/salesku/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Salesku: field sales app for Android, Android case study">
+  <meta property="og:description" content="An Android app for field sales to manage outlets, deposits and loans. Kotlin and Java, MVP, Dagger, RxJava and Mixpanel.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/salesku/og.jpg">
+  <meta property="og:image:alt" content="Two Salesku Android screens: the dashboard and the SalesKu balance page.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Salesku: field sales app for Android, Android case study">
+  <meta name="twitter:description" content="An Android app for field sales to manage outlets, deposits and loans. Kotlin and Java, MVP, Dagger, RxJava and Mixpanel.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/salesku/og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/salesku/#article",
+      "headline": "Salesku: field sales app for Android, Android case study",
+      "description": "How Moch Fariz Al Hazmi added analytics and sales workflows to Salesku in 2018: an Android app for field sales to manage outlets, deposits, loans and visit notes.",
+      "url": "https://alhaz.me/work/salesku/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "image": "https://alhaz.me/work/assets/img/salesku/og.jpg",
+      "author": { "@type": "Person", "@id": "https://alhaz.me/#person", "name": "Moch Fariz Al Hazmi", "url": "https://alhaz.me/" },
+      "isPartOf": { "@id": "https://alhaz.me/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Alhazme", "item": "https://alhaz.me/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://alhaz.me/#projects" },
+        { "@type": "ListItem", "position": 3, "name": "Salesku", "item": "https://alhaz.me/work/salesku/" }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="/work/assets/flik.css">
+  <link rel="stylesheet" href="/work/assets/legacy.css">
+  <link rel="stylesheet" href="/work/assets/salesku.css">
+</head>
+<body class="theme-salesku">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study · 2018">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#role">Role</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#implementation">Implementation</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
+        <a class="lang-link" href="/work/salesku/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · 2018</p>
+          <h1 id="hero-title"><span class="wordmark">Salesku</span> field sales app for Android</h1>
+          <p class="lede">Salesku is the Android app that sales staff use to look after outlets in the field. They add outlets, write visit notes, top up deposits and follow loans that are due. At Alterra, then called Sepulsa, I joined the app in 2018 and built its analytics, then worked on several sales screens.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/#projects">All work</a>
+          </div>
+        </div>
+        <figure class="hero-media hero-phones"><picture><source type="image/webp" srcset="/images/salesku-640.webp 640w, /images/salesku-1024.webp 1024w, /images/salesku-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 560px"><img src="/images/salesku-1024.webp" width="1600" height="1436" alt="Two Salesku Android screens: the sales dashboard with outlet totals, loans that are due and the SalesKu balance, and the SalesKu balance page with top up and history." fetchpriority="high" decoding="async"></picture></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Case study · 2018">
+      <div class="wrap">
+        <dl>
+          <div><dt>Role</dt><dd>Android Engineer</dd></div><div><dt>Period</dt><dd>31 August to 11 October 2018</dd></div><div><dt>Platform</dt><dd>Android 4.1 and later, Kotlin and Java</dd></div><div><dt>Company</dt><dd>Alterra (then called Sepulsa)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>Salesku is an internal app for the sales team. A salesperson looks after a group of outlets that sell digital products. The home screen shows how many outlets are active, the loans that are due soon and the SalesKu balance. From there the salesperson adds or edits an outlet, writes a visit note, gives deposit to an outlet, or checks an outlet's loans and Pay Later due dates.</p><p>The app was already in use when I joined. I worked on it between 31 August and 11 October 2018, and the repository has 100 commits from me in that time. My main task was Mixpanel analytics. After that I worked on screens for visit notes, outlet information, profile and PIN settings, deposits and loan due dates.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">02</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>This table shows what I owned, built and fixed, based on the commit history.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Owned</th><td>Mixpanel analytics for the whole app, in two phases, from 31 August to 11 October 2018.</td></tr><tr><th scope="row">Built</th><td>A MixpanelHelper class that handles identify, alias and user properties, and the tracking calls for login, OTP, PIN, home, bottom navigation, outlets, deposits, loans and visit notes. A GPS helper class. Screens and changes for visit note history and detail, outlet information, edit profile with a new photo, PIN settings, the side menu (help, log out) and the loan due date list.</td></tr><tr><th scope="row">Fixed</th><td>Force close problems in the give deposit and cancel deposit flows, the date format in the inbox, and repeated page loads on the home and note screens.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools I used</h3>
+          <ul aria-label="Tools I used"><li>Android Studio</li><li>Kotlin</li><li>Java</li><li>Gradle</li><li>Git</li><li>Mixpanel</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>The app is a native Android client for the company's sales APIs. This is a general view, from the code.</p>
+        </div>
+        <h3 class="sub reveal">Inside the app</h3>
+        <p class="arch-text reveal">The app has about 225 Java files and 90 Kotlin files. Screens live in about 50 packages under views, such as outlet, deposit, lending, Pay Later, visit notes, inbox and menu. Each screen follows MVP with a Contract, a Presenter and a Dagger Module. New code is written in Kotlin and older code stays in Java.</p>
+        <div style="margin-top:28px"><dl class="found reveal"><div><dt>Screens</dt><dd>Each feature has its own package with an Activity or Fragment, a Contract, a Presenter and a Module for dependency injection.</dd></div><div><dt>Network</dt><dd>Retrofit with RxJava 2 and OkHttp, with a token interceptor and one API interface for each area: users, outlets, visits, lending, Pay Later, payments and inbox.</dd></div><div><dt>Analytics</dt><dd>Mixpanel is wrapped in one helper class, so screens call a named method such as a login or deposit event and do not build the event themselves.</dd></div><div><dt>Push and chat</dt><dd>Firebase Messaging for push notifications and Freshchat for in-app help.</dd></div><div><dt>Maps</dt><dd>Google Maps and Places for outlet addresses.</dd></div><div><dt>Monitoring</dt><dd>Crashlytics for crash reports, and separate dev and production app builds.</dd></div></dl></div>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Stack"><li>Kotlin</li><li>Java</li><li>MVP</li><li>Dagger 2</li><li>Retrofit</li><li>RxJava 2</li><li>Glide</li><li>Firebase Messaging</li><li>Freshchat</li><li>Mixpanel</li><li>Crashlytics</li><li>Google Maps</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>How analytics works in the app, and what the main screens do.</p>
+        </div>
+        <h3 class="sub reveal">How analytics was added</h3>
+        <ol class="how"><li class="reveal"><strong>Identify the user</strong><p>After login the app identifies the salesperson by phone number and sends user properties such as the login date.</p></li><li class="reveal"><strong>Alias on first sign-in</strong><p>The helper links the phone number to the anonymous id, so events before and after login belong to the same person.</p></li><li class="reveal"><strong>Name every step</strong><p>Events follow one naming pattern of screen and action, for example a click on Beri Deposit from the outlet detail, or a submit of a visit note.</p></li><li class="reveal"><strong>Cover the flows</strong><p>Phase one covered login, OTP, PIN, home, bottom navigation, outlets, deposits and loans. Phase two added page load events and the profile and side menu screens.</p></li><li class="reveal"><strong>Keep it in one place</strong><p>All calls go through MixpanelHelper, which is created with the logged-in user.</p></li></ol>
+        <p class="tools-note reveal">The phones above are a portfolio mockup of the app, made from the design files. They show sample data only.</p>
+        <h3 class="sub reveal">Main areas</h3>
+        <ul class="areas areas-gap reveal"><li><strong>Home</strong><span>Outlet totals, loans that are due soon and the SalesKu balance.</span></li><li><strong>Outlets</strong><span>List, detail, add new and edit information of an outlet.</span></li><li><strong>Visit notes</strong><span>A form for a new note and a history tab with the detail of each note.</span></li><li><strong>Deposit</strong><span>Give deposit to an outlet, with amount, success page and history.</span></li><li><strong>Loans and Pay Later</strong><span>Eligible outlets, history, due dates and detail, with call and SMS shortcuts.</span></li><li><strong>Account</strong><span>Edit profile with photo, PIN settings, help and log out.</span></li></ul>
+        <div class="v-notes reveal"><p>A small note on scope: I did not find a store link in the repository, so I do not claim any user numbers for the app. The repository also holds build configuration with keys, and I left all of it out of this page.</p></div>
+      </div>
+    </section>
+
+    <!-- Lessons are a draft written from the commit history and code. Fariz to review before treating as final. -->
+    <section class="section" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p><h2 id="lessons-title">Lessons learned</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Keep analytics in one class.</strong><p>One helper meant that events had one naming pattern, and a rename was a change in one file. I would add a short list of all event names so product and engineering use the same words.</p></li><li class="reveal"><strong>Track the flow, not only the click.</strong><p>The most useful events were the steps of a flow, such as the deposit from outlet detail to success. I would define the funnel first and then add the events.</p></li><li class="reveal"><strong>Keep secrets out of the repository.</strong><p>The build file holds analytics tokens and signing details. I would move them to environment variables or a local properties file that is not committed.</p></li><li class="reveal"><strong>Send the user identity once.</strong><p>My history has a fix for how user properties were sent after the first version. I would send identify, alias and user properties from one place right after login, with one check.</p></li><li class="reveal"><strong>Fix force closes with a test.</strong><p>Several of my fixes were force closes in deposit flows. I would add a presenter test for each one, so they do not come back.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">More work</h2>
+          <p>This is work from 2018. See the newer case studies on the portfolio.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/salesku/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
