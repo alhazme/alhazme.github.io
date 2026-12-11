@@ -12,4 +12,7 @@ body.theme-alphapay .hero::before { background: radial-gradient(closest-side, rg
 body.theme-alphapay .btn-primary { background: #1b6bb8; color: #fff; }
 body.theme-alphapay .btn-primary:hover { background: #124d85; color: #fff; }
 .hero-media.hero-phones { background: transparent; border: 0; padding-bottom: 0; }
-.hero-media.hero-phones img { max-width: 960px; margin: 0 auto; display: block; }
+.hero-media.hero-phones img { max-width: 560px; margin: 0 auto; display: block; }
+.shot-one { margin: 0 0 28px; text-align: center; }
+.shot-one img { max-width: 960px; width: 100%; height: auto; }
+.shot-one figcaption { color: var(--ink-2); font-size: 14px; margin-top: 8px; }
