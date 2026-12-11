@@ -1,0 +1,15 @@
+/*
+  alhaz.me case study: AlphaPay Android (2019 work).
+  Loaded after flik.css and legacy.css. Colours from the app: primary blue #2384dd.
+*/
+body.theme-alphapay {
+  --navy: #1b6bb8; --navy-2: #2384dd; --navy-deep: #124d85;
+  --orange: #2384dd; --orange-ink: #1b6bb8;
+  --tint: #f2f7fd; --blue-tint: #e7f1fc; --ink: #14202e; --ink-2: #4a5a6c; --line: #d6e4f3;
+  --shadow: 0 1px 2px rgba(27, 107, 184, 0.06), 0 16px 40px rgba(27, 107, 184, 0.12);
+}
+body.theme-alphapay .hero::before { background: radial-gradient(closest-side, rgba(35, 132, 221, 0.12), transparent 70%); }
+body.theme-alphapay .btn-primary { background: #1b6bb8; color: #fff; }
+body.theme-alphapay .btn-primary:hover { background: #124d85; color: #fff; }
+.hero-media.hero-phones { background: transparent; border: 0; padding-bottom: 0; }
+.hero-media.hero-phones img { max-width: 960px; margin: 0 auto; display: block; }

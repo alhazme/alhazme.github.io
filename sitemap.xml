@@ -246,4 +246,14 @@
     <lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://alhaz.me/work/assets/img/salesku/og.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://alhaz.me/work/alphapay/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/alphapay/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://alhaz.me/work/alphapay/id/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://alhaz.me/work/assets/img/alphapay/og.jpg</image:loc></image:image>
+  </url>
 </urlset>

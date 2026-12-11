@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlphaPay: an Android app for phone-credit sellers, Android case study | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Android work on AlphaPay at Alterra: a seller app for phone credit, bills, vouchers and deposits, built as one codebase for AlphaPay and white-label brands.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/alphapay/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/alphapay/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/alphapay/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/alphapay/">
+  <meta name="theme-color" content="#1b6bb8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/alphapay/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="AlphaPay: an Android app for phone-credit sellers, Android case study">
+  <meta property="og:description" content="A seller app for phone credit and bills on Android. MVP screens, one codebase for many brands, and a Bluetooth receipt printer.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/alphapay/og.jpg">
+  <meta property="og:image:alt" content="AlphaPay feature areas: credit and bills, products, money, seller network, account and device features.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AlphaPay: an Android app for phone-credit sellers, Android case study">
+  <meta name="twitter:description" content="A seller app for phone credit and bills on Android. MVP screens, one codebase for many brands, and a Bluetooth receipt printer.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/alphapay/og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/alphapay/#article",
+      "headline": "AlphaPay: an Android app for phone-credit sellers, Android case study",
+      "description": "Android work on AlphaPay at Alterra: a seller app for phone credit, bills, vouchers and deposits, built as one codebase for AlphaPay and white-label brands.",
+      "url": "https://alhaz.me/work/alphapay/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "image": "https://alhaz.me/work/assets/img/alphapay/og.jpg",
+      "author": { "@type": "Person", "@id": "https://alhaz.me/#person", "name": "Moch Fariz Al Hazmi", "url": "https://alhaz.me/" },
+      "isPartOf": { "@id": "https://alhaz.me/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Alhazme", "item": "https://alhaz.me/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://alhaz.me/#projects" },
+        { "@type": "ListItem", "position": 3, "name": "AlphaPay", "item": "https://alhaz.me/work/alphapay/" }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="/work/assets/flik.css">
+  <link rel="stylesheet" href="/work/assets/legacy.css">
+  <link rel="stylesheet" href="/work/assets/alphapay.css">
+</head>
+<body class="theme-alphapay">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Case study · 2019">
+        <a class="opt" href="#overview">Overview</a><a class="opt" href="#role">Role</a><a class="opt" href="#architecture">Architecture</a><a class="opt" href="#implementation">Implementation</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">All work</a>
+        <a class="lang-link" href="/work/alphapay/id/" lang="id" hreflang="id" aria-label="ID, Bahasa Indonesia">ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Case study · 2019</p>
+          <h1 id="hero-title"><span class="wordmark">AlphaPay</span> Android app for phone-credit sellers</h1>
+          <p class="lede">AlphaPay is an Android app for traditional phone-credit sellers in Indonesia. A seller uses it to sell phone credit, pay bills, sell vouchers and manage a deposit. At Alterra, which was called Sepulsa then, I worked on the Android app as a Mobile Engineer.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Read the case study</a>
+            <a class="btn btn-ghost" href="/#projects">All work</a>
+          </div>
+        </div>
+        <figure class="hero-media hero-phones"><img src="/work/assets/img/alphapay/map-1600.webp" srcset="/work/assets/img/alphapay/map-800.webp 800w, /work/assets/img/alphapay/map-1200.webp 1200w, /work/assets/img/alphapay/map-1600.webp 1600w" sizes="(max-width: 1240px) 100vw, 960px" width="1600" height="1000" alt="AlphaPay feature areas: credit and bills, products, money, seller network, account and device features." fetchpriority="high" decoding="async"></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Case study · 2019">
+      <div class="wrap">
+        <dl>
+          <div><dt>Role</dt><dd>Mobile Engineer, Android</dd></div><div><dt>Period</dt><dd>Up to October 2019 (start date not recorded)</dd></div><div><dt>Platform</dt><dd>Android 4.1 and later, Java and Kotlin</dd></div><div><dt>Company</dt><dd>Alterra (called Sepulsa then)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Project overview</h2></div>
+          <div class="prose reveal"><p>Many phone-credit sellers in Indonesia run a small shop. They sell credit, pay bills and sell vouchers for their customers. AlphaPay gives them one app for this work. A seller can register alone or through a field agent. The app has two user roles: the seller and the sales agent. It talks to the seller platform of the company, which handles the transactions, the logs and the user management.</p><p>The same code also builds white-label apps for partner companies in the phone-credit business. Each partner app has its own name and icon. The last build settings that I have show version 2.8.2 (build 59). AlphaPay was on Google Play. I have not checked if it is still there.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">02</p>
+          <h2 id="role-title">My role and responsibilities</h2>
+          <p>I worked on the Android app as a Mobile Engineer. This table shows what I can state with evidence.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Work</th></tr></thead>
+            <tbody><tr><th scope="row">Role</th><td>Mobile Engineer on the Android app of AlphaPay at Alterra. I worked on it up to October 2019.</td></tr><tr><th scope="row">Scope</th><td>The Android app. I built and ran the app builds on my own machine: debug, beta and UAT debug builds.</td></tr><tr><th scope="row">Not listed</th><td>I do not list single screens or features as mine. The folder that I have has no source code and no commit history. Thus I cannot prove which parts I wrote, and I do not guess.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools I used</h3>
+          <ul aria-label="Tools I used"><li>Android Studio</li><li>Gradle</li><li>Java</li><li>Kotlin</li><li>Git</li><li>Firebase</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="architecture-title">Architecture</h2>
+          <p>The app is a native Android client. The server runs the transactions. This is a general view that follows the code. It is not a service map.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ap-t ap-d" style="min-width:860px"><title id="ap-t">AlphaPay architecture</title><desc id="ap-d">The Android app talks to the seller platform API through OkHttp, keeps tokens and feature switches on the device, uses Firebase, Mixpanel, AppsFlyer and Freshchat, and uses device features such as a Bluetooth printer, USSD, barcode scan and GPS.</desc><defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--ink-2)"/></marker><marker id="ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--orange-ink)"/></marker></defs><rect width="100%" height="100%" fill="var(--tint)"/><text x="24" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--orange-ink)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">ON THE DEVICE</text><text x="324" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">LOCAL STATE</text><text x="620" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">OUTSIDE THE APP</text><path class="wire" pathLength="1" d="M 254 160 L 296 160" fill="none" stroke="var(--orange-ink)" stroke-width="1.6" marker-end="url(#ar-a)"/><path class="wire" pathLength="1" d="M 500 160 L 556 160 L 556 74 L 616 74" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 500 160 L 616 160" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 500 160 L 556 160 L 556 246 L 616 246" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><rect x="24" y="106" width="230" height="108" rx="8" fill="var(--blue-tint)" stroke="var(--navy)" stroke-width="1.4"/><text x="139" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Android app</text><text x="139" y="165" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">MVP · activities · presenters</text><text x="139" y="181" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">about 40 feature packages</text><rect x="300" y="116" width="200" height="88" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="400" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Session and switches</text><text x="400" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">tokens, feature flags, theme</text><rect x="620" y="44" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Seller platform API</text><text x="728" y="88" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">OkHttp, access and refresh tokens</text><rect x="620" y="130" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Firebase and analytics</text><text x="728" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">push, Mixpanel, AppsFlyer, Freshchat</text><rect x="620" y="216" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Device features</text><text x="728" y="260" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Bluetooth printer, USSD, barcode, GPS</text></svg></div>
+          <figcaption>General view of the app. The diagram follows the compiled classes and Gradle files. <span class="scroll-hint">Swipe to see the full diagram.</span></figcaption>
+        </figure>
+        <h3 class="sub reveal">Inside the app</h3>
+        <p class="arch-text reveal">The app uses MVP. Each screen has a contract that links a view and a presenter. The compiled code has 70 contracts, 135 presenters, 111 activities and 39 fragments. Packages are grouped by feature: PLN, PDAM, BPJS, Telkom, multifinance, mobile postpaid, game vouchers, FMCG, flight booking, deposits, financing, points, downlines, inbox, onboarding and more.</p>
+        <div style="margin-top:28px"><dl class="found reveal"><div><dt>Network</dt><dd>One repository class (APIRepository) and an ApiService call the platform with OkHttp. Response codes are constants, so every screen reads them in the same way.</dd></div><div><dt>Session</dt><dd>The app keeps the access token, the refresh token, the profile, the lending state, the feature switches and the theme in small session classes.</dd></div><div><dt>Feature switches</dt><dd>A JSON string of feature switches ships as a default in the build. The AppFeatures model reads it. A feature can be off for a brand or a build.</dd></div><div><dt>Many brands</dt><dd>Gradle product flavors and manifest placeholders set the app name and icon. One codebase builds AlphaPay and the white-label apps.</dd></div><div><dt>Hardware</dt><dd>Receipt printing uses Bluetooth printer SDKs, a printer onboarding flow and a settings screen. The app also reads barcodes and has a USSD service and a GPS tracker.</dd></div><div><dt>Release safety</dt><dd>Release and beta builds use code shrinking and resource shrinking. APKs are split by CPU type. A force-update check and an in-app APK download move sellers to a new version.</dd></div><div><dt>Monitoring</dt><dd>Fabric and Crashlytics report crashes. Mixpanel and AppsFlyer report usage.</dd></div></dl></div>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Stack"><li>Java</li><li>Kotlin</li><li>OkHttp</li><li>Gson</li><li>EventBus</li><li>Glide</li><li>Firebase (messaging, config)</li><li>Mixpanel</li><li>AppsFlyer</li><li>Freshchat</li><li>Fabric / Crashlytics</li><li>Gradle</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="implementation-title">Implementation</h2>
+          <p>The feature areas of the app, and how a seller uses it.</p>
+        </div>
+        <h3 class="sub reveal">How a seller works in the app</h3>
+        <ol class="how"><li class="reveal"><strong>Register and sign in</strong><p>The seller registers with a phone number, an OTP and a PIN, or signs in. A short onboarding asks for the business type, the place and the purpose.</p></li><li class="reveal"><strong>Fund the deposit</strong><p>The seller adds money to the deposit and sees the balance. Transactions use this balance.</p></li><li class="reveal"><strong>Sell</strong><p>The seller picks a product: phone credit, data, electricity, water, BPJS, Telkom, multifinance, mobile postpaid, game voucher or goods. The app shows a confirmation, then the result.</p></li><li class="reveal"><strong>Print the receipt</strong><p>The seller connects a Bluetooth printer once. After each sale the app can print a receipt.</p></li><li class="reveal"><strong>Follow the business</strong><p>The seller reads reports, margin, history and points, and builds a network of downlines with a referral code.</p></li></ol>
+        <h3 class="sub reveal">Feature areas</h3>
+        <p class="tools-note reveal">This picture is a map that I made from the package names of the app. It is not a screenshot. I do not have approved screenshots of the app.</p>
+        <ul class="areas areas-gap reveal"><li><strong>Credit and bills</strong><span>Phone credit and data, electricity, water, BPJS, Telkom, multifinance, mobile postpaid and e-money top-up.</span></li><li><strong>Products</strong><span>Game vouchers, physical vouchers, FMCG goods and flight booking.</span></li><li><strong>Money</strong><span>Deposit and balance, financing, margin, points and rewards.</span></li><li><strong>Seller network</strong><span>Downlines, referral code, starter pack and sales reports.</span></li><li><strong>Account</strong><span>Login with OTP and PIN, seller onboarding, inbox, chat support and forced update.</span></li></ul>
+        <div class="v-notes reveal"><p>A note on scope: the folder has the Gradle files and the build output of the app. It has no source code and no git history. The feature areas come from class and package names. I do not claim numbers for users, sellers or transactions.</p></div>
+      </div>
+    </section>
+
+    <!-- Lessons are a draft written from the build output and Gradle files. Fariz to review before treating as final. -->
+    <section class="section" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p><h2 id="lessons-title">Lessons learned</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Make brands a build setting.</strong><p>Flavors and manifest placeholders let one codebase make many apps. I would keep every brand value in data and in Gradle. I would keep it out of code branches.</p></li><li class="reveal"><strong>Add a switch for risky features.</strong><p>A bundled default of feature switches lets a build turn a feature off. Sellers use many app versions. A switch and a force-update check work together.</p></li><li class="reveal"><strong>Build for cheap phones.</strong><p>The app supports Android 4.1 and four CPU types. Code shrinking and APK splits keep the download small. I would measure the size of each release.</p></li><li class="reveal"><strong>Isolate printer hardware.</strong><p>The app has several printer SDKs and three printer screens. I would put all printers behind one interface. Then a new printer is one new class.</p></li><li class="reveal"><strong>Keep keys out of build files.</strong><p>Keys and signing paths do not belong in build.gradle. I would read them from local.properties or from the CI at build time.</p></li><li class="reveal"><strong>Test the presenters.</strong><p>A presenter has no UI code in it, so it is easy to test. With 135 presenters, this is the best place to start. I cannot check the tests of this project, because I no longer have the source.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">More work</h2>
+          <p>This is work from 2019. See the newer case studies on the portfolio.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#projects">All work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/alphapay/id/" lang="id" hreflang="id">Bahasa Indonesia</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
