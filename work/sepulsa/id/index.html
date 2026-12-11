@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sepulsa: aplikasi pembayaran dan isi ulang untuk iPhone, studi kasus iOS | Moch Fariz Al Hazmi</title>
+  <meta name="description" content="Bagaimana Moch Fariz Al Hazmi membangun voucher, Autopay, dan layar hasil pembayaran untuk aplikasi iPhone Sepulsa pada 2018, di Alterra, dulu bernama Sepulsa.">
+  <meta name="author" content="Moch Fariz Al Hazmi">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alhaz.me/work/sepulsa/id/">
+  <link rel="alternate" hreflang="en" href="https://alhaz.me/work/sepulsa/">
+  <link rel="alternate" hreflang="id" href="https://alhaz.me/work/sepulsa/id/">
+  <link rel="alternate" hreflang="x-default" href="https://alhaz.me/work/sepulsa/">
+  <meta name="theme-color" content="#c4163f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alhaz.me/work/sepulsa/id/">
+  <meta property="og:site_name" content="Alhazme">
+  <meta property="og:title" content="Sepulsa: aplikasi pembayaran dan isi ulang untuk iPhone, studi kasus iOS">
+  <meta property="og:description" content="Aplikasi iPhone native Objective-C untuk isi ulang dan pembayaran tagihan. Voucher game dan Google Play, Autopay, dan banyak metode pembayaran.">
+  <meta property="og:image" content="https://alhaz.me/work/assets/img/sepulsa/og.jpg">
+  <meta property="og:image:alt" content="Dua layar iPhone aplikasi Sepulsa: beranda dengan Auto Pay dan halaman isi ulang Sepulsa Kredit.">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="article:author" content="https://alhaz.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sepulsa: aplikasi pembayaran dan isi ulang untuk iPhone, studi kasus iOS">
+  <meta name="twitter:description" content="Aplikasi iPhone native Objective-C untuk isi ulang dan pembayaran tagihan. Voucher game dan Google Play, Autopay, dan banyak metode pembayaran.">
+  <meta name="twitter:image" content="https://alhaz.me/work/assets/img/sepulsa/og.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://alhaz.me/work/sepulsa/id/#article",
+      "headline": "Sepulsa: aplikasi pembayaran dan isi ulang untuk iPhone, studi kasus iOS",
+      "description": "Bagaimana Moch Fariz Al Hazmi membangun voucher, Autopay, dan layar hasil pembayaran untuk aplikasi iPhone Sepulsa pada 2018, di Alterra, dulu bernama Sepulsa.",
+      "url": "https://alhaz.me/work/sepulsa/id/",
+      "inLanguage": "id",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "image": "https://alhaz.me/work/assets/img/sepulsa/og.jpg",
+      "author": { "@type": "Person", "@id": "https://alhaz.me/#person", "name": "Moch Fariz Al Hazmi", "url": "https://alhaz.me/" },
+      "isPartOf": { "@id": "https://alhaz.me/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Alhazme", "item": "https://alhaz.me/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://alhaz.me/#projects" },
+        { "@type": "ListItem", "position": 3, "name": "Sepulsa", "item": "https://alhaz.me/work/sepulsa/id/" }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="/work/assets/flik.css">
+  <link rel="stylesheet" href="/work/assets/legacy.css">
+  <link rel="stylesheet" href="/work/assets/sepulsa.css">
+</head>
+<body class="theme-sepulsa">
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Moch Fariz Al Hazmi">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Fariz Al Hazmi</span>
+      </a>
+      <nav class="site-nav" aria-label="Studi kasus · 2018">
+        <a class="opt" href="#overview">Ringkasan</a><a class="opt" href="#role">Peran</a><a class="opt" href="#architecture">Arsitektur</a><a class="opt" href="#implementation">Implementasi</a>
+        <a class="btn btn-quiet btn-sm" href="/#projects">Semua karya</a>
+        <a class="lang-link" href="/work/sepulsa/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="kicker">Studi kasus · 2018</p>
+          <h1 id="hero-title"><span class="wordmark">Sepulsa</span> aplikasi pembayaran dan isi ulang untuk iPhone</h1>
+          <p class="lede">Sepulsa adalah aplikasi Indonesia untuk isi pulsa dan membayar tagihan seperti listrik, air, dan BPJS. Di Alterra, yang saat itu bernama Sepulsa, saya mengerjakan aplikasi iPhone selama enam bulan pada 2018. Saya membangun voucher game dan Google Play, Mobile Postpaid, Autopay untuk produk itu, dan layar hasil pembayaran.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#overview">Baca studi kasus</a>
+            <a class="btn btn-ghost" href="/#projects">Semua karya</a>
+          </div>
+        </div>
+        <figure class="hero-media hero-phones"><picture><source type="image/webp" srcset="/images/sepulsa-640.webp 640w, /images/sepulsa-1024.webp 1024w, /images/sepulsa-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 640px"><img src="/images/sepulsa-1024.webp" width="1756" height="1676" alt="Dua layar iPhone Sepulsa: beranda dengan Auto Pay dan kisi produk, serta halaman isi ulang Sepulsa Kredit dengan saldo dan transaksi terakhir" fetchpriority="high" decoding="async"></picture></figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Studi kasus · 2018">
+      <div class="wrap">
+        <dl>
+          <div><dt>Peran</dt><dd>iOS Engineer</dd></div><div><dt>Periode</dt><dd>Maret sampai Agustus 2018</dd></div><div><dt>Platform</dt><dd>iPhone, iOS 8.1 ke atas, Objective-C</dd></div><div><dt>Perusahaan</dt><dd>Alterra (saat itu bernama Sepulsa)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="reveal"><p class="sec-num" aria-hidden="true">01</p><h2 id="overview-title">Ringkasan proyek</h2></div>
+          <div class="prose reveal"><p>Sepulsa membuat orang di Indonesia bisa mengisi pulsa dan paket data, serta membayar tagihan listrik, air, telepon, dan BPJS dari satu aplikasi. Layar beranda berupa kisi produk. Setelah pengguna memilih satu, aplikasi menampilkan pilihan pembayaran, lalu halaman hasil dengan cara membayar, dan riwayat semua transaksi.</p><p>Autopay adalah fitur yang mengulang pembayaran sesuai jadwal. Fitur ini sudah ada di aplikasi saat saya masuk. Saya memperluasnya ke produk baru. Saya bekerja di repositori iPhone dari 20 Maret sampai 31 Agustus 2018. Pada bulan-bulan itu saya menulis 209 dari 225 commit non-merge di repositori.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="role" aria-labelledby="role-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">02</p>
+          <h2 id="role-title">Peran dan tanggung jawab saya</h2>
+          <p>Tabel ini menunjukkan apa yang saya pegang dan bangun, berdasarkan riwayat commit.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="role-table">
+            <thead><tr><th scope="col">Tingkat</th><th scope="col">Pekerjaan</th></tr></thead>
+            <tbody><tr><th scope="row">Dipegang</th><td>Produk baru dan layar hasil pembayaran di aplikasi iPhone, dari Maret sampai Agustus 2018.</td></tr><tr><th scope="row">Dibangun</th><td>Voucher Game dan Voucher Google Play (daftar produk, onboarding, syarat, formulir, halaman sukses, dan detail riwayat). Mobile Postpaid. Autopay untuk voucher game, voucher Google Play, dan Mobile Postpaid, yang dibuat dari beranda, menu, halaman sukses, dan riwayat. Layar sukses dan riwayat untuk Virtual Account (BCA, BNI, Mandiri, semua bank), transfer bank, kartu kredit, Go-Pay, Kredivo, dan Vospay. Sepulsa Kredit yang digabung dengan metode bayar lain. SDK Freshchat dan notifikasi pushnya.</td></tr><tr><th scope="row">Diperbaiki</th><td>Beberapa masalah di produksi, seperti crash saat cek tagihan PDAM, tanda minus yang masih bisa diisi di kolom angka, dan menyalin nominal untuk semua metode pembayaran.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tools reveal">
+          <h3>Tools yang saya gunakan</h3>
+          <ul aria-label="Tools yang saya gunakan"><li>Xcode</li><li>Objective-C</li><li>CocoaPods</li><li>Git</li><li>Pivotal Tracker</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">03</p>
+          <h2 id="architecture-title">Arsitektur</h2>
+          <p>Aplikasi ini adalah klien iPhone native untuk backend perusahaan. Ini gambaran umum dari apa yang terlihat di kode, bukan peta layanan.</p>
+        </div>
+        <figure class="diagram-panel reveal">
+          <div class="diagram-scroll"><svg class="diagram" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sp-t sp-d" style="min-width:860px"><title id="sp-t">Arsitektur Sepulsa iOS</title><desc id="sp-d">Aplikasi iPhone memanggil Bumi API dan layanan Meowth dengan AFNetworking, membuka mitra pembayaran seperti Midtrans, Kredivo dan Vospay, menyimpan database riwayat lokal, dan memakai Freshchat, Mixpanel, AppsFlyer, Firebase dan Crashlytics.</desc><defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--ink-2)"/></marker><marker id="ar-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--orange-ink)"/></marker></defs><rect width="100%" height="100%" fill="var(--tint)"/><text x="24" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--orange-ink)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">DI PERANGKAT</text><text x="324" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">MITRA</text><text x="620" y="34" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">LAYANAN</text><path class="wire" pathLength="1" d="M 254 160 L 296 160" fill="none" stroke="var(--orange-ink)" stroke-width="1.2" marker-end="url(#ar-a)"/><path class="wire" pathLength="1" d="M 254 160 L 276 160 L 276 76 L 296 76" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><path class="wire" pathLength="1" d="M 254 160 L 276 160 L 276 244 L 296 244" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#ar)"/><rect x="24" y="106" width="230" height="108" rx="8" fill="var(--blue-tint)" stroke="var(--navy)" stroke-width="1.4"/><text x="139" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Aplikasi iPhone</text><text x="139" y="165" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">MVC · UIKit · storyboard</text><text x="139" y="181" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Objective-C, controller per area</text><rect x="300" y="46" width="200" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="400" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">API backend</text><text x="400" y="92" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Bumi API, Meowth, AFNetworking</text><rect x="300" y="130" width="200" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="400" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Mitra pembayaran</text><text x="400" y="176" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Kartu Midtrans, Kredivo, Vospay</text><rect x="300" y="214" width="200" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="400" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Database riwayat lokal</text><text x="400" y="260" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">File SQLite di dalam aplikasi</text><rect x="620" y="130" width="216" height="60" rx="8" fill="#ffffff" stroke="var(--line)" stroke-width="1.4"/><text x="728" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Dukungan dan analitik</text><text x="728" y="176" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="ui-monospace, 'SF Mono', Menlo, monospace">Freshchat, Mixpanel, AppsFlyer</text></svg></div>
+          <figcaption>Gambaran umum aplikasi. Diagram mengikuti kode. <span class="scroll-hint">Geser untuk melihat seluruh diagram.</span></figcaption>
+        </figure>
+        <h3 class="sub reveal">Di dalam aplikasi</h3>
+        <p class="arch-text reveal">Aplikasi memakai MVC dengan UIKit, storyboard, dan file xib. Controller dikelompokkan per area: Home (produk dan alur pembayaran), Menu (riwayat, voucher, profil, dan referral), Favorites, Login, dan General. Folder Model berisi kelas sederhana untuk order, pembayaran, voucher, operator, produk, dan Autopay.</p>
+        <div style="margin-top:28px"><dl class="found reveal"><div><dt>Layar produk</dt><dd>Setiap produk punya controller sendiri, misalnya pulsa, listrik, BPJS, PDAM, tagihan telepon, voucher game, voucher Google, dan Mobile Postpaid.</dd></div><div><dt>Pembayaran</dt><dd>Satu controller pembayaran menampilkan metode dan kartu tersimpan. Kredivo dan Vospay dibuka di web view. Kartu lewat SDK Midtrans.</dd></div><div><dt>Halaman hasil</dt><dd>Halaman sukses dan detail riwayat menampilkan tampilan berbeda untuk tiap metode pembayaran dan tiap status, seperti invoiced, completed, dan refunded.</dd></div><div><dt>Autopay</dt><dd>Autopay punya folder controller sendiri dan model dengan periode, pembayaran terakhir, dan pembayaran berikutnya.</dd></div><div><dt>Data lokal</dt><dd>File SQLite di dalam aplikasi dibaca oleh manajer riwayat kecil.</dd></div><div><dt>Layanan</dt><dd>Freshchat untuk chat dukungan, Mixpanel dan AppsFlyer untuk analitik, Firebase Dynamic Links, login Facebook dan Google, serta Fabric Crashlytics.</dd></div></dl></div>
+        <div class="stack reveal">
+          <h3>Stack</h3>
+          <ul aria-label="Stack"><li>Objective-C</li><li>UIKit</li><li>Storyboards</li><li>AFNetworking</li><li>Midtrans</li><li>Freshchat</li><li>Mixpanel</li><li>AppsFlyer</li><li>Firebase</li><li>Crashlytics</li><li>CocoaPods</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="implementation" aria-labelledby="implementation-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">04</p>
+          <h2 id="implementation-title">Implementasi</h2>
+          <p>Bagaimana pembayaran bergerak di dalam aplikasi, dan layar utamanya.</p>
+        </div>
+        <h3 class="sub reveal">Dari produk sampai hasil</h3>
+        <ol class="how"><li class="reveal"><strong>Pilih produk</strong><p>Kisi beranda menampilkan produk seperti pulsa, paket data, listrik, dan BPJS. Masing-masing membuka formulirnya.</p></li><li class="reveal"><strong>Pilih cara bayar</strong><p>Layar pembayaran menampilkan transfer bank, Virtual Account, kartu kredit, Go-Pay, Kredivo, dan Vospay. Pengguna juga bisa bayar dengan Sepulsa Kredit, sendiri atau bersama metode lain.</p></li><li class="reveal"><strong>Ikuti hasilnya</strong><p>Halaman sukses menampilkan nominal, nomor Virtual Account, dan timer hitung mundur, lengkap dengan cara membayar di bank pengguna. Nominal bisa disalin.</p></li><li class="reveal"><strong>Buat Autopay</strong><p>Dari halaman sukses, riwayat, atau menu, pengguna bisa mengulang pembayaran yang sama dengan Autopay.</p></li><li class="reveal"><strong>Cek riwayat</strong><p>Detail riwayat menampilkan tiap transaksi menurut status, kode voucher atau token, alasan refund, dan tombol untuk beli lagi.</p></li></ol>
+        <h3 class="sub reveal">Layar</h3>
+        <figure class="shot-one reveal"><picture><source type="image/webp" srcset="/images/sepulsa-640.webp 640w, /images/sepulsa-1024.webp 1024w" sizes="(max-width: 700px) 100vw, 640px"><img src="/images/sepulsa-1024.webp" width="1756" height="1676" alt="Dua layar iPhone Sepulsa: beranda dengan Auto Pay dan kisi produk, serta halaman isi ulang Sepulsa Kredit dengan saldo dan transaksi terakhir" loading="lazy" decoding="async"></picture><figcaption>Beranda dengan Auto Pay, dan Sepulsa Kredit</figcaption></figure>
+        <ul class="areas areas-gap reveal"><li><strong>Voucher</strong><span>Voucher Game dan Voucher Google Play, dari daftar produk sampai detail riwayat.</span></li><li><strong>Mobile Postpaid</strong><span>Formulir produk untuk mengambil dan membayar tagihan pascabayar.</span></li><li><strong>Autopay</strong><span>Pembayaran berulang untuk voucher dan Mobile Postpaid.</span></li><li><strong>Metode pembayaran</strong><span>Layar hasil dan riwayat untuk tiap metode bank dan dompet di Indonesia.</span></li><li><strong>Dukungan</strong><span>Chat Freshchat dan notifikasi push.</span></li></ul>
+        <div class="v-notes reveal"><p>Screenshot ini berasal dari aplikasi yang live dan diambil kemudian, pada 2019. Layar ini menunjukkan area yang saya kerjakan, tetapi bukan daftar yang saya bangun. Repositori hanya punya satu target UI test berisi template Xcode, jadi tidak ada tes otomatis untuk dilaporkan. Saya tidak menemukan angka rilis atau pemakaian, jadi saya tidak mengklaim angka apa pun.</p></div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="lessons" aria-labelledby="lessons-title">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="sec-num" aria-hidden="true">05</p><h2 id="lessons-title">Pelajaran yang didapat</h2></div>
+        <ol class="lessons"><li class="reveal"><strong>Jaga controller tetap kecil.</strong><p>Controller detail riwayat sekitar 270 KB Objective-C, dan controller input Autopay sekitar 110 KB. Satu view untuk tiap metode pembayaran dan tiap status akan lebih mudah dibaca dan diubah.</p></li><li class="reveal"><strong>Deskripsikan metode pembayaran sebagai data.</strong><p>Banyak commit saya adalah perbaikan halaman sukses dan detail riwayat untuk satu metode. Tabel metode, dengan kolom dan langkah yang dibutuhkan masing-masing, akan menghilangkan banyak percabangan.</p></li><li class="reveal"><strong>Pakai flag dari server untuk menampilkan fitur.</strong><p>Saya harus menyembunyikan voucher game, voucher Google, dan Mobile Postpaid lewat kode, lalu mengaktifkannya lagi. Flag dari backend membuatnya cukup berupa pengaturan.</p></li><li class="reveal"><strong>Tes pemetaan status dan pembayaran.</strong><p>Mengubah status dan metode menjadi layar adalah logika murni. Proyek ini hanya punya UI test template, dan saya akan mulai dari situ.</p></li><li class="reveal"><strong>Jauhkan key dari repositori.</strong><p>Key aplikasi dan kredensial klien sebaiknya ada di pengaturan build, bukan di file sumber.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 id="closing-title">Karya lainnya</h2>
+          <p>Ini karya dari 2018. Lihat studi kasus yang lebih baru di portofolio.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#projects">Semua karya</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Moch Fariz Al Hazmi, Senior AI-Native Mobile Engineer</span>
+      <span><a href="/work/sepulsa/" lang="en" hreflang="en">English</a> <span aria-hidden="true">/</span> <a href="https://linkedin.com/in/alhazme">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://github.com/mochfarizalhazmi">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
