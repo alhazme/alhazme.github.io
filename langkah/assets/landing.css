@@ -910,6 +910,7 @@
   margin-top: 26px;
 }
 
+.download-badges a,
 .download-badges button {
   display: flex;
   align-items: center;
@@ -920,6 +921,14 @@
   border: 0;
   background: transparent;
   cursor: not-allowed;
+}
+
+.download-badges a {
+  cursor: pointer;
+}
+
+.download-badges button:disabled {
+  opacity: 0.55;
 }
 
 .download-badges img {
@@ -1519,6 +1528,7 @@
     flex-wrap: wrap;
   }
 
+  .download-badges a,
   .download-badges button,
   .download-badges img {
     width: 130px;
